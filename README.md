@@ -1,2 +1,27 @@
-# free-overme
-交给 Muse 领 — 只收能直接交给 Muse 领的免费额度，free.overme.cn
+# 交给 Muse 领（free.overme.cn）
+
+只收能直接交给 Muse 领的免费额度。每条实测后上架，🔴 强验证不收录。
+
+## 结构
+- `build.py` — 生成器，数据在文件顶部 DEALS 列表，改完跑 `python3 build.py`
+- `index.html` + `deals/<slug>/index.html` — 生成的静态页（部署的就是这些）
+- `sitemap.xml` / `robots.txt` / `data.json`
+
+## 部署（Cloudflare Pages）
+1. GitHub 建仓库（建议名 `free-overme`），把本目录推上去
+2. Cloudflare 控制台 → Workers & Pages → Create → Pages → 连接该仓库
+   - Build command 留空，Output directory 填 `/`（纯静态，无需构建）
+3. 项目 Settings → Custom domains → 绑定 `free.overme.cn`（DNS 在 Cloudflare 会自动加记录）
+4. 上线后到 Google Search Console 提交 sitemap：`https://free.overme.cn/sitemap.xml`
+
+## 更新流程
+1. 新线索从懒猫 AI / AIHot / 赛博鸡蛋 / 白嫖计找，官方页核实
+2. 亲自实测代领一遍，记录等级、卡点、到账证据
+3. 改 build.py 的 DEALS → 跑生成器 → 推仓库，Pages 自动部署
+4. 过期条目及时下架或标注
+
+## 待办
+- [ ] 首页放站长 Muse 邀请码（新用户 48 小时内兑换）
+- [ ] Gladia / ScoutCode / Cloudflare Workers AI 实测
+- [ ] AssemblyAI 额度核实
+- [ ] 复制按钮点击统计（验证需求）

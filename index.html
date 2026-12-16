@@ -52,37 +52,38 @@ a{color:var(--acc)}
 <div class="filters">
 <div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
 <div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="true" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="false" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
+<div class="filter-group" role="group" aria-label="按类别筛选"><span class="filter-label">类别</span><button class="chip" data-filter="category" data-value="all" aria-pressed="true" onclick="setFilter('category','all',this)">全部</button><button class="chip" data-filter="category" data-value="token" aria-pressed="false" onclick="setFilter('category','token',this)">Token·API额度</button><button class="chip" data-filter="category" data-value="other" aria-pressed="false" onclick="setFilter('category','other',this)">非Token权益</button></div>
 </div>
 <div class="grid" id="deal-grid">
-<a class="card" href="/deals/yunamo/" data-tested="tested" data-status="active"><span class="badge b-tested">✅ 已实测</span>
+<a class="card" href="/deals/yunamo/" data-tested="tested" data-status="active" data-category="other"><span class="badge b-tested">✅ 已实测</span>
 <h3>Yunamo 免费终身域名</h3><div class="cat">免费域名</div>
 <div class="quota">终身免费二级域名</div><div class="note">每月 16 号发优惠码，当天用码终身 NL1000 抵到 0；loc.cc / gv.uy 可托管 Cloudflare</div>
 <div class="meta">核实于 2026-12-16 · 每月16号当天发码</div></a>
-<a class="card" href="/deals/openrouter/" data-tested="pending" data-status="active"><span class="badge b-pending">⏳ 待实测</span>
+<a class="card" href="/deals/openrouter/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>OpenRouter 免费模型</h3><div class="cat">大模型 API</div>
 <div class="quota">免费模型 50 次/天</div><div class="note">20 次/分钟，失败也计数、UTC 日重置；累计充值 $10 升 1,000/天，免绑卡可用</div>
 <div class="meta">核实于 2026-12-16</div></a>
-<a class="card" href="/deals/speechmatics/" data-tested="tested" data-status="active"><span class="badge b-tested">✅ 已实测</span>
+<a class="card" href="/deals/speechmatics/" data-tested="tested" data-status="active" data-category="token"><span class="badge b-tested">✅ 已实测</span>
 <h3>Speechmatics</h3><div class="cat">语音转写 API</div>
 <div class="quota">$100 免费额度</div><div class="note">注册赠金，12 个月有效，用完自动停、不扣费</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card" href="/deals/perch/" data-tested="tested" data-status="active"><span class="badge b-tested">✅ 已实测</span>
+<a class="card" href="/deals/perch/" data-tested="tested" data-status="active" data-category="token"><span class="badge b-tested">✅ 已实测</span>
 <h3>Perch AI Starter</h3><div class="cat">大模型用量</div>
 <div class="quota">每月 $20 模型用量</div><div class="note">20,000 PT/月，月底重置，免信用卡</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card" href="/deals/pixverse/" data-tested="tested" data-status="active"><span class="badge b-tested">✅ 已实测</span>
+<a class="card" href="/deals/pixverse/" data-tested="tested" data-status="active" data-category="other"><span class="badge b-tested">✅ 已实测</span>
 <h3>PixVerse</h3><div class="cat">AI 视频生成</div>
 <div class="quota">初始 60 积分 + 每日 30 积分</div><div class="note">每日积分 UTC 0 点后首次登录发放，当天不用过期</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card" href="/deals/assemblyai/" data-tested="pending" data-status="active"><span class="badge b-pending">⏳ 待实测</span>
+<a class="card" href="/deals/assemblyai/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>AssemblyAI</h3><div class="cat">语音转写 API</div>
 <div class="quota">免费层（额度待核实）</div><div class="note">线索称 185 小时转写，尚未实测确认</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card" href="/deals/gladia/" data-tested="pending" data-status="active"><span class="badge b-pending">⏳ 待实测</span>
+<a class="card" href="/deals/gladia/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>Gladia</h3><div class="cat">语音转写 API</div>
 <div class="quota">€50 免费额度</div><div class="note">新账号赠金，待实测</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card" href="/deals/scoutcode/" data-tested="pending" data-status="active"><span class="badge b-pending">⏳ 待实测</span>
+<a class="card" href="/deals/scoutcode/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>ScoutCode</h3><div class="cat">AI 编程</div>
 <div class="quota">免费 200/400 请求/天</div><div class="note">待实测</div>
 <div class="meta">核实于 2026-12-06</div></a>
@@ -168,7 +169,7 @@ function showTab(name, updateHash){
 }
 showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
 window.addEventListener('hashchange', function(){ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); });
-var dealFilter = {tested: 'all', status: 'all'};
+var dealFilter = {tested: 'all', status: 'all', category: 'all'};
 function setFilter(key, value, btn){
   dealFilter[key] = value;
   var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
@@ -176,7 +177,8 @@ function setFilter(key, value, btn){
   var visible = 0;
   document.querySelectorAll('#deal-grid .card').forEach(function(card){
     var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
-          && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status);
+          && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status)
+          && (dealFilter.category === 'all' || card.dataset.category === dealFilter.category);
     card.hidden = !ok;
     if (ok) visible++;
   });
@@ -184,5 +186,5 @@ function setFilter(key, value, btn){
 }
 </script>
 
-<footer>交给 Muse 领 · 线索来源见「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区及厂商官方页；卡片内容为本站核实/实测后自写，厂商规则随时会变，领之前以官方页为准。</footer>
+<footer>交给 Muse 领 · 线索来源见「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区及厂商官方页；卡片内容为本站核实/实测后自写，厂商规则随时会变，领之前以官方页为准。<br>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
 </div></body></html>

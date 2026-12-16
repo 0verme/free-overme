@@ -185,6 +185,7 @@ a{color:var(--acc)}
 .tab-btn{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:600}
 .tab-btn[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tab-panel{margin-top:8px}
+.tab-panel[hidden]{display:none}
 .tab-panel h2{margin-top:26px}
 .src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .src-card h3{margin:6px 0 4px;font-size:18px}.src-card p{margin:6px 0;font-size:14px}
@@ -277,7 +278,7 @@ index_body = f"""
 <li>账号自带、无需领取动作的免费层，不收录（如 Cloudflare Workers AI 实测后已下架）——本站只收有明确领取动作、能核实到账的。</li>
 </ul></section>
 </div>
-<div class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources">
+<div class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
 <h2>线索来源</h2>
 <p class="sub">本站的线索从这里来：找线索 → 回厂商官方页核实 → 实测代领 → 自写上站。来源只供发现，不直接搬运上站。</p>
 <div class="grid">{source_cards}</div>
@@ -286,14 +287,15 @@ index_body = f"""
 <div class="grid">{tool_cards}</div>
 </div>
 <script>
-function showTab(name){{
+function showTab(name, updateHash){{
   document.getElementById('panel-deals').hidden = name !== 'deals';
   document.getElementById('panel-sources').hidden = name !== 'sources';
   document.getElementById('tab-deals').setAttribute('aria-selected', name === 'deals');
   document.getElementById('tab-sources').setAttribute('aria-selected', name === 'sources');
-  history.replaceState(null, '', name === 'sources' ? '#sources' : '#deals');
+  if (updateHash !== false) history.replaceState(null, '', name === 'sources' ? '#sources' : '#deals');
 }}
-if (location.hash === '#sources') showTab('sources');
+showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
+window.addEventListener('hashchange', function(){{ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); }});
 var dealFilter = {tested: 'all', status: 'all'};
 function setFilter(key, value, btn){
   dealFilter[key] = value;

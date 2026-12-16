@@ -248,6 +248,24 @@
    "boundary": "论坛禁止爬虫/插件自动监控，只人工看；帖子不转载、不复制兑换码合集。"
   },
   {
+   "name": "X 福利博主",
+   "cat": "线索来源 · X 博主",
+   "url": "",
+   "links": [
+    [
+     "milo @ShuaiMilo",
+     "https://x.com/ShuaiMilo"
+    ],
+    [
+     "小洛 @lwssfxhj",
+     "https://x.com/lwssfxhj"
+    ]
+   ],
+   "what": "X 上发免费额度/福利线索的博主：milo（@ShuaiMilo）、小洛（@lwssfxhj），新活动常先在这里冒头。",
+   "how": "本站用法：只找线索 → 数字回厂商官方页核实 → 实测代领 → 自写上站。",
+   "boundary": "博主数字常有夸大，不采信原数；不复制兑换码/邀请码，不搬运帖子原文。"
+  },
+  {
    "name": "厂商官方页",
    "cat": "线索来源 · 最终核实",
    "url": "",

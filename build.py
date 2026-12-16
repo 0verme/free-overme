@@ -147,6 +147,11 @@ SOURCES = [
       what="社区福利帖集散地，免费会员/API 额度/域名/服务器线索密度高，也混广告与抽奖。",
       how="本站用法：只人工查看找线索 → 回厂商官方页核实 → 实测代领 → 自写上站。",
       boundary="论坛禁止爬虫/插件自动监控，只人工看；帖子不转载、不复制兑换码合集。"),
+ dict(name="X 福利博主", cat="线索来源 · X 博主", url="",
+      links=[("milo @ShuaiMilo", "https://x.com/ShuaiMilo"), ("小洛 @lwssfxhj", "https://x.com/lwssfxhj")],
+      what="X 上发免费额度/福利线索的博主：milo（@ShuaiMilo）、小洛（@lwssfxhj），新活动常先在这里冒头。",
+      how="本站用法：只找线索 → 数字回厂商官方页核实 → 实测代领 → 自写上站。",
+      boundary="博主数字常有夸大，不采信原数；不复制兑换码/邀请码，不搬运帖子原文。"),
  dict(name="厂商官方页", cat="线索来源 · 最终核实", url="",
       what="每条额度的最终依据：厂商定价页、活动页、控制台余额。",
       how="本站用法：所有线索都回官方页核实数字与门槛，实测到账才标 ✅，没测完明说 ⏳。",
@@ -209,7 +214,7 @@ def page(title, desc, body, path):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><style>{CSS}</style></head>
 <body><div class="wrap">{body}
-<footer>交给 Muse 领 · 线索来源见「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区及厂商官方页；卡片内容为本站核实/实测后自写，厂商规则随时会变，领之前以官方页为准。<br>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
+<footer>交给 Muse 领 · 线索来源见「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区、X 福利博主及厂商官方页；卡片内容为本站核实/实测后自写，厂商规则随时会变，领之前以官方页为准。<br>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
 </div></body></html>"""
 
 def badge(d):
@@ -242,7 +247,12 @@ tool_cards = "".join(f"""
 <div class="meta">核实于 {t['verified']} · 只发现、不到账</div></a>""" for t in TOOLS_SORTED)
 
 def source_card(src):
-    link = f'<p><a href="{src["url"]}" rel="nofollow noopener" target="_blank">{src["url"]}</a></p>' if src["url"] else ""
+    if src.get("links"):
+        link = "<p>" + " · ".join(f'<a href="{u}" rel="nofollow noopener" target="_blank">{html.escape(t)}</a>' for t, u in src["links"]) + "</p>"
+    elif src["url"]:
+        link = f'<p><a href="{src["url"]}" rel="nofollow noopener" target="_blank">{src["url"]}</a></p>'
+    else:
+        link = ""
     return f"""
 <div class="src-card"><span class="badge b-pending">线索来源</span>
 <h3>{html.escape(src['name'])}</h3><div class="cat">{html.escape(src['cat'])}</div>

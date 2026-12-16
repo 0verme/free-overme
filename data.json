@@ -121,21 +121,6 @@
    "rules": "先看页面密码规则再设密码。",
    "notes": "待实测。",
    "status": "active"
-  },
-  {
-   "slug": "cloudflare-workers-ai",
-   "name": "Cloudflare Workers AI",
-   "cat": "大模型 API",
-   "quota": "每天 10,000 Neurons 免费",
-   "quota_note": "待实测",
-   "level": "pending",
-   "tested": false,
-   "verified": "2026-12-06",
-   "url": "https://developers.cloudflare.com/workers-ai/",
-   "need": "预计：Cloudflare 账号登录授权",
-   "rules": "已有 Cloudflare 账号的直接授权即可。",
-   "notes": "待实测。",
-   "status": "active"
   }
  ],
  "tools": [

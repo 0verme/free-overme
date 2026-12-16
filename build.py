@@ -74,14 +74,6 @@ DEALS = [
       need="预计：邮箱注册",
       rules="先看页面密码规则再设密码。",
       notes="待实测。"),
- dict(slug="cloudflare-workers-ai", name="Cloudflare Workers AI", cat="大模型 API",
-      quota="每天 10,000 Neurons 免费", quota_note="待实测",
-      level="pending", tested=False, verified="2026-12-06",
-      status="active",
-      url="https://developers.cloudflare.com/workers-ai/",
-      need="预计：Cloudflare 账号登录授权",
-      rules="已有 Cloudflare 账号的直接授权即可。",
-      notes="待实测。"),
 ]
 
 # 发现工具：只发现、不到账，不是代领单；最高标已核实/⏳待实测，绝不标 ✅
@@ -282,6 +274,7 @@ index_body = f"""
 <li>✅ 已实测到账才标 ✅，⏳ 待实测明说不装；聚合站数字经常抄错，数字以核实日期和官方页为准。</li>
 <li>🟡 Muse 能走完大半、只差本人一步的，收录并标明卡点。</li>
 <li>🔴 必须实名/绑卡/手机号强验证的，不收录（如 AMD Radeon Token Factory 要 +86 短信，实测后已剔除）。</li>
+<li>账号自带、无需领取动作的免费层，不收录（如 Cloudflare Workers AI 实测后已下架）——本站只收有明确领取动作、能核实到账的。</li>
 </ul></section>
 </div>
 <div class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources">

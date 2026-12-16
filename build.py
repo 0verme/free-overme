@@ -202,17 +202,21 @@ def badge(d):
         return '<span class="badge b-yellow">🟡 Muse 领到最后一步</span>'
     return '<span class="badge b-pending">⏳ 待实测</span>'
 
+# 首页排序：按核实日期倒序，越新越靠上；同日期保持数据里的相对顺序（稳定排序）
+DEALS_SORTED = sorted(DEALS, key=lambda d: d["verified"], reverse=True)
+TOOLS_SORTED = sorted(TOOLS, key=lambda t: t["verified"], reverse=True)
+
 cards = "".join(f"""
 <a class="card" href="/deals/{d['slug']}/">{badge(d)}
 <h3>{html.escape(d['name'])}</h3><div class="cat">{html.escape(d['cat'])}</div>
 <div class="quota">{html.escape(d['quota'])}</div><div class="note">{html.escape(d['quota_note'])}</div>
-<div class="meta">{'✅ 已实测 · ' if d['tested'] else '⏳ 待实测 · '}核实于 {d['verified']}</div></a>""" for d in DEALS)
+<div class="meta">{'✅ 已实测 · ' if d['tested'] else '⏳ 待实测 · '}核实于 {d['verified']}</div></a>""" for d in DEALS_SORTED)
 
 tool_cards = "".join(f"""
 <a class="card" href="/tools/{t['slug']}/"><span class="badge b-pending">{html.escape(t['status'])}</span>
 <h3>{html.escape(t['name'])}</h3><div class="cat">{html.escape(t['cat'])}</div>
 <div class="note" style="margin-top:8px">{html.escape(t['use'])}</div>
-<div class="meta">核实于 {t['verified']} · 只发现、不到账</div></a>""" for t in TOOLS)
+<div class="meta">核实于 {t['verified']} · 只发现、不到账</div></a>""" for t in TOOLS_SORTED)
 
 def source_card(src):
     link = f'<p><a href="{src["url"]}" rel="nofollow noopener" target="_blank">{src["url"]}</a></p>' if src["url"] else ""

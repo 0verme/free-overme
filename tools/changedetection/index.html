@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChangeDetection 网页变化监控｜发现工具｜交给 Muse 领</title><meta name="description" content="ChangeDetection 网页变化监控：自托管盯活动页/价格/补货，有变化推 Telegram/邮件；开源免费，官方 SaaS $8.99/月。 只发现、不到账，⏳ 待实测。">
+<link rel="canonical" href="https://free.overme.cn/tools/changedetection/"><style>
+:root{--bg:#faf9f7;--card:#fff;--ink:#1a1a18;--mut:#6b6b66;--line:#e7e4de;--acc:#b45309;--yel:#fef3c7;--yelink:#92400e;--gry:#f0efec}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+header{padding:40px 0 8px}h1{font-size:34px;margin:0 0 8px}.sub{color:var(--mut);font-size:16px;max-width:640px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.b-yellow{background:var(--yel);color:var(--yelink)}.b-pending{background:var(--gry);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:var(--acc)}.card h3{margin:6px 0 4px;font-size:19px}.cat{color:var(--mut);font-size:13px}
+.quota{font-size:17px;font-weight:700;color:var(--acc);margin:8px 0 2px}.note{color:var(--mut);font-size:14px}
+.meta{font-size:13px;color:var(--mut);margin-top:10px}
+pre{background:#1a1a18;color:#f5f2ea;padding:16px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7}
+button{background:var(--acc);color:#fff;border:0;padding:10px 22px;border-radius:10px;font-size:15px;cursor:pointer;font-weight:600}
+.btn2{display:inline-block;margin-left:10px;color:var(--acc);text-decoration:none;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+h2{font-size:20px;margin:0 0 10px}footer{color:var(--mut);font-size:13px;margin-top:40px}
+a{color:var(--acc)}
+.tabs{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.tab-btn{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:600}
+.tab-btn[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab-panel{margin-top:8px}
+.tab-panel h2{margin-top:26px}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.src-card h3{margin:6px 0 4px;font-size:18px}.src-card p{margin:6px 0;font-size:14px}
+</style></head>
+<body><div class="wrap">
+<p><a href="/#sources">← 来源与发现工具</a></p>
+<header><span class="badge b-pending">⏳ 待实测</span>
+<h1>ChangeDetection 网页变化监控：发现工具，不是代领单</h1>
+<p class="sub">发现工具 · 自托管监控 · 核实于 2026-12-16 · 只发现、不到账</p></header>
+<section><h2>用途</h2><p>自托管盯活动页/价格/补货，有变化推 Telegram/邮件；开源免费，官方 SaaS $8.99/月。</p>
+<p>使用门槛：<b>常开机器跑 Docker（或 pip 安装）；通知渠道自己配</b></p>
+<p>官方/仓库入口：<a href="https://github.com/dgtlmoon/changedetection.io" rel="nofollow noopener" target="_blank">https://github.com/dgtlmoon/changedetection.io</a></p></section>
+<section><h2>复制给 Muse</h2><pre id="prompt">帮我核实并在本机用 Docker 部署 ChangeDetection（https://github.com/dgtlmoon/changedetection.io，只绑 127.0.0.1）：先列清资源占用和通知渠道配置再动手。添加我给的免费额度活动页监控，变化时提醒我；不要开启 AI 摘要，不要填任何账号密码，监控频率不高于每小时一次，遵守目标站规则。不要购买 SaaS 订阅。</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
+<a class="btn2" href="https://github.com/dgtlmoon/changedetection.io" rel="nofollow noopener" target="_blank">打开官方/仓库入口 →</a></section>
+<section><h2>风险与坑</h2><p>免费 = 自托管，官方 SaaS $8.99/月，不要误以为云端免费。AI 摘要需自备 LLM key、有成本，可不用；开启后页面 diff 会发给所选 LLM 服务商。监控频率过高可能违反目标站 ToS/robots，建议克制频率、只盯公开页。不要把实例公网裸奔，不要存重要账号密码。</p></section>
+<section><h2>核实记录</h2><p>核实于 2026-12-16：Apache-2.0，成熟项目、维护活跃。价格/补货检测、关键词触发、多渠道通知、REST API 与 MCP 支持。实测标准：真部署并盯一个活动页收到一次变更通知，再标已实测可用。</p></section>
+
+<footer>交给 Muse 领 · 标 ✅ 的额度亲自实测到账才上架，标 ⏳ 的待实测、明说不装；数字以核实日期为准，厂商规则随时会变，领之前以官方页为准。<br>
+线索来源见首页「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区及厂商官方页；卡片内容为本站核实/实测后自写。</footer>
+</div></body></html>

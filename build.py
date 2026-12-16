@@ -167,7 +167,7 @@ CSS = """
 header{padding:40px 0 8px}h1{font-size:34px;margin:0 0 8px}.sub{color:var(--mut);font-size:16px;max-width:640px}
 .logo{width:40px;height:40px;border-radius:10px;vertical-align:-6px;margin-right:10px}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
-.b-yellow{background:var(--yel);color:var(--yelink)}.b-pending{background:var(--gry);color:var(--mut)}
+.b-tested{background:#dcfce7;color:#166534}.b-pending{background:var(--gry);color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit;display:block}
 .card:hover{border-color:var(--acc)}.card h3{margin:6px 0 4px;font-size:19px}.cat{color:var(--mut);font-size:13px}
@@ -202,8 +202,9 @@ def page(title, desc, body, path):
 </div></body></html>"""
 
 def badge(d):
-    if d["level"] == "yellow":
-        return '<span class="badge b-yellow">🟡 Muse 领到最后一步</span>'
+    # 徽章只表示实测状态：✅ 已实测到账 / ⏳ 待实测；配合步骤写在详情页正文
+    if d["tested"]:
+        return '<span class="badge b-tested">✅ 已实测</span>'
     return '<span class="badge b-pending">⏳ 待实测</span>'
 
 # 首页排序：按核实日期倒序，越新越靠上；同日期保持数据里的相对顺序（稳定排序）
@@ -214,7 +215,7 @@ cards = "".join(f"""
 <a class="card" href="/deals/{d['slug']}/">{badge(d)}
 <h3>{html.escape(d['name'])}</h3><div class="cat">{html.escape(d['cat'])}</div>
 <div class="quota">{html.escape(d['quota'])}</div><div class="note">{html.escape(d['quota_note'])}</div>
-<div class="meta">{'✅ 已实测 · ' if d['tested'] else '⏳ 待实测 · '}核实于 {d['verified']}</div></a>""" for d in DEALS_SORTED)
+<div class="meta">核实于 {d['verified']}</div></a>""" for d in DEALS_SORTED)
 
 tool_cards = "".join(f"""
 <a class="card" href="/tools/{t['slug']}/"><span class="badge b-pending">{html.escape(t['status'])}</span>
@@ -250,7 +251,7 @@ index_body = f"""
 4. 领完让它核实余额截图给你。</p>
 <p>还没有 Muse？新用户加入后 48 小时内在设置里兑换邀请码，双方都有额度奖励，具体以邀请页显示为准。</p></section>
 <section><h2>选品标准</h2>
-<p>🟡 Muse 能走完大半、只差本人一步的，收录并标明卡点；🔴 必须实名/绑卡/手机号强验证的，不收录
+<p>Muse 能走完大半、只差本人一步的，收录并在详情页标明卡点；必须实名/绑卡/手机号强验证的，不收录
 （例如 AMD Radeon Token Factory 注册必须 +86 手机号短信，实测后已剔除）。
 聚合站的数字经常抄错——本站标 ✅ 的以实测到账为准，标 ⏳ 的是待实测线索，数字以官方页为准。</p></section>
 </div>
@@ -281,7 +282,7 @@ for d in DEALS:
     body = f"""
 <p><a href="/">← 全部额度</a></p>
 <header>{badge(d)}<h1>{html.escape(d['name'])} 免费额度：复制这句话让 Muse 帮你领</h1>
-<p class="sub">{html.escape(d['cat'])} · 核实于 {d['verified']}{' · ✅ 已实测到账' if d['tested'] else ' · ⏳ 待实测'}</p></header>
+<p class="sub">{html.escape(d['cat'])} · 核实于 {d['verified']}</p></header>
 <section><h2>额度</h2><div class="quota">{html.escape(d['quota'])}</div>
 <p>{html.escape(d['quota_note'])}</p>
 <p>你需要配合的一步：<b>{html.escape(d['need'])}</b></p>

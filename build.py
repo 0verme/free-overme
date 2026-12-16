@@ -191,7 +191,7 @@ a{color:var(--acc)}
 .tab-btn{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:600}
 .tab-btn[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tab-panel{margin-top:8px}
-.tab-panel[hidden]{display:none}
+[hidden]{display:none!important}
 .tab-panel h2{margin-top:26px}
 .src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .src-card h3{margin:6px 0 4px;font-size:18px}.src-card p{margin:6px 0;font-size:14px}

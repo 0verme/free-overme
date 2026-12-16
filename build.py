@@ -165,6 +165,7 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
 header{padding:40px 0 8px}h1{font-size:34px;margin:0 0 8px}.sub{color:var(--mut);font-size:16px;max-width:640px}
+.logo{width:40px;height:40px;border-radius:10px;vertical-align:-6px;margin-right:10px}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
 .b-yellow{background:var(--yel);color:var(--yelink)}.b-pending{background:var(--gry);color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
@@ -190,6 +191,9 @@ a{color:var(--acc)}
 def page(title, desc, body, path):
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><style>{CSS}</style></head>
 <body><div class="wrap">{body}
@@ -229,7 +233,7 @@ def source_card(src):
 source_cards = "".join(source_card(src) for src in SOURCES)
 
 index_body = f"""
-<header><h1>交给 Muse 领</h1>
+<header><h1><img class="logo" src="/icon-192.png" alt="" width="40" height="40">交给 Muse 领</h1>
 <p class="sub">只收能直接交给 Muse 领的免费额度。标 ✅ 的已实测到账，标 ⏳ 的待实测、明说不装：
 复制一句话发给你的 Muse，它领到最后一步，你只需设个密码、填个验证码或点一下授权。
 需要实名、绑卡、学生认证的一律不收录。</p></header>

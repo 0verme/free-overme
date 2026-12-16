@@ -7,10 +7,12 @@ SITE = "https://free.overme.cn"
 UPDATED = "2026-12-16"
 
 # level: yellow=需本人配合一步 / pending=待实测
+# status: active=有效 / expired=已过期（过期改 status 即自动进已过期筛选）；valid_note=有效期备注（可选）
 DEALS = [
  dict(slug="yunamo", name="Yunamo 免费终身域名", cat="免费域名",
       quota="终身免费二级域名", quota_note="每月 16 号发优惠码，当天用码终身 NL1000 抵到 0；loc.cc / gv.uy 可托管 Cloudflare",
       level="yellow", tested=True, verified=UPDATED,
+      status="active", valid_note="每月16号当天发码",
       url="https://yunamo.com/",
       need="本人点 GitHub OAuth 授权，并选定要注册的名字",
       rules="先问我要注册的名字和备选名再动手。优惠码每月 16 号公布、只限当天（2026 年 12 月的码 FREEDEC2026 已过期，下月以官方公告为准，不要用过期码硬试）。期限默认 1 年，必须手动改「终身注册」再填优惠码，确认合计 NL0.00 再提交。19 个后缀可选，其中 loc.cc、gv.uy 支持托管到 Cloudflare。名字先到先得，热门短名在发码时很快被抢。",
@@ -18,6 +20,7 @@ DEALS = [
  dict(slug="speechmatics", name="Speechmatics", cat="语音转写 API",
       quota="$100 免费额度", quota_note="注册赠金，12 个月有效，用完自动停、不扣费",
       level="yellow", tested=True, verified="2026-12-06",
+      status="active",
       url="https://www.speechmatics.com/pricing",
       need="本人设密码 + 邮箱验证码",
       rules="密码至少 12 位，含大小写字母、数字、符号，且不能包含邮箱地址或邮箱用户名。姓/名非必填可留空。",
@@ -25,6 +28,7 @@ DEALS = [
  dict(slug="perch", name="Perch AI Starter", cat="大模型用量",
       quota="每月 $20 模型用量", quota_note="20,000 PT/月，月底重置，免信用卡",
       level="yellow", tested=True, verified="2026-12-06",
+      status="active",
       url="https://www.perchai.app/pricing",
       need="本人点 Google/GitHub OAuth 授权（无邮箱注册）",
       rules="没有邮箱+密码注册，只有 Google / GitHub 一键登录。",
@@ -32,6 +36,7 @@ DEALS = [
  dict(slug="pixverse", name="PixVerse", cat="AI 视频生成",
       quota="初始 60 积分 + 每日 30 积分", quota_note="每日积分 UTC 0 点后首次登录发放，当天不用过期",
       level="yellow", tested=True, verified="2026-12-06",
+      status="active",
       url="https://pixverse.ai/",
       need="本人设密码 + 邮箱验证码",
       rules="密码 8-20 个字符，必须含字母、数字和符号，符号只能用 !@#$%^&*+=_-，不能有句点、问号、空格。建议设 12-16 位。",
@@ -39,6 +44,7 @@ DEALS = [
  dict(slug="assemblyai", name="AssemblyAI", cat="语音转写 API",
       quota="免费层（额度待核实）", quota_note="线索称 185 小时转写，尚未实测确认",
       level="yellow", tested=False, verified="2026-12-06",
+      status="active",
       url="https://www.assemblyai.com/pricing",
       need="本人点邮箱里的魔法登录链接",
       rules="无密码、无验证码，注册后邮件发魔法链接，1 小时有效。链接要在准备长期使用的那个浏览器里点开，登录态落在哪个浏览器就在哪个浏览器用。",
@@ -46,6 +52,7 @@ DEALS = [
  dict(slug="openrouter", name="OpenRouter 免费模型", cat="大模型 API",
       quota="免费模型 50 次/天", quota_note="20 次/分钟，失败也计数、UTC 日重置；累计充值 $10 升 1,000/天，免绑卡可用",
       level="yellow", tested=False, verified=UPDATED,
+      status="active",
       url="https://openrouter.ai/collections/free-models",
       need="本人点 OAuth 登录（Google/GitHub）或填邮箱验证码",
       rules="这不是赠金到账，是 $0 定价的 :free 模型按请求数限额。先查 Settings → Privacy 里免费端点的数据训练开关并汇报；只用 openrouter/free 或 :free 模型，fallback 里绝不混付费模型（混了会真扣费）；不为升限额充值、不绑卡；创建 API Key 后不要展示或外传明文；敏感内容不要发免费端点。",
@@ -54,6 +61,7 @@ DEALS = [
  dict(slug="gladia", name="Gladia", cat="语音转写 API",
       quota="€50 免费额度", quota_note="新账号赠金，待实测",
       level="pending", tested=False, verified="2026-12-06",
+      status="active",
       url="https://www.gladia.io/pricing",
       need="预计：本人设密码 + 邮箱验证码",
       rules="先看页面密码规则再设密码。",
@@ -61,6 +69,7 @@ DEALS = [
  dict(slug="scoutcode", name="ScoutCode", cat="AI 编程",
       quota="免费 200/400 请求/天", quota_note="待实测",
       level="pending", tested=False, verified="2026-12-06",
+      status="active",
       url="https://scoutcode.ai/",
       need="预计：邮箱注册",
       rules="先看页面密码规则再设密码。",
@@ -68,6 +77,7 @@ DEALS = [
  dict(slug="cloudflare-workers-ai", name="Cloudflare Workers AI", cat="大模型 API",
       quota="每天 10,000 Neurons 免费", quota_note="待实测",
       level="pending", tested=False, verified="2026-12-06",
+      status="active",
       url="https://developers.cloudflare.com/workers-ai/",
       need="预计：Cloudflare 账号登录授权",
       rules="已有 Cloudflare 账号的直接授权即可。",
@@ -186,6 +196,14 @@ a{color:var(--acc)}
 .tab-panel h2{margin-top:26px}
 .src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .src-card h3{margin:6px 0 4px;font-size:18px}.src-card p{margin:6px 0;font-size:14px}
+.filters{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px}
+.filter-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.filter-label{font-size:13px;color:var(--mut);font-weight:600;margin-right:2px}
+.chip{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card.expired{opacity:.55}
+.b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
+.empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
 """
 
 def page(title, desc, body, path):
@@ -210,11 +228,18 @@ def badge(d):
 DEALS_SORTED = sorted(DEALS, key=lambda d: d["verified"], reverse=True)
 TOOLS_SORTED = sorted(TOOLS, key=lambda t: t["verified"], reverse=True)
 
-cards = "".join(f"""
-<a class="card" href="/deals/{d['slug']}/">{badge(d)}
+def deal_card(d):
+    status = d.get("status", "active")
+    expired = status == "expired"
+    valid = f" · {html.escape(d['valid_note'])}" if d.get("valid_note") else ""
+    exp_badge = '<span class="badge b-expired">已过期</span>' if expired else ""
+    return f"""
+<a class="card{' expired' if expired else ''}" href="/deals/{d['slug']}/" data-tested="{'tested' if d['tested'] else 'pending'}" data-status="{status}">{badge(d)}{exp_badge}
 <h3>{html.escape(d['name'])}</h3><div class="cat">{html.escape(d['cat'])}</div>
 <div class="quota">{html.escape(d['quota'])}</div><div class="note">{html.escape(d['quota_note'])}</div>
-<div class="meta">核实于 {d['verified']}</div></a>""" for d in DEALS_SORTED)
+<div class="meta">核实于 {d['verified']}{valid}</div></a>"""
+
+cards = "".join(deal_card(d) for d in DEALS_SORTED)
 
 tool_cards = "".join(f"""
 <a class="card" href="/tools/{t['slug']}/"><span class="badge b-pending">{html.escape(t['status'])}</span>
@@ -240,7 +265,12 @@ index_body = f"""
 <button class="tab-btn" role="tab" id="tab-sources" aria-selected="false" aria-controls="panel-sources" onclick="showTab('sources')">来源与发现工具</button>
 </div>
 <div class="tab-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
-<div class="grid">{cards}</div>
+<div class="filters">
+<div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
+<div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="true" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="false" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
+</div>
+<div class="grid" id="deal-grid">{cards}</div>
+<p class="empty" id="deal-empty" hidden>没有符合的代领单，换个筛选试试。</p>
 <section><h2>怎么用</h2>
 <p>1. 挑一条，打开详情页，复制提示词。<br>
 2. 发给你的 Muse（建议在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
@@ -271,6 +301,20 @@ function showTab(name){{
   history.replaceState(null, '', name === 'sources' ? '#sources' : '#deals');
 }}
 if (location.hash === '#sources') showTab('sources');
+var dealFilter = {tested: 'all', status: 'all'};
+function setFilter(key, value, btn){
+  dealFilter[key] = value;
+  var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', c === btn); });
+  var visible = 0;
+  document.querySelectorAll('#deal-grid .card').forEach(function(card){
+    var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
+          && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status);
+    card.hidden = !ok;
+    if (ok) visible++;
+  });
+  document.getElementById('deal-empty').hidden = visible !== 0;
+}
 </script>
 """
 (ROOT / "index.html").write_text(page("交给 Muse 领｜能让 Muse 帮你领的免费额度",

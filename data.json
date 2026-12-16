@@ -12,7 +12,9 @@
    "url": "https://yunamo.com/",
    "need": "本人点 GitHub OAuth 授权，并选定要注册的名字",
    "rules": "先问我要注册的名字和备选名再动手。优惠码每月 16 号公布、只限当天（2026 年 12 月的码 FREEDEC2026 已过期，下月以官方公告为准，不要用过期码硬试）。期限默认 1 年，必须手动改「终身注册」再填优惠码，确认合计 NL0.00 再提交。19 个后缀可选，其中 loc.cc、gv.uy 支持托管到 Cloudflare。名字先到先得，热门短名在发码时很快被抢。",
-   "notes": "实测到账（2026-12-16）：GitHub 登录后领 hjj.loc.cc，终身注册原价 NL1000，优惠码抵 −NL1000，实付 NL0、无绑卡，到期显示 2126 年。坑：发码当天站点后端曾严重故障十几分钟，查不了名字也进不了结算，恢复后热门名已被抢，备选名要提前想好。长期未解析的域名平台可邮件通知后释放，领完尽快指向可用站点；重要业务别全压在免费二级域名上。"
+   "notes": "实测到账（2026-12-16）：GitHub 登录后领 hjj.loc.cc，终身注册原价 NL1000，优惠码抵 −NL1000，实付 NL0、无绑卡，到期显示 2126 年。坑：发码当天站点后端曾严重故障十几分钟，查不了名字也进不了结算，恢复后热门名已被抢，备选名要提前想好。长期未解析的域名平台可邮件通知后释放，领完尽快指向可用站点；重要业务别全压在免费二级域名上。",
+   "status": "active",
+   "valid_note": "每月16号当天发码"
   },
   {
    "slug": "speechmatics",
@@ -26,7 +28,8 @@
    "url": "https://www.speechmatics.com/pricing",
    "need": "本人设密码 + 邮箱验证码",
    "rules": "密码至少 12 位，含大小写字母、数字、符号，且不能包含邮箱地址或邮箱用户名。姓/名非必填可留空。",
-   "notes": "实测到账：控制台显示 100 credits available（1 credit = $1），Free 档，No card on file。免费档实时并发 2。不要开启 model-training discount（数据训练折扣），营销邮件不要勾。"
+   "notes": "实测到账：控制台显示 100 credits available（1 credit = $1），Free 档，No card on file。免费档实时并发 2。不要开启 model-training discount（数据训练折扣），营销邮件不要勾。",
+   "status": "active"
   },
   {
    "slug": "perch",
@@ -40,7 +43,8 @@
    "url": "https://www.perchai.app/pricing",
    "need": "本人点 Google/GitHub OAuth 授权（无邮箱注册）",
    "rules": "没有邮箱+密码注册，只有 Google / GitHub 一键登录。",
-   "notes": "实测到账：0 / 20,000 PT，账单页写明免费、无需信用卡。坑：Starter Data Program 默认开启（去标识化数据用于训练），设置→隐私里找不到可操作开关，退出状态无法确认——敏感内容慎用。"
+   "notes": "实测到账：0 / 20,000 PT，账单页写明免费、无需信用卡。坑：Starter Data Program 默认开启（去标识化数据用于训练），设置→隐私里找不到可操作开关，退出状态无法确认——敏感内容慎用。",
+   "status": "active"
   },
   {
    "slug": "pixverse",
@@ -54,7 +58,8 @@
    "url": "https://pixverse.ai/",
    "need": "本人设密码 + 邮箱验证码",
    "rules": "密码 8-20 个字符，必须含字母、数字和符号，符号只能用 !@#$%^&*+=_-，不能有句点、问号、空格。建议设 12-16 位。",
-   "notes": "实测纠正：很多聚合站写“每日 60 积分”是错的，那是付费档；免费基础版是初始 60 + 每日 30。免费生成带水印、最高 720P、并发 2。"
+   "notes": "实测纠正：很多聚合站写“每日 60 积分”是错的，那是付费档；免费基础版是初始 60 + 每日 30。免费生成带水印、最高 720P、并发 2。",
+   "status": "active"
   },
   {
    "slug": "assemblyai",
@@ -68,7 +73,8 @@
    "url": "https://www.assemblyai.com/pricing",
    "need": "本人点邮箱里的魔法登录链接",
    "rules": "无密码、无验证码，注册后邮件发魔法链接，1 小时有效。链接要在准备长期使用的那个浏览器里点开，登录态落在哪个浏览器就在哪个浏览器用。",
-   "notes": "账号已实测建好，但免费额度数字尚未核实，核实前请以官网为准。"
+   "notes": "账号已实测建好，但免费额度数字尚未核实，核实前请以官网为准。",
+   "status": "active"
   },
   {
    "slug": "openrouter",
@@ -83,7 +89,8 @@
    "need": "本人点 OAuth 登录（Google/GitHub）或填邮箱验证码",
    "rules": "这不是赠金到账，是 $0 定价的 :free 模型按请求数限额。先查 Settings → Privacy 里免费端点的数据训练开关并汇报；只用 openrouter/free 或 :free 模型，fallback 里绝不混付费模型（混了会真扣费）；不为升限额充值、不绑卡；创建 API Key 后不要展示或外传明文；敏感内容不要发免费端点。",
    "notes": "待实测（2026-12-16 核实官方页）：:free 模型免绑卡、免充值，50 请求/天、20/分钟，失败请求也计入日限额，UTC 日重置；累计购买 $10 credits 后升 1,000/天，本站不建议为升限额充值。坑：部分免费端点可能保留/用请求数据训练，关掉训练路由后某些模型可能无可用端点；免费名单与限额随时会变。实测需本人 OAuth 一步，Muse 建 Key 发一次免费调用核对 $0 后才标 ✅。",
-   "custom_prompt": "帮我领 OpenRouter 的免费模型额度，官方入口：https://openrouter.ai/collections/free-models 。\n要求：用我自己设备的浏览器操作；费用上限 0，不充值、不绑卡、不订阅。注册时遇到 OAuth 授权、邮箱验证码、设密码就停下来等我本人处理。登录后先查 Settings → Privacy 的免费端点数据训练开关并汇报给我；创建 API Key 但不要展示或外传明文；只用 openrouter/free 或 :free 模型发一条测试请求验证 $0，fallback 里绝不混付费模型；不要发送敏感内容。领完汇报日限额（50 次/天、20 次/分钟，失败也计数）和测试结果。"
+   "custom_prompt": "帮我领 OpenRouter 的免费模型额度，官方入口：https://openrouter.ai/collections/free-models 。\n要求：用我自己设备的浏览器操作；费用上限 0，不充值、不绑卡、不订阅。注册时遇到 OAuth 授权、邮箱验证码、设密码就停下来等我本人处理。登录后先查 Settings → Privacy 的免费端点数据训练开关并汇报给我；创建 API Key 但不要展示或外传明文；只用 openrouter/free 或 :free 模型发一条测试请求验证 $0，fallback 里绝不混付费模型；不要发送敏感内容。领完汇报日限额（50 次/天、20 次/分钟，失败也计数）和测试结果。",
+   "status": "active"
   },
   {
    "slug": "gladia",
@@ -97,7 +104,8 @@
    "url": "https://www.gladia.io/pricing",
    "need": "预计：本人设密码 + 邮箱验证码",
    "rules": "先看页面密码规则再设密码。",
-   "notes": "待实测：额度与绑卡要求以实测后更新为准。"
+   "notes": "待实测：额度与绑卡要求以实测后更新为准。",
+   "status": "active"
   },
   {
    "slug": "scoutcode",
@@ -111,7 +119,8 @@
    "url": "https://scoutcode.ai/",
    "need": "预计：邮箱注册",
    "rules": "先看页面密码规则再设密码。",
-   "notes": "待实测。"
+   "notes": "待实测。",
+   "status": "active"
   },
   {
    "slug": "cloudflare-workers-ai",
@@ -125,7 +134,8 @@
    "url": "https://developers.cloudflare.com/workers-ai/",
    "need": "预计：Cloudflare 账号登录授权",
    "rules": "已有 Cloudflare 账号的直接授权即可。",
-   "notes": "待实测。"
+   "notes": "待实测。",
+   "status": "active"
   }
  ],
  "tools": [

@@ -306,8 +306,10 @@ def badge(d):
         return '<span class="badge b-tested">✅ 已实测</span>'
     return '<span class="badge b-pending">⏳ 待实测</span>'
 
-# 首页排序：按核实日期倒序，越新越靠上；同日期保持数据里的相对顺序（稳定排序）
-DEALS_SORTED = sorted(DEALS, key=lambda d: (d["tested"], d["verified"]), reverse=True)  # 已实测在前、待实测在后，组内按核实日期倒序
+# 首页排序三段：✅已实测有效 → ⏳待实测有效 → 已过期（不论实测状态）；组内按核实日期倒序，同日期保持相对顺序
+DEALS_SORTED = sorted(DEALS, key=lambda d: (d.get("status", "active") != "expired",
+                                            d["tested"] and d.get("status", "active") != "expired",
+                                            d["verified"]), reverse=True)
 TOOLS_SORTED = sorted(TOOLS, key=lambda t: t["verified"], reverse=True)
 
 def deal_card(d):
@@ -354,7 +356,7 @@ index_body = f"""
 <div class="tab-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
 <div class="filters">
 <div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
-<div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="true" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="false" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
+<div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="false" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="true" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
 <div class="filter-group" role="group" aria-label="按类别筛选"><span class="filter-label">类别</span><button class="chip" data-filter="category" data-value="all" aria-pressed="true" onclick="setFilter('category','all',this)">全部</button><button class="chip" data-filter="category" data-value="token" aria-pressed="false" onclick="setFilter('category','token',this)">Token·API额度</button><button class="chip" data-filter="category" data-value="other" aria-pressed="false" onclick="setFilter('category','other',this)">非Token权益</button></div>
 </div>
 <div class="grid" id="deal-grid">{cards}</div>
@@ -383,11 +385,8 @@ function showTab(name, updateHash){{
 }}
 showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
 window.addEventListener('hashchange', function(){{ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); }});
-var dealFilter = {{tested: 'all', status: 'all', category: 'all'}};
-function setFilter(key, value, btn){{
-  dealFilter[key] = value;
-  var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
-  chips.forEach(function(c){{ c.setAttribute('aria-pressed', c === btn); }});
+var dealFilter = {{tested: 'all', status: 'active', category: 'all'}};
+function applyFilters(){{
   var visible = 0;
   document.querySelectorAll('#deal-grid .card').forEach(function(card){{
     var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
@@ -398,6 +397,13 @@ function setFilter(key, value, btn){{
   }});
   document.getElementById('deal-empty').hidden = visible !== 0;
 }}
+function setFilter(key, value, btn){{
+  dealFilter[key] = value;
+  var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
+  chips.forEach(function(c){{ c.setAttribute('aria-pressed', c === btn); }});
+  applyFilters();
+}}
+applyFilters();
 </script>
 """
 (ROOT / "index.html").write_text(page("交给 Muse 领｜能让 Muse 帮你领的免费额度",

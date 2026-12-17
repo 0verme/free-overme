@@ -50,7 +50,7 @@ a{color:var(--acc)}
 <div class="tab-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
 <div class="filters">
 <div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
-<div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="true" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="false" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
+<div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="false" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="true" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
 <div class="filter-group" role="group" aria-label="按类别筛选"><span class="filter-label">类别</span><button class="chip" data-filter="category" data-value="all" aria-pressed="true" onclick="setFilter('category','all',this)">全部</button><button class="chip" data-filter="category" data-value="token" aria-pressed="false" onclick="setFilter('category','token',this)">Token·API额度</button><button class="chip" data-filter="category" data-value="other" aria-pressed="false" onclick="setFilter('category','other',this)">非Token权益</button></div>
 </div>
 <div class="grid" id="deal-grid">
@@ -94,10 +94,6 @@ a{color:var(--acc)}
 <h3>PixVerse</h3><div class="cat">AI 视频生成</div>
 <div class="quota">初始 60 积分 + 每日 30 积分</div><div class="note">每日积分 UTC 0 点后首次登录发放，当天不用过期</div>
 <div class="meta">核实于 2026-12-06</div></a>
-<a class="card expired" href="/deals/inception-mercury/" data-tested="pending" data-status="expired" data-category="token"><span class="badge b-pending">⏳ 待实测</span><span class="badge b-expired">已过期</span>
-<h3>Inception Mercury</h3><div class="cat">大模型 API</div>
-<div class="quota">1 亿免费 Tokens</div><div class="note">新注册已关闭，老账号可用至 2026-12-28 停服</div>
-<div class="meta">核实于 2026-12-17 · 新注册已关闭 · 2026-12-28 后停服</div></a>
 <a class="card" href="/deals/deepl-api/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>DeepL API</h3><div class="cat">翻译 API</div>
 <div class="quota">免费 100 万字符</div><div class="note">Developer 档注册赠送，一次性额度，免绑卡（线索待实测）</div>
@@ -125,7 +121,11 @@ a{color:var(--acc)}
 <a class="card" href="/deals/tokenrouter/" data-tested="pending" data-status="active" data-category="token"><span class="badge b-pending">⏳ 待实测</span>
 <h3>TokenRouter</h3><div class="cat">大模型 API 中转</div>
 <div class="quota">免费模型 API</div><div class="note">DeepSeek V4.1 Flash 免费，0 刀注册建 Key（线索待实测）</div>
-<div class="meta">核实于 2026-12-17</div></a></div>
+<div class="meta">核实于 2026-12-17</div></a>
+<a class="card expired" href="/deals/inception-mercury/" data-tested="pending" data-status="expired" data-category="token"><span class="badge b-pending">⏳ 待实测</span><span class="badge b-expired">已过期</span>
+<h3>Inception Mercury</h3><div class="cat">大模型 API</div>
+<div class="quota">1 亿免费 Tokens</div><div class="note">新注册已关闭，老账号可用至 2026-12-28 停服</div>
+<div class="meta">核实于 2026-12-17 · 新注册已关闭 · 2026-12-28 后停服</div></a></div>
 <p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
 <p>1. 挑一条，打开详情页，复制提示词；或直接复制本站对应的链接网址发给 Muse，它也能读。<br>
@@ -203,11 +203,8 @@ function showTab(name, updateHash){
 }
 showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
 window.addEventListener('hashchange', function(){ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); });
-var dealFilter = {tested: 'all', status: 'all', category: 'all'};
-function setFilter(key, value, btn){
-  dealFilter[key] = value;
-  var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
-  chips.forEach(function(c){ c.setAttribute('aria-pressed', c === btn); });
+var dealFilter = {tested: 'all', status: 'active', category: 'all'};
+function applyFilters(){
   var visible = 0;
   document.querySelectorAll('#deal-grid .card').forEach(function(card){
     var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
@@ -218,6 +215,13 @@ function setFilter(key, value, btn){
   });
   document.getElementById('deal-empty').hidden = visible !== 0;
 }
+function setFilter(key, value, btn){
+  dealFilter[key] = value;
+  var chips = document.querySelectorAll('.chip[data-filter="' + key + '"]');
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', c === btn); });
+  applyFilters();
+}
+applyFilters();
 </script>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>

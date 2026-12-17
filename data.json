@@ -207,16 +207,17 @@
    "name": "Unstructured",
    "cat": "文档解析 API",
    "quota": "$150 一次性额度",
-   "quota_note": "个人版免绑卡赠送，约 15,000 页 Balanced 解析（线索待实测）",
-   "level": "pending",
-   "tested": false,
+   "quota_note": "Personal 版免绑卡赠送，需工作邮箱注册，无到期日显示",
+   "level": "tested",
+   "tested": true,
    "verified": "2026-12-17",
    "status": "active",
    "category": "token",
+   "valid_note": "一次性额度 · 未显示到期日",
    "url": "https://unstructured.io/",
-   "need": "预计：本人点 OAuth 授权（或设密码 + 邮箱验证码）",
-   "rules": "只开免费/个人版，不要绑卡、不要订阅。先核对官方页 $150 赠送口径再注册。",
-   "notes": "待实测（2026-12-17 线索）：个人版免绑卡送 $150 一次性额度，约合 15,000 页 Balanced 解析，以实测后更新为准。"
+   "need": "本人收邮箱验证码（需工作/域名邮箱，不支持 Gmail 等个人邮箱）",
+   "rules": "只开免费 Personal 版，不要绑卡、不要订阅 Team/Business。注册拒绝 Gmail/Outlook/Yahoo，必须用工作邮箱。",
+   "notes": "已实测（2026-12-17）：域名邮箱注册后 Available balance $150.00、Free grant +$150，API key 自动生成 1 个 Active，No card on file；页面未显示到期日。"
   },
   {
    "slug": "sensenova",

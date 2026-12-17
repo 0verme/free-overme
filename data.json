@@ -190,16 +190,17 @@
    "name": "DeepL API",
    "cat": "翻译 API",
    "quota": "免费 100 万字符",
-   "quota_note": "Developer 档注册赠送，一次性额度，免绑卡（线索待实测）",
-   "level": "pending",
-   "tested": false,
+   "quota_note": "Developer 档一次性额度（终身限额），免绑卡，计划期一年",
+   "level": "tested",
+   "tested": true,
    "verified": "2026-12-17",
    "status": "active",
    "category": "token",
+   "valid_note": "一次性额度 · 计划期至领取后一年",
    "url": "https://www.deepl.com/pro-api",
    "need": "预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
-   "rules": "只开免费 Developer 档，不要绑卡、不要订阅付费档。先核对官方页是否仍写免费 100 万字符再注册。",
-   "notes": "待实测（2026-12-17 线索）：注册免费 100 万字符一次性额度、不绑卡，额度与绑卡要求以实测后更新为准。"
+   "rules": "只开免费 Developer 档，不要绑卡、不要订阅付费 Growth。注册需填地址表单（姓名/国家/邮编/城市/地址），由本人填写。",
+   "notes": "已实测（2026-12-17）：Google 注册后免费 Developer 已激活，终身限额 1,000,000 字符（一次性、非每月刷新），计划期一年，API key 自动生成 1 个，无账单、未绑卡。"
   },
   {
    "slug": "unstructured",

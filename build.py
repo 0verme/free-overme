@@ -94,13 +94,13 @@ DEALS = [
       notes="实测到账（2026-12-17）：注册得 $10 Starter credits，再用 GitHub 只读授权验证账号得 $90，合计 $100，未绑卡、auto top-up 未开；有效期页面显示至 3 月 17 日（未标年份）。坑：Research 等高价接口单次可达 $0.10–$1.20，赠金消耗很快；API key 需在控制台自行创建。免账号 MCP 每天 100 次是另一套免费通道，不算这 $100。",
       custom_prompt="帮我领 You.com 搜索 API 的 $100 免费额度（注册 $10 + 验证账号 $90），官方说明：https://you.com/docs/administration/billing 。\n要求：用我自己设备的浏览器操作；费用上限 0，不绑卡、不订阅、不开启 auto top-up。注册和账号验证时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件。领完核实两笔额度是否到账、有效期和限制，截图或把页面原文告诉我；不要创建或展示 API Key 明文。"),
  dict(slug="inception-mercury", name="Inception Mercury", cat="大模型 API",
-      quota="1 亿免费 Tokens", quota_note="新账号一次性赠送，免付款信息；Mercury API 2026-12-28 后停服",
-      level="pending", tested=False, verified=UPDATED,
-      status="active", category="token", valid_note="2026-12-28 后停服",
+      quota="1 亿免费 Tokens", quota_note="新注册已关闭，老账号可用至 2026-12-28 停服",
+      level="pending", tested=False, verified="2026-12-17",
+      status="expired", category="token", valid_note="新注册已关闭 · 2026-12-28 后停服",
       url="https://docs.inceptionlabs.ai/get-started",
       need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
       rules="这是限时额度：官方写明 Mercury API 只提供到 2026-12-28，之后服务和平台数据都不可访问，领了要赶在停服前用，不要拿它做长期依赖。不要在 Billing 里填付款信息。新账号用 mercury-3 模型，OpenAI 兼容接口。",
-      notes="待实测（2026-12-17 核实官方文档）：每个新账号 1 亿免费 tokens、无需付款信息，建 API Key 即可用；但同一页顶部写明 Mercury API 正在 winding down，2026-12-28 后停服。坑：额度再大也只剩约 11 天可用窗口，适合短期批量跑任务；停服后数据不可取回，重要结果及时导出。",
+      notes="已过期（2026-12-17 实测）：登录页原文「New sign-ups for the Inception API are closed. Existing accounts can still sign in.」，新账号已无法注册领取 1 亿 tokens；老账号可用至 2026-12-28 停服，停服后数据不可取回。",
       custom_prompt="帮我领 Inception Mercury 的 1 亿免费 Tokens，官方入口：https://docs.inceptionlabs.ai/get-started 。\n要求：用我自己设备的浏览器操作；费用上限 0，不绑卡、不订阅、不在 Billing 填付款信息。注册时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件。注意官方写明 Mercury API 2026-12-28 后停服，领完核实额度是否到账并提醒我截止时间，截图或把页面原文告诉我；不要展示或外传 API Key 明文。"),
 ]
 

@@ -241,7 +241,7 @@ def page(title, desc, body, path):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}"><style>{CSS}</style></head>
 <body><div class="wrap">{body}
-<footer>交给 Muse 领 · 线索来源见「来源与发现工具」：懒猫 AI、AIHot、赛博鸡蛋、白嫖计（CC BY 4.0，注明来源回链）、free-for-dev、LINUX DO 福利区、X 福利博主及厂商官方页；卡片内容为本站核实/实测后自写，厂商规则随时会变，领之前以官方页为准。<br>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
+<footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
 </div></body></html>"""
 
 def badge(d):
@@ -305,17 +305,10 @@ index_body = f"""
 <p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
 <p>1. 挑一条，打开详情页，复制提示词。<br>
-2. 发给你的 Muse（建议在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
+2. 发给你的 Muse（建议先装 <a href="https://muse.ai/chrome-extension" target="_blank" rel="noopener">Muse for Chrome 插件</a>，在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
 3. 它停下来等你时，你处理那一步：设密码、验证码或授权点击。<br>
 4. 领完让它核实余额截图给你。</p>
 <p>还没有 Muse？新用户加入后 48 小时内在设置里兑换邀请码，双方都有额度奖励，具体以邀请页显示为准。</p></section>
-<section><h2>选品标准</h2>
-<ul>
-<li>✅ 已实测到账才标 ✅，⏳ 待实测明说不装；聚合站数字经常抄错，数字以核实日期和官方页为准。</li>
-<li>🟡 Muse 能走完大半、只差本人一步的，收录并标明卡点。</li>
-<li>🔴 必须实名/绑卡/手机号强验证的，不收录（如 AMD Radeon Token Factory 要 +86 短信，实测后已剔除）。</li>
-<li>账号自带、无需领取动作的免费层，不收录（如 Cloudflare Workers AI 实测后已下架）——本站只收有明确领取动作、能核实到账的。</li>
-</ul></section>
 </div>
 <div class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
 <h2>线索来源</h2>

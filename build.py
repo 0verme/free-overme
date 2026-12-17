@@ -251,7 +251,7 @@ def badge(d):
     return '<span class="badge b-pending">⏳ 待实测</span>'
 
 # 首页排序：按核实日期倒序，越新越靠上；同日期保持数据里的相对顺序（稳定排序）
-DEALS_SORTED = sorted(DEALS, key=lambda d: d["verified"], reverse=True)
+DEALS_SORTED = sorted(DEALS, key=lambda d: (d["tested"], d["verified"]), reverse=True)  # 已实测在前、待实测在后，组内按核实日期倒序
 TOOLS_SORTED = sorted(TOOLS, key=lambda t: t["verified"], reverse=True)
 
 def deal_card(d):

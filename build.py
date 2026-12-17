@@ -104,7 +104,7 @@ DEALS = [
       custom_prompt="帮我领 Inception Mercury 的 1 亿免费 Tokens，官方入口：https://docs.inceptionlabs.ai/get-started 。\n要求：用我自己设备的浏览器操作；费用上限 0，不绑卡、不订阅、不在 Billing 填付款信息。注册时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件。注意官方写明 Mercury API 2026-12-28 后停服，领完核实额度是否到账并提醒我截止时间，截图或把页面原文告诉我；不要展示或外传 API Key 明文。"),
 ]
 
-# 发现工具：只发现、不到账，不是代领单；最高标已核实/⏳待实测，绝不标 ✅
+# 发现工具：只发现、不到账，不是MUSE代领清单；最高标已核实/⏳待实测，绝不标 ✅
 TOOLS = [
  dict(slug="xianbao-mcp", name="线报酷 MCP", cat="发现工具 · MCP 数据接口",
       status="已核实页面 · ⏳ 待实测接入", verified="2026-12-16",
@@ -143,7 +143,7 @@ TOOLS = [
       use="116 个源定时采集 + AI 定级过滤假福利，可 Telegram 推送；有在线演示可先看。",
       url="https://github.com/ZiChuanLan/freebie-radar",
       need="Docker + 常开机器；AI 审核自备 API key；推送自建 Telegram Bot",
-      risks="五条里最重：自托管要服务器，AI 审核自备 key 可能产生费用，与代领单「费用上限 0」不同，先算成本再部署。大规模抓取 + 过盾组件 + 部分源登录态采集，ToS 与封号风险显著，遵守各站条款、控制频率。AI 审核会把采集内容发给所选 AI 服务商；公网部署必须强密码与反代防护。只用于福利发现，不引流拼车/资源搜索等灰色频道。",
+      risks="五条里最重：自托管要服务器，AI 审核自备 key 可能产生费用，与MUSE代领清单「费用上限 0」不同，先算成本再部署。大规模抓取 + 过盾组件 + 部分源登录态采集，ToS 与封号风险显著，遵守各站条款、控制频率。AI 审核会把采集内容发给所选 AI 服务商；公网部署必须强密码与反代防护。只用于福利发现，不引流拼车/资源搜索等灰色频道。",
       notes="核实于 2026-12-16：MIT，116 个内置源（默认启用 67 个），在线演示 radar.zichuanlan.top 可打开。建议先用演示站筛线索验证命中率，不要一上来部署全套。实测标准：用演示站连续筛一周线索统计可代领命中率，或真部署一次，再标已实测可用。",
       prompt_text="帮我核实 Freebie Radar（https://github.com/ZiChuanLan/freebie-radar）：先打开在线演示 radar.zichuanlan.top，筛近 7 天真正免费、免绑卡的 AI 额度条目并附原链接，不要部署。如果要自托管，先列清服务器、AI key、Telegram Bot 的成本和抓取合规风险，等我确认再动手；不下单、不付款、不填账号密码。"),
 ]
@@ -292,7 +292,7 @@ index_body = f"""
 <header><h1><img class="logo" src="/icon-192.png" alt="" width="40" height="40">交给 Muse 领</h1>
 <p class="sub">只收能直接交给 Muse 领的免费额度。复制一句话发给你的 Muse，它领到最后一步，你只需设个密码、填个验证码或点一下授权。</p></header>
 <div class="tabs" role="tablist">
-<button class="tab-btn" role="tab" id="tab-deals" aria-selected="true" aria-controls="panel-deals" onclick="showTab('deals')">代领单</button>
+<button class="tab-btn" role="tab" id="tab-deals" aria-selected="true" aria-controls="panel-deals" onclick="showTab('deals')">MUSE代领清单</button>
 <button class="tab-btn" role="tab" id="tab-sources" aria-selected="false" aria-controls="panel-sources" onclick="showTab('sources')">来源与发现工具</button>
 </div>
 <div class="tab-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
@@ -302,7 +302,7 @@ index_body = f"""
 <div class="filter-group" role="group" aria-label="按类别筛选"><span class="filter-label">类别</span><button class="chip" data-filter="category" data-value="all" aria-pressed="true" onclick="setFilter('category','all',this)">全部</button><button class="chip" data-filter="category" data-value="token" aria-pressed="false" onclick="setFilter('category','token',this)">Token·API额度</button><button class="chip" data-filter="category" data-value="other" aria-pressed="false" onclick="setFilter('category','other',this)">非Token权益</button></div>
 </div>
 <div class="grid" id="deal-grid">{cards}</div>
-<p class="empty" id="deal-empty" hidden>没有符合的代领单，换个筛选试试。</p>
+<p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
 <p>1. 挑一条，打开详情页，复制提示词。<br>
 2. 发给你的 Muse（建议在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
@@ -322,7 +322,7 @@ index_body = f"""
 <p class="sub">本站的线索从这里来：找线索 → 回厂商官方页核实 → 实测代领 → 自写上站。来源只供发现，不直接搬运上站。</p>
 <div class="grid">{source_cards}</div>
 <h2>发现工具</h2>
-<p class="sub">只发现、不到账，不是代领单；最高标已核实/⏳待实测，绝不标 ✅。抓取类工具注意目标站规则与频率，含 cookie/密钥的注意凭证保管，自托管+AI key 的可能产生费用。</p>
+<p class="sub">只发现、不到账，不是MUSE代领清单；最高标已核实/⏳待实测，绝不标 ✅。抓取类工具注意目标站规则与频率，含 cookie/密钥的注意凭证保管，自托管+AI key 的可能产生费用。</p>
 <div class="grid">{tool_cards}</div>
 </div>
 <script>
@@ -380,7 +380,7 @@ for t in TOOLS:
     body = f"""
 <p><a href="/#sources">← 来源与发现工具</a></p>
 <header><span class="badge b-pending">{html.escape(t['status'])}</span>
-<h1>{html.escape(t['name'])}：发现工具，不是代领单</h1>
+<h1>{html.escape(t['name'])}：发现工具，不是MUSE代领清单</h1>
 <p class="sub">{html.escape(t['cat'])} · 核实于 {t['verified']} · 只发现、不到账</p></header>
 <section><h2>用途</h2><p>{html.escape(t['use'])}</p>
 <p>使用门槛：<b>{html.escape(t['need'])}</b></p>

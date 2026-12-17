@@ -360,11 +360,10 @@ index_body = f"""
 <div class="grid" id="deal-grid">{cards}</div>
 <p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
-<p>1. 挑一条，打开详情页，复制提示词。<br>
+<p>1. 挑一条，打开详情页，复制提示词；或直接复制本站对应的链接网址发给 Muse，它也能读。<br>
 2. 发给你的 Muse（建议先装 <a href="https://muse.ai/chrome-extension" target="_blank" rel="noopener">Muse for Chrome 插件</a>，在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
 3. 它停下来等你时，你处理那一步：设密码、验证码或授权点击。<br>
-4. 领完让它核实余额截图给你。</p>
-<p>还没有 Muse？新用户加入后 48 小时内在设置里兑换邀请码，双方都有额度奖励，具体以邀请页显示为准。</p></section>
+4. 领完让它核实余额截图给你。</p></section>
 </div>
 <div class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
 <h2>线索来源</h2>

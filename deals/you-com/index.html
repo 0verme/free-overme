@@ -42,17 +42,17 @@ a{color:var(--acc)}
 </style></head>
 <body><div class="wrap">
 <p><a href="/">← 全部额度</a></p>
-<header><span class="badge b-pending">⏳ 待实测</span><h1>You.com 搜索 API 免费额度：复制这句话让 Muse 帮你领</h1>
+<header><span class="badge b-tested">✅ 已实测</span><h1>You.com 搜索 API 免费额度：复制这句话让 Muse 帮你领</h1>
 <p class="sub">搜索 API · 核实于 2026-12-17</p></header>
 <section><h2>额度</h2><div class="quota">$100 免费额度（$10 + $90）</div>
 <p>注册 $10 + 验证账号再 $90，免信用卡；约 20,000 次 Web Search 调用</p>
-<p>你需要配合的一步：<b>预计：本人完成账号验证（GitHub OAuth 或工作邮箱验证，待实测确认）</b></p>
+<p>你需要配合的一步：<b>本人点 OAuth 登录，再点 GitHub 授权验证账号（或工作邮箱验证码）</b></p>
 <p>官方入口：<a href="https://you.com/docs/administration/billing" rel="nofollow noopener" target="_blank">https://you.com/docs/administration/billing</a></p></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">帮我领 You.com 搜索 API 的 $100 免费额度（注册 $10 + 验证账号 $90），官方说明：https://you.com/docs/administration/billing 。
 要求：用我自己设备的浏览器操作；费用上限 0，不绑卡、不订阅、不开启 auto top-up。注册和账号验证时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件。领完核实两笔额度是否到账、有效期和限制，截图或把页面原文告诉我；不要创建或展示 API Key 明文。</pre>
 <button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
 <a class="btn2" href="https://you.com/docs/administration/billing" rel="nofollow noopener" target="_blank">打开官方入口 →</a></section>
-<section><h2>实测记录与坑</h2><p>待实测（2026-12-17 核实官方计费文档）：新账号注册 $10、验证账号再 $90，No credit card required；Web Search API $5/千次，$100 约合 20,000 次。坑：$90 的验证方式与赠金有效期官方计费页未写明（二手称 GitHub/工作邮箱验证、60 天有效），以注册流程和控制台显示为准；Research 等高价接口单次可达 $0.10–$1.20，赠金消耗很快。</p><p>先注册领 $10，再按页面指引做账号验证领 $90，两笔都核对到账。不要绑卡、不要开启 auto top-up 自动充值。免账号 MCP 每天 100 次是另一套免费通道，不算这 $100，不要混为一谈。</p></section>
+<section><h2>实测记录与坑</h2><p>实测到账（2026-12-17）：注册得 $10 Starter credits，再用 GitHub 只读授权验证账号得 $90，合计 $100，未绑卡、auto top-up 未开；有效期页面显示至 3 月 17 日（未标年份）。坑：Research 等高价接口单次可达 $0.10–$1.20，赠金消耗很快；API key 需在控制台自行创建。免账号 MCP 每天 100 次是另一套免费通道，不算这 $100。</p><p>先注册领 $10，再按页面指引做账号验证领 $90，两笔都核对到账。不要绑卡、不要开启 auto top-up 自动充值。免账号 MCP 每天 100 次是另一套免费通道，不算这 $100，不要混为一谈。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
 </div></body></html>

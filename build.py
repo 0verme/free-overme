@@ -77,12 +77,12 @@ DEALS = [
       notes="实测（2026-12-17）：Google 注册成功（用户名 0verme），全程未绑卡。账号页实际是金额/积分体系：Scout 桌面端每周 $5 额度（每 5 小时至多 $1，2026-12-21 UTC 重置）、Epsilon VMs 积分 300/周；每日登录奖励 Day 1 已领到账，永久余额 $0.10 + 额外积分 10（不重置）。坑：官网宣称的 400 请求/天在网页控制台没有计数器，未装桌面端实测该数字；产品形态已转为桌面端 + MCP。"),
  dict(slug="deepgram", name="Deepgram", cat="语音转写 API",
       quota="$200 免费额度", quota_note="新账号赠金，约 43,000 分钟 Nova-3 转写，免信用卡；官方定价页写无过期",
-      level="pending", tested=False, verified=UPDATED,
-      status="active", category="token", valid_note="官方定价页写无过期（待实测）",
+      level="yellow", tested=True, verified="2026-12-17",
+      status="active", category="token", valid_note="控制台未显示到期日",
       url="https://deepgram.com/pricing",
-      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+      need="本人点 Google/GitHub OAuth 授权",
       rules="只开 Pay as you go 的免费 $200，不要选 Growth（$4,000+/年预付），不要绑卡。额度用完且无卡在档时请求会返回 402，不会自动扣费；不要为了继续用而绑卡，先停下来汇报。",
-      notes="待实测（2026-12-17 核实官方定价页）：Pay as you go 写明 Free $200 credit、no minimums、no expiration、no credit card required，约合 43,000 分钟 Nova-3 转写。坑：有二手来源称开发者文档写推广额度 1 年过期，与定价页口径冲突，领完以控制台显示的有效期为准；转写附加项（说话人分离、关键词等）另行计费，会加速消耗赠金。",
+      notes="实测到账（2026-12-17）：Google 注册后控制台显示 Credits $200.00，Credit history 有一条 $200 Promotional 记录，Pay As You Go 档，未绑卡、Auto-reload 关闭。坑：控制台没有给这笔赠金显示到期日，官网定价页写 no expiration、二手称 1 年过期，口径冲突未解，别默认永久；转写附加项（说话人分离、关键词等）另行计费，会加速消耗赠金。API key 需在控制台手动创建。",
       custom_prompt="帮我领 Deepgram 的 $200 免费额度，官方入口：https://deepgram.com/pricing 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开 Pay as you go 免费档，不绑卡、不订阅、不选 Growth。注册时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件，不要开启数据训练类可选授权。领完核实 $200 是否到账、控制台显示的有效期和限制，截图或把页面原文告诉我；不要创建或展示 API Key 明文。"),
  dict(slug="you-com", name="You.com 搜索 API", cat="搜索 API",
       quota="$100 免费额度（$10 + $90）", quota_note="注册 $10 + 验证账号再 $90，免信用卡；约 20,000 次 Web Search 调用",
@@ -305,7 +305,7 @@ index_body = f"""
 <p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
 <p>1. 挑一条，打开详情页，复制提示词。<br>
-2. 发给你的 Muse（建议先装 <a href="https://muse.ai/chrome-extension" target="_blank" rel="noopener">Muse for Chrome 插件</a>，在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
+2. 发给你的 Muse（建议在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
 3. 它停下来等你时，你处理那一步：设密码、验证码或授权点击。<br>
 4. 领完让它核实余额截图给你。</p>
 <p>还没有 Muse？新用户加入后 48 小时内在设置里兑换邀请码，双方都有额度奖励，具体以邀请页显示为准。</p></section>

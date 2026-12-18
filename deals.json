@@ -4,8 +4,8 @@
  "updated": "2026-12-18",
  "counts": {
   "tested_active": 14,
-  "pending_active": 5,
-  "expired": 2
+  "pending_active": 4,
+  "expired": 3
  },
  "legend": "tested=true 已实测到账；tested=false 已核官方页、待实测；conditions.no_card=null 表示未核实，不要默认免绑卡",
  "deals": [
@@ -430,34 +430,6 @@
    "prompt": "帮我领 商汤 SenseNova Token Plan 的免费额度（公测免费额度），官方入口：https://www.sensenova.cn/token-plan 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。注册建 Key 不绑卡（线索口径）。如要求实名或绑卡，停下来汇报，不要硬闯。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
-   "slug": "bohrium",
-   "name": "Bohrium",
-   "category": "token",
-   "fine_category": "科研工具",
-   "batch_eligible": false,
-   "type": "AI 科研平台",
-   "quota": "Basic 免费档（月度次数额度）",
-   "quota_note": "线索称 30 天 Plus + 10,000 光子，实测不符：仅 Basic、光子余额 0",
-   "tested": false,
-   "status": "active",
-   "verified": "2026-12-18",
-   "valid_note": "",
-   "conditions": {
-    "no_card": true,
-    "work_email": false,
-    "real_name": false,
-    "training_risk": false,
-    "cycle": "monthly"
-   },
-   "official_url": "https://www.bohrium.com/",
-   "detail_url": "https://free.overme.cn/deals/bohrium/",
-   "markdown_url": "https://free.overme.cn/deals/bohrium.md",
-   "human_step": "本人点 Google OAuth 授权（未要求手机号/实名）",
-   "rules": "不要绑卡、不要订阅 Plus/Pro。光子是平台积分，余额为 0 时 API 无从调用。",
-   "notes": "实测纠正（2026-12-18）：Google 登录成功、未绑卡，资产页显示 Basic 会员（$0/月）、光子余额 0、余额 ¥0；月度免费额度为学术搜索 5 次、文献对话 60 次、Deep Research 1 次、云盘 1GB。线索「30 天 Plus + 10,000 光子」不符；Basic 卡宣称「注册获得 200 光子」但余额为 0，口径与实际不一致。AccessKey 可创建，但光子为 0 能否用于 API 未能实测。",
-   "prompt": "帮我领 Bohrium 的免费额度（Basic 免费档（月度次数额度）），官方入口：https://www.bohrium.com/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。不要绑卡、不要订阅 Plus/Pro。光子是平台积分，余额为 0 时 API 无从调用。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
-  },
-  {
    "slug": "unisound-uplan",
    "name": "云知声 U Plan",
    "category": "token",
@@ -540,6 +512,34 @@
    "rules": "必须用专业（工作/域名）邮箱注册，个人邮箱注册官方不承诺给 $20。不要充值、不要绑卡。标准搜索 $0.005/次，deep 搜索 $0.05/次、Research 最高 $2.50/次，消耗很快，先用标准搜索验证。余额耗尽 API 返回 429，不会自动扣费；不要为继续用而充值，先停下来汇报。",
    "notes": "待实测（2026-12-18 官方计费文档核实，文档 2026-12-17 更新）：专业邮箱首次注册自动到账 $20，符合条件的账号每月补足回 $20（是补足到 $20，不是每月再加 $20）；官方未细说 eligible 的判定条件，也未写注册是否需绑卡。2026-12-18 尝试注册时误入 Gmail 账号 onboarding 且无退出入口，$20 到账未核实，待清站点 Cookie 后用专业邮箱重测。",
    "prompt": "帮我领 Linkup 搜索 API 的免费额度（$20/月（补足至 $20）），官方入口：https://docs.linkup.so/pages/documentation/platform/pricing 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。必须用专业（工作/域名）邮箱注册，个人邮箱注册官方不承诺给 $20。不要充值、不要绑卡。标准搜索 $0.005/次，deep 搜索 $0.05/次、Research 最高 $2.50/次，消耗很快，先用标准搜索验证。余额耗尽 API 返回 429，不会自动扣费；不要为继续用而充值，先停下来汇报。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
+  },
+  {
+   "slug": "bohrium",
+   "name": "Bohrium",
+   "category": "token",
+   "fine_category": "科研工具",
+   "batch_eligible": false,
+   "type": "AI 科研平台",
+   "quota": "Basic 免费档（月度次数额度）",
+   "quota_note": "线索称 30 天 Plus + 10,000 光子，实测不符：仅 Basic、光子余额 0",
+   "tested": false,
+   "status": "expired",
+   "verified": "2026-12-18",
+   "valid_note": "线索不实 · 已下架",
+   "conditions": {
+    "no_card": true,
+    "work_email": false,
+    "real_name": false,
+    "training_risk": false,
+    "cycle": "monthly"
+   },
+   "official_url": "https://www.bohrium.com/",
+   "detail_url": "https://free.overme.cn/deals/bohrium/",
+   "markdown_url": "https://free.overme.cn/deals/bohrium.md",
+   "human_step": "本人点 Google OAuth 授权（未要求手机号/实名）",
+   "rules": "不要绑卡、不要订阅 Plus/Pro。光子是平台积分，余额为 0 时 API 无从调用。",
+   "notes": "实测纠正（2026-12-18）：Google 登录成功、未绑卡，资产页显示 Basic 会员（$0/月）、光子余额 0、余额 ¥0；月度免费额度为学术搜索 5 次、文献对话 60 次、Deep Research 1 次、云盘 1GB。线索「30 天 Plus + 10,000 光子」不符；Basic 卡宣称「注册获得 200 光子」但余额为 0，口径与实际不一致。AccessKey 可创建，但光子为 0 能否用于 API 未能实测。属账号自带免费层、无领取动作，按收录标准下架保留记录。",
+   "prompt": "帮我领 Bohrium 的免费额度（Basic 免费档（月度次数额度）），官方入口：https://www.bohrium.com/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。不要绑卡、不要订阅 Plus/Pro。光子是平台积分，余额为 0 时 API 无从调用。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
    "slug": "string",

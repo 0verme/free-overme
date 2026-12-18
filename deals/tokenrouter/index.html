@@ -56,6 +56,26 @@ a{color:var(--acc)}
 .mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
 .mini-btn:hover{background:var(--acc);color:#fff}
 .mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.search-box{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.search-box input{border:0;outline:0;background:none;font-size:15px;flex:1;min-width:0;color:inherit}
+.search-box kbd{background:var(--gry);border-radius:6px;padding:0 7px;font-size:12px;color:var(--mut)}
+select.fine{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--mut)}
+.check-label{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer}
+.batch-banner{background:var(--yel);color:var(--yelink);border-radius:12px;padding:12px 16px;margin-top:18px;font-size:14px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.batch-check{display:none;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px;cursor:pointer}
+body.batch-mode .batch-check{display:flex}
+body.batch-mode{padding-bottom:84px}
+.batch-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:50;max-width:calc(100vw - 24px)}
+.batch-bar button:disabled{opacity:.45;cursor:not-allowed}
+.claim-btn[aria-pressed="true"]{background:#dcfce7;border-color:#166534;color:#166534}
+.mine-item{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+table.confirm{width:100%;border-collapse:collapse;font-size:15px}
+table.confirm th{text-align:left;color:var(--mut);font-weight:600;padding:8px 12px 8px 0;width:110px;vertical-align:top;white-space:nowrap}
+table.confirm td{padding:8px 0;border-bottom:1px solid var(--line)}
+table.confirm tr:last-child td{border-bottom:0}
+details.prompt-fold{margin-top:12px}details.prompt-fold summary{cursor:pointer;font-weight:600;color:var(--acc)}
+@media(max-width:560px){table.confirm th{width:84px}h1{font-size:28px}}
 </style><script defer src="https://stats.overme.cn/script.js" data-website-id="faeced64-4d3e-47f3-93aa-f7b676b513d6" data-domains="free.overme.cn"></script></head>
 <body><div class="wrap">
 <p><a href="/">← 全部额度</a></p>
@@ -65,13 +85,18 @@ a{color:var(--acc)}
 <p>DeepSeek V4.1 Flash 免费，0 刀注册建 Key（线索待实测）</p>
 <p>你需要配合的一步：<b>预计：本人点 OAuth 授权（或设密码 + 邮箱验证码）</b></p>
 <p>官方入口：<a href="https://tokenrouter.com/" rel="nofollow noopener" target="_blank">https://tokenrouter.com/</a></p><div class="tags"><span class="tag t-good">免绑卡</span><span class="tag t-risk">数据训练风险</span><span class="tag">免费模型</span></div></section>
-<section><h2>复制给 Muse</h2><pre id="prompt">帮我领 TokenRouter 的免费额度（免费模型 API），官方入口：https://tokenrouter.com/ 。
-要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。中转类服务：先确认官方站再注册，不要绑卡、不要充值，敏感内容不要发。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。</pre>
+<section><h2>领取前确认</h2><table class="confirm"><tr><th>领取条件</th><td>预计：本人点 OAuth 授权（或设密码 + 邮箱验证码）；免绑卡（已确认）</td></tr><tr><th>额度周期</th><td>免费模型</td></tr><tr><th>有效期</th><td>页面未显示到期日，未知</td></tr><tr><th>风险提示</th><td>数据训练/数据风险，敏感内容不要发；尚未实测到账，额度与门槛以官方页和实测为准</td></tr><tr><th>最后核实</th><td>2026-12-17（⏳ 待实测）</td></tr></table></section>
+<section><h2>复制给 Muse</h2>
 <button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'tokenrouter')">复制提示词</button>
 <button class="mini-btn" style="margin-left:10px" onclick="copyText('https://free.overme.cn/deals/tokenrouter/', this, 'copy-link', 'tokenrouter')">复制本页链接</button>
+<button class="mini-btn claim-btn" style="margin-left:10px" data-claim-slug="tokenrouter" aria-pressed="false" onclick="toggleClaim('tokenrouter')">标为已领</button>
 <a class="btn2" href="https://tokenrouter.com/" rel="nofollow noopener" target="_blank">打开官方入口 →</a>
+<details class="prompt-fold"><summary>交给 Muse 的提示词全文（点开预览）</summary><pre id="prompt">帮我领 TokenRouter 的免费额度（免费模型 API），官方入口：https://tokenrouter.com/ 。
+要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。中转类服务：先确认官方站再注册，不要绑卡、不要充值，敏感内容不要发。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。</pre></details>
 <p class="note">给 Agent 的机器可读版：<a href="/deals/tokenrouter.md">Markdown</a> · <a href="/deals.json">deals.json</a> · <a href="/llms.txt">llms.txt</a></p></section>
 <section><h2>实测记录与坑</h2><p>待实测（2026-12-17 线索）：同模型免费 API、0 刀注册建 Key；中转有跑路与数据风险，以实测后更新为准。</p><p>中转类服务：先确认官方站再注册，不要绑卡、不要充值，敏感内容不要发。</p></section>
+<section><h2>官方来源</h2><p><a href="https://tokenrouter.com/" rel="nofollow noopener" target="_blank">TokenRouter 官方入口 ↗</a></p>
+<p class="note">额度数字以厂商官方页与本站实测记录为准，核实于 2026-12-17。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
 </div><script>
@@ -89,4 +114,25 @@ function copyText(text, btn, event, slug){
     document.body.removeChild(ta);
   }
 }
+var CLAIM_KEY = 'free-overme-claimed';
+function getClaimed(){ try { return JSON.parse(localStorage.getItem(CLAIM_KEY) || '{}'); } catch(e) { return {}; } }
+function setClaimed(map){ try { localStorage.setItem(CLAIM_KEY, JSON.stringify(map)); } catch(e) {} }
+function refreshClaimButtons(){
+  var claimed = getClaimed();
+  document.querySelectorAll('[data-claim-slug]').forEach(function(btn){
+    var on = !!claimed[btn.dataset.claimSlug];
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '已领 ✓（点击取消）' : '标为已领';
+  });
+}
+function toggleClaim(slug){
+  var claimed = getClaimed();
+  if (claimed[slug]) { delete claimed[slug]; }
+  else { claimed[slug] = new Date().toISOString().slice(0, 10);
+         if (window.umami) umami.track('mark-claimed', {slug: slug}); }
+  setClaimed(claimed); refreshClaimButtons();
+  if (typeof renderMine === 'function') renderMine();
+  if (typeof applyFilters === 'function') applyFilters();
+}
+refreshClaimButtons();
 </script></body></html>

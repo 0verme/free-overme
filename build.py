@@ -218,6 +218,23 @@ def conditions(d):
     return CONDITIONS.get(d["slug"], dict(no_card=None, work_email=False, real_name=False,
                                           training_risk=False, cycle=None))
 
+# 细分类（搜索/下拉用），按 slug 归并
+FINE_CAT = {
+ "yunamo": "域名", "speechmatics": "语音转写", "assemblyai": "语音转写",
+ "gladia": "语音转写", "deepgram": "语音转写", "unisound-uplan": "语音转写",
+ "perch": "大模型", "openrouter": "大模型", "sensenova": "大模型",
+ "string": "大模型", "tokenrouter": "大模型", "inception-mercury": "大模型",
+ "scoutcode": "AI 编程", "you-com": "搜索", "exa": "搜索", "linkup": "搜索",
+ "deepl-api": "翻译与文档", "unstructured": "翻译与文档",
+ "pixverse": "视频生成", "voyage-ai": "向量与重排", "bohrium": "科研工具",
+}
+FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
+# 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除
+BATCH_EXCLUDE = {"yunamo"}
+def batch_eligible(d):
+    return (d["tested"] and d.get("status", "active") == "active"
+            and conditions(d)["no_card"] is True and d["slug"] not in BATCH_EXCLUDE)
+
 def tags_html(d):
     c = conditions(d)
     tags = []
@@ -370,6 +387,26 @@ a{color:var(--acc)}
 .mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
 .mini-btn:hover{background:var(--acc);color:#fff}
 .mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.search-box{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.search-box input{border:0;outline:0;background:none;font-size:15px;flex:1;min-width:0;color:inherit}
+.search-box kbd{background:var(--gry);border-radius:6px;padding:0 7px;font-size:12px;color:var(--mut)}
+select.fine{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--mut)}
+.check-label{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer}
+.batch-banner{background:var(--yel);color:var(--yelink);border-radius:12px;padding:12px 16px;margin-top:18px;font-size:14px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.batch-check{display:none;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px;cursor:pointer}
+body.batch-mode .batch-check{display:flex}
+body.batch-mode{padding-bottom:84px}
+.batch-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:50;max-width:calc(100vw - 24px)}
+.batch-bar button:disabled{opacity:.45;cursor:not-allowed}
+.claim-btn[aria-pressed="true"]{background:#dcfce7;border-color:#166534;color:#166534}
+.mine-item{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+table.confirm{width:100%;border-collapse:collapse;font-size:15px}
+table.confirm th{text-align:left;color:var(--mut);font-weight:600;padding:8px 12px 8px 0;width:110px;vertical-align:top;white-space:nowrap}
+table.confirm td{padding:8px 0;border-bottom:1px solid var(--line)}
+table.confirm tr:last-child td{border-bottom:0}
+details.prompt-fold{margin-top:12px}details.prompt-fold summary{cursor:pointer;font-weight:600;color:var(--acc)}
+@media(max-width:560px){table.confirm th{width:84px}h1{font-size:28px}}
 """
 
 def page(title, desc, body, path):
@@ -405,6 +442,27 @@ function copyText(text, btn, event, slug){{
     document.body.removeChild(ta);
   }}
 }}
+var CLAIM_KEY = 'free-overme-claimed';
+function getClaimed(){{ try {{ return JSON.parse(localStorage.getItem(CLAIM_KEY) || '{{}}'); }} catch(e) {{ return {{}}; }} }}
+function setClaimed(map){{ try {{ localStorage.setItem(CLAIM_KEY, JSON.stringify(map)); }} catch(e) {{}} }}
+function refreshClaimButtons(){{
+  var claimed = getClaimed();
+  document.querySelectorAll('[data-claim-slug]').forEach(function(btn){{
+    var on = !!claimed[btn.dataset.claimSlug];
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '已领 ✓（点击取消）' : '标为已领';
+  }});
+}}
+function toggleClaim(slug){{
+  var claimed = getClaimed();
+  if (claimed[slug]) {{ delete claimed[slug]; }}
+  else {{ claimed[slug] = new Date().toISOString().slice(0, 10);
+         if (window.umami) umami.track('mark-claimed', {{slug: slug}}); }}
+  setClaimed(claimed); refreshClaimButtons();
+  if (typeof renderMine === 'function') renderMine();
+  if (typeof applyFilters === 'function') applyFilters();
+}}
+refreshClaimButtons();
 </script></body></html>"""
 
 def badge(d):
@@ -425,18 +483,23 @@ def deal_card(d):
     valid = f" · {html.escape(d['valid_note'])}" if d.get("valid_note") else ""
     exp_badge = '<span class="badge b-expired">已过期</span>' if expired else ""
     nocard = "1" if conditions(d)["no_card"] else "0"
+    fine = FINE_CAT.get(d["slug"], d["cat"])
+    search_text = html.escape(f"{d['name']} {d['cat']} {fine} {d['quota']} {d['quota_note']}".lower(), quote=True)
     return f"""
-<div class="card{' expired' if expired else ''}" data-tested="{'tested' if d['tested'] else 'pending'}" data-status="{status}" data-category="{d.get('category', 'other')}" data-nocard="{nocard}">{badge(d)}{exp_badge}
+<div class="card{' expired' if expired else ''}" data-slug="{d['slug']}" data-tested="{'tested' if d['tested'] else 'pending'}" data-status="{status}" data-category="{d.get('category', 'other')}" data-nocard="{nocard}" data-fine="{html.escape(fine, quote=True)}" data-batch="{'1' if batch_eligible(d) else '0'}" data-search="{search_text}"><label class="batch-check"><input type="checkbox" class="batch-pick" value="{d['slug']}" onchange="updateBatchBar()"> 加入批量代领</label>{badge(d)}{exp_badge}
 <h3><a href="/deals/{d['slug']}/">{html.escape(d['name'])}</a></h3><div class="cat">{html.escape(d['cat'])}</div>
 <div class="quota">{html.escape(d['quota'])}</div><div class="note">{html.escape(d['quota_note'])}</div>
 {tags_html(d)}
 <div class="meta">核实于 {d['verified']}{valid}</div>
-<div class="card-actions"><button class="mini-btn" onclick="copyText(PROMPTS['{d['slug']}'], this, 'copy-prompt', '{d['slug']}')">复制代领提示词</button><button class="mini-btn" onclick="copyText('{SITE}/deals/{d['slug']}/', this, 'copy-link', '{d['slug']}')">复制链接</button><a class="mini-link" href="/deals/{d['slug']}/">详情 →</a></div></div>"""
+<div class="card-actions"><button class="mini-btn" onclick="copyText(PROMPTS['{d['slug']}'], this, 'copy-prompt', '{d['slug']}')">复制代领提示词</button><button class="mini-btn" onclick="copyText('{SITE}/deals/{d['slug']}/', this, 'copy-link', '{d['slug']}')">复制链接</button><button class="mini-btn claim-btn" data-claim-slug="{d['slug']}" aria-pressed="false" onclick="toggleClaim('{d['slug']}')">标为已领</button><a class="mini-link" href="/deals/{d['slug']}/">详情 →</a></div></div>"""
 
 cards = "".join(deal_card(d) for d in DEALS_SORTED)
 N_TESTED = sum(1 for d in DEALS if d["tested"] and d.get("status", "active") != "expired")
 N_PENDING = sum(1 for d in DEALS if not d["tested"] and d.get("status", "active") != "expired")
 PROMPTS_JSON = json.dumps({d["slug"]: prompt(d) for d in DEALS}, ensure_ascii=False)
+DEALS_META_JSON = json.dumps({d["slug"]: {"name": d["name"], "quota": d["quota"], "url": d["url"],
+    "detail": f"{SITE}/deals/{d['slug']}/", "batch": batch_eligible(d)} for d in DEALS}, ensure_ascii=False)
+FINE_OPTIONS = "".join(f'<option value="{html.escape(c, quote=True)}">{html.escape(c)}</option>' for c in FINE_CATS)
 
 tool_cards = "".join(f"""
 <a class="card" href="/tools/{t['slug']}/"><span class="badge b-pending">{html.escape(t['status'])}</span>
@@ -467,8 +530,16 @@ index_body = f"""
 <div class="tabs" role="tablist">
 <button class="tab-btn" role="tab" id="tab-deals" aria-selected="true" aria-controls="panel-deals" onclick="showTab('deals')">MUSE代领清单</button>
 <button class="tab-btn" role="tab" id="tab-sources" aria-selected="false" aria-controls="panel-sources" onclick="showTab('sources')">来源与发现工具</button>
+<button class="tab-btn" role="tab" id="tab-mine" aria-selected="false" aria-controls="panel-mine" onclick="showTab('mine')">我的领取</button>
 </div>
 <div class="tab-panel" id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
+<div class="toolbar">
+<label class="search-box"><span aria-hidden="true">🔍</span><input id="deal-search" type="search" placeholder="搜索工具、用途或额度" aria-label="搜索额度" oninput="setSearch(this.value)"><kbd>/</kbd></label>
+<select class="fine" id="fine-select" aria-label="按细分类别筛选" onchange="setFine(this.value)"><option value="all">全部类别</option>{FINE_OPTIONS}</select>
+<label class="check-label"><input type="checkbox" id="hide-claimed" onchange="setHideClaimed(this.checked)"> 隐藏已领</label>
+<button class="mini-btn" id="batch-enter" onclick="enterBatch()">批量代领</button>
+</div>
+<div class="batch-banner" id="batch-banner" hidden><span>批量代领：只显示已实测、免绑卡且未领取的项目，限时发码项目已排除。勾选后复制一条合并提示词。</span><button class="mini-btn" onclick="exitBatch()">退出批量</button></div>
 <div class="filters">
 <div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
 <div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="false" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="true" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
@@ -491,29 +562,51 @@ index_body = f"""
 <p class="sub">只发现、不到账，不是MUSE代领清单；最高标已核实/⏳待实测，绝不标 ✅。抓取类工具注意目标站规则与频率，含 cookie/密钥的注意凭证保管，自托管+AI key 的可能产生费用。</p>
 <div class="grid">{tool_cards}</div>
 </div>
+<div class="tab-panel" id="panel-mine" role="tabpanel" aria-labelledby="tab-mine" hidden>
+<h2>我的领取</h2>
+<p class="sub">只保存在这台设备的浏览器中（localStorage），不需要登录，换设备不会同步。</p>
+<div id="mine-list"></div>
+</div>
+<div class="batch-bar" id="batch-bar" hidden><span id="batch-count">已选 0 项</span><button id="batch-copy" disabled onclick="copyBatch(this)">复制批量提示词</button></div>
 <script>
 function showTab(name, updateHash){{
-  document.getElementById('panel-deals').hidden = name !== 'deals';
-  document.getElementById('panel-sources').hidden = name !== 'sources';
-  document.getElementById('tab-deals').setAttribute('aria-selected', name === 'deals');
-  document.getElementById('tab-sources').setAttribute('aria-selected', name === 'sources');
-  if (updateHash !== false) history.replaceState(null, '', name === 'sources' ? '#sources' : '#deals');
+  ['deals','sources','mine'].forEach(function(n){{
+    document.getElementById('panel-' + n).hidden = name !== n;
+    document.getElementById('tab-' + n).setAttribute('aria-selected', name === n);
+  }});
+  if (name === 'mine') renderMine();
+  if (updateHash !== false) history.replaceState(null, '', '#' + name);
 }}
-showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
-window.addEventListener('hashchange', function(){{ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); }});
+function tabFromHash(){{ var h = location.hash.replace('#','');
+  return (h === 'sources' || h === 'mine') ? h : 'deals'; }}
+showTab(tabFromHash(), false);
+window.addEventListener('hashchange', function(){{ showTab(tabFromHash(), false); }});
 var PROMPTS = {PROMPTS_JSON};
-var dealFilter = {{tested: 'all', status: 'active', category: 'all', nocard: 'all'}};
+var DEALS_META = {DEALS_META_JSON};
+var dealFilter = {{tested: 'all', status: 'active', category: 'all', nocard: 'all', fine: 'all', q: '', hideClaimed: false}};
+var batchMode = false;
 function applyFilters(){{
-  var visible = 0;
+  var visible = 0, claimed = getClaimed();
   document.querySelectorAll('#deal-grid .card').forEach(function(card){{
-    var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
-          && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status)
-          && (dealFilter.category === 'all' || card.dataset.category === dealFilter.category)
-          && (dealFilter.nocard === 'all' || card.dataset.nocard === dealFilter.nocard);
+    var ok;
+    if (batchMode) {{
+      ok = card.dataset.batch === '1' && !claimed[card.dataset.slug];
+    }} else {{
+      ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
+        && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status)
+        && (dealFilter.category === 'all' || card.dataset.category === dealFilter.category)
+        && (dealFilter.nocard === 'all' || card.dataset.nocard === dealFilter.nocard)
+        && (dealFilter.fine === 'all' || card.dataset.fine === dealFilter.fine)
+        && (!dealFilter.q || card.dataset.search.indexOf(dealFilter.q) !== -1)
+        && (!dealFilter.hideClaimed || !claimed[card.dataset.slug]);
+    }}
     card.hidden = !ok;
     if (ok) visible++;
   }});
   document.getElementById('deal-empty').hidden = visible !== 0;
+  document.getElementById('deal-empty').textContent = batchMode
+    ? '没有可批量代领的项目了（已实测、免绑卡、未领取的都领完了）。'
+    : '没有符合的条目，换个筛选试试。';
 }}
 function setFilter(key, value, btn){{
   dealFilter[key] = value;
@@ -521,11 +614,109 @@ function setFilter(key, value, btn){{
   chips.forEach(function(c){{ c.setAttribute('aria-pressed', c === btn); }});
   applyFilters();
 }}
+function setSearch(v){{ dealFilter.q = v.trim().toLowerCase(); applyFilters(); }}
+function setFine(v){{ dealFilter.fine = v; applyFilters(); }}
+function setHideClaimed(v){{ dealFilter.hideClaimed = v; applyFilters(); }}
+document.addEventListener('keydown', function(e){{
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {{
+    e.preventDefault(); showTab('deals'); document.getElementById('deal-search').focus();
+  }}
+}});
+function enterBatch(){{
+  batchMode = true; document.body.classList.add('batch-mode');
+  document.getElementById('batch-banner').hidden = false;
+  document.getElementById('batch-bar').hidden = false;
+  document.getElementById('batch-enter').hidden = true;
+  applyFilters(); updateBatchBar();
+  if (window.umami) umami.track('batch-enter');
+}}
+function exitBatch(){{
+  batchMode = false; document.body.classList.remove('batch-mode');
+  document.getElementById('batch-banner').hidden = true;
+  document.getElementById('batch-bar').hidden = true;
+  document.getElementById('batch-enter').hidden = false;
+  document.querySelectorAll('.batch-pick').forEach(function(c){{ c.checked = false; }});
+  applyFilters();
+}}
+function pickedSlugs(){{
+  var out = [];
+  document.querySelectorAll('.batch-pick:checked').forEach(function(c){{
+    if (!c.closest('.card').hidden) out.push(c.value);
+  }});
+  return out;
+}}
+function updateBatchBar(){{
+  var n = pickedSlugs().length;
+  document.getElementById('batch-count').textContent = '已选 ' + n + ' 项';
+  document.getElementById('batch-copy').disabled = n === 0;
+}}
+function copyBatch(btn){{
+  var slugs = pickedSlugs(); if (!slugs.length) return;
+  var lines = ['帮我批量领取下面 ' + slugs.length + ' 项免费额度，逐项操作、逐项核实到账：', ''];
+  slugs.forEach(function(slug, i){{
+    var m = DEALS_META[slug];
+    lines.push((i + 1) + '. ' + m.name + '（' + m.quota + '）');
+    lines.push('   官方入口：' + m.url);
+    lines.push('   详情页（领取规则与坑都在这里，先读）：' + m.detail);
+  }});
+  lines.push('');
+  lines.push('统一规则：用我自己设备的浏览器操作；每项费用上限 0，只开免费档，不绑卡、不订阅、不充值、不购买。');
+  lines.push('每项先读详情页的领取规则与停止条件再动手；遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。');
+  lines.push('不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。');
+  lines.push('每项领完核实额度是否到账（金额、有效期、限制）并逐项汇报，截图或把页面原文告诉我；不要创建或展示 API Key 明文，不要外传。');
+  lines.push('某一项卡住或要求绑卡时跳过它、继续下一项，最后汇总哪几项到账、哪几项卡在哪。');
+  copyText(lines.join('\\n'), btn, 'copy-batch-prompt', slugs.join(','));
+}}
+function renderMine(){{
+  var claimed = getClaimed(), slugs = Object.keys(claimed)
+    .sort(function(a, b){{ return claimed[b] < claimed[a] ? -1 : 1; }});
+  var box = document.getElementById('mine-list');
+  if (!slugs.length) {{
+    box.innerHTML = '<section><p>还没有领取记录。在清单中点「标为已领」，这里会帮你记住。</p>'
+      + '<button onclick="showTab(\\'deals\\')">去看额度清单</button></section>';
+    return;
+  }}
+  box.innerHTML = slugs.map(function(slug){{
+    var m = DEALS_META[slug]; if (!m) return '';
+    return '<section class="mine-item"><div><a href="/deals/' + slug + '/"><b>' + m.name + '</b></a>'
+      + '<div class="note">' + m.quota + ' · 标记于 ' + claimed[slug] + '</div></div>'
+      + '<button class="mini-btn" onclick="toggleClaim(\\'' + slug + '\\')">取消标记</button></section>';
+  }}).join('');
+}}
 applyFilters();
 </script>
 """
 (ROOT / "index.html").write_text(page("交给 Muse 领｜能让 Muse 帮你领的免费额度",
     "只收能直接交给 Muse 领的 AI 免费额度，标 ✅ 的已实测到账、标 ⏳ 的待实测明说，复制一句话让 Muse 帮你领。", index_body, "/"), encoding="utf-8")
+
+def confirm_table(d):
+    c = conditions(d)
+    cond = [d["need"]]
+    if c["no_card"]:
+        cond.append("免绑卡（已确认）")
+    elif c["no_card"] is None:
+        cond.append("是否需绑卡未核实，注册时如要求绑卡停下来汇报")
+    if c["work_email"]:
+        cond.append("需工作/域名邮箱注册")
+    cycle = CYCLE_LABEL.get(c["cycle"], "未知")
+    valid = d.get("valid_note") or "页面未显示到期日，未知"
+    risks = []
+    if c["training_risk"]:
+        risks.append("数据训练/数据风险，敏感内容不要发")
+    if c["real_name"] == "possible":
+        risks.append("可能需要手机号/实名（待实测确认）")
+    if not d["tested"]:
+        risks.append("尚未实测到账，额度与门槛以官方页和实测为准")
+    if d.get("status") == "expired":
+        risks.append("已过期，新注册已关闭")
+    risk = "；".join(risks) if risks else "无明显风险（以实测记录为准）"
+    rows = [("领取条件", "；".join(cond)), ("额度周期", cycle), ("有效期", valid),
+            ("风险提示", risk),
+            ("最后核实", f"{d['verified']}（{'✅ 已实测到账' if d['tested'] else '⏳ 待实测'}）")]
+    return ('<section><h2>领取前确认</h2><table class="confirm">'
+            + "".join(f"<tr><th>{k}</th><td>{html.escape(v)}</td></tr>" for k, v in rows)
+            + "</table></section>")
 
 for d in DEALS:
     p = prompt(d)
@@ -537,12 +728,17 @@ for d in DEALS:
 <p>{html.escape(d['quota_note'])}</p>
 <p>你需要配合的一步：<b>{html.escape(d['need'])}</b></p>
 <p>官方入口：<a href="{d['url']}" rel="nofollow noopener" target="_blank">{d['url']}</a></p>{tags_html(d)}</section>
-<section><h2>复制给 Muse</h2><pre id="prompt">{html.escape(p)}</pre>
+{confirm_table(d)}
+<section><h2>复制给 Muse</h2>
 <button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', '{d['slug']}')">复制提示词</button>
 <button class="mini-btn" style="margin-left:10px" onclick="copyText('{SITE}/deals/{d['slug']}/', this, 'copy-link', '{d['slug']}')">复制本页链接</button>
+<button class="mini-btn claim-btn" style="margin-left:10px" data-claim-slug="{d['slug']}" aria-pressed="false" onclick="toggleClaim('{d['slug']}')">标为已领</button>
 <a class="btn2" href="{d['url']}" rel="nofollow noopener" target="_blank">打开官方入口 →</a>
+<details class="prompt-fold"><summary>交给 Muse 的提示词全文（点开预览）</summary><pre id="prompt">{html.escape(p)}</pre></details>
 <p class="note">给 Agent 的机器可读版：<a href="/deals/{d['slug']}.md">Markdown</a> · <a href="/deals.json">deals.json</a> · <a href="/llms.txt">llms.txt</a></p></section>
 <section><h2>实测记录与坑</h2><p>{html.escape(d['notes'])}</p><p>{html.escape(d['rules'])}</p></section>
+<section><h2>官方来源</h2><p><a href="{d['url']}" rel="nofollow noopener" target="_blank">{html.escape(d['name'])} 官方入口 ↗</a></p>
+<p class="note">额度数字以厂商官方页与本站实测记录为准，核实于 {d['verified']}。</p></section>
 """
     out = ROOT / "deals" / d["slug"]
     out.mkdir(parents=True, exist_ok=True)
@@ -581,6 +777,7 @@ def deal_public(d):
     c = conditions(d)
     return {
         "slug": d["slug"], "name": d["name"], "category": d.get("category", "other"),
+        "fine_category": FINE_CAT.get(d["slug"], d["cat"]), "batch_eligible": batch_eligible(d),
         "type": d["cat"], "quota": d["quota"], "quota_note": d["quota_note"],
         "tested": d["tested"], "status": d.get("status", "active"),
         "verified": d["verified"], "valid_note": d.get("valid_note", ""),

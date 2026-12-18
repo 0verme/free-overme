@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-18"
 
 # level: yellow=需本人配合一步 / pending=待实测
 # status: active=有效 / expired=已过期（过期改 status 即自动进已过期筛选）；valid_note=有效期备注（可选）
@@ -158,6 +158,30 @@ DEALS = [
       need="预计：本人点 OAuth 授权（或设密码 + 邮箱验证码）",
       rules="中转类服务：先确认官方站再注册，不要绑卡、不要充值，敏感内容不要发。",
       notes="待实测（2026-12-17 线索）：同模型免费 API、0 刀注册建 Key；中转有跑路与数据风险，以实测后更新为准。"),
+ dict(slug="voyage-ai", name="Voyage AI", cat="Embedding / Rerank API",
+      quota="每模型首 2 亿 Tokens 免费", quota_note="voyage-4 系列、rerank-3 等当前模型每模型各 2 亿；finance/law 各 5,000 万，Batch API 不适用",
+      level="pending", tested=False, verified="2026-12-18",
+      status="active", category="token", valid_note="一次性免费 tokens · 官方未写到期日",
+      url="https://docs.voyageai.com/docs/pricing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权），并确认是否要求绑卡",
+      rules="只用有免费额度的当前模型（voyage-4 系列、rerank-3 / rerank-3-lite 等），旧模型没有免费 tokens。不要用 Batch API——官方写明免费额度不适用于 Batch，Batch 用量会真收费。注册如要求绑卡，停下来汇报，不要硬闯。免费额度用完后按量计费，用量接近上限就停，不要为继续用而绑卡。",
+      notes="待实测（2026-12-18 官方定价文档核实）：每个账号在 voyage-4-large / voyage-4 / voyage-4-lite / voyage-context-4 / voyage-code-4 上各有首 2 亿 tokens 免费，rerank-3 / rerank-3-lite 同样各 2 亿，voyage-finance-2 / voyage-law-2 各 5,000 万；多模态模型另有 2 亿文本 tokens + 1500 亿像素。官方未写免费额度到期日，也未在定价页写明注册是否需绑卡，以实测后更新为准。"),
+ dict(slug="exa", name="Exa 搜索 API", cat="搜索 API",
+      quota="每月 $10 + 一次性 $10 bonus", quota_note="Starter 免费档免付款方式，约 2,500 次 Lite 搜索/月；完成 onboarding 再得 $10",
+      level="pending", tested=False, verified="2026-12-18",
+      status="active", category="token", valid_note="每月 1 日重置至 $10 · 不累积",
+      url="https://exa.ai/pricing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权），并完成控制台 onboarding",
+      rules="只开免费 Starter 档，不要绑卡、不要充值、不要升级 Developer/Growth。只有账号的第一个 team 有每月 $10 额度，多开 team 没有。Deep Search、Agent 等高价接口消耗很快，先用 Lite Search 验证，不要一上来跑高价接口。免费余额每月 1 日重置回 $10、不累积，月底不用作废。",
+      notes="待实测（2026-12-18 官方定价页核实）：Starter 免费档每月 $10 credits、免付款方式，官方口径约 2,500 次 Lite 搜索；完成 onboarding 一次性再得 $10 bonus（官方文档称该 bonus 不过期）。聚合站旧口径「注册 $20 + 每月 $10」与官方现口径不符，以官方为准。"),
+ dict(slug="linkup", name="Linkup 搜索 API", cat="搜索 API",
+      quota="$20/月（补足至 $20）", quota_note="专业邮箱注册自动到账 $20，符合条件的账号每月补足回 $20；约 4,000 次标准搜索",
+      level="pending", tested=False, verified="2026-12-18",
+      status="active", category="token", valid_note="每月补足至 $20",
+      url="https://docs.linkup.so/pages/documentation/platform/pricing",
+      need="本人用专业/域名邮箱收验证码注册（个人邮箱可能拿不到额度）",
+      rules="必须用专业（工作/域名）邮箱注册，个人邮箱注册官方不承诺给 $20。不要充值、不要绑卡。标准搜索 $0.005/次，deep 搜索 $0.05/次、Research 最高 $2.50/次，消耗很快，先用标准搜索验证。余额耗尽 API 返回 429，不会自动扣费；不要为继续用而充值，先停下来汇报。",
+      notes="待实测（2026-12-18 官方计费文档核实，文档 2026-12-17 更新）：专业邮箱首次注册自动到账 $20，符合条件的账号每月补足回 $20（是补足到 $20，不是每月再加 $20）；官方未细说 eligible 的判定条件，也未写注册是否需绑卡，以实测后更新为准。"),
 ]
 
 # 发现工具：只发现、不到账，不是MUSE代领清单；最高标已核实/⏳待实测，绝不标 ✅

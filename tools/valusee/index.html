@@ -4,7 +4,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>ValuSee 见值｜发现工具｜交给 Muse 领</title><meta name="description" content="ValuSee 见值：截图核同款、算真实到手价、看购买风险，买后跟踪降价与保价期限；不自动下单。 只发现、不到账，⏳ 待实测。">
-<link rel="canonical" href="https://free.overme.cn/tools/valusee/"><style>
+<link rel="canonical" href="https://free.overme.cn/tools/valusee/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="交给 Muse 领">
+<meta property="og:title" content="ValuSee 见值｜发现工具｜交给 Muse 领"><meta property="og:description" content="ValuSee 见值：截图核同款、算真实到手价、看购买风险，买后跟踪降价与保价期限；不自动下单。 只发现、不到账，⏳ 待实测。">
+<meta property="og:url" content="https://free.overme.cn/tools/valusee/"><meta property="og:image" content="https://free.overme.cn/icon-192.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="ValuSee 见值｜发现工具｜交给 Muse 领">
+<meta name="twitter:description" content="ValuSee 见值：截图核同款、算真实到手价、看购买风险，买后跟踪降价与保价期限；不自动下单。 只发现、不到账，⏳ 待实测。"><meta name="twitter:image" content="https://free.overme.cn/icon-192.png">
+<style>
 :root{--bg:#faf9f7;--card:#fff;--ink:#1a1a18;--mut:#6b6b66;--line:#e7e4de;--acc:#b45309;--yel:#fef3c7;--yelink:#92400e;--gry:#f0efec}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
@@ -39,7 +45,18 @@ a{color:var(--acc)}
 .card.expired{opacity:.55}
 .b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
 .empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
-</style></head>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.stat .n{color:var(--acc);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--gry);color:var(--mut);font-weight:600}
+.t-good{background:#dcfce7;color:#166534}.t-warn{background:var(--yel);color:var(--yelink)}.t-risk{background:#fee2e2;color:#991b1b}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--acc);color:#fff}
+.mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+</style><script defer src="https://stats.overme.cn/script.js" data-website-id="faeced64-4d3e-47f3-93aa-f7b676b513d6" data-domains="free.overme.cn"></script></head>
 <body><div class="wrap">
 <p><a href="/#sources">← 来源与发现工具</a></p>
 <header><span class="badge b-pending">⏳ 待实测</span>
@@ -49,10 +66,25 @@ a{color:var(--acc)}
 <p>使用门槛：<b>注册账号 + 自备 OpenAI 兼容 LLM API Key；识别结果需人工确认</b></p>
 <p>官方/仓库入口：<a href="https://github.com/biheto/ValuSee" rel="nofollow noopener" target="_blank">https://github.com/biheto/ValuSee</a></p></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">帮我核实 ValuSee（仓库 https://github.com/biheto/ValuSee ，在线站 valusee.com）：先只读看它需要什么、费用怎么产生，再陪我完成注册和第一次对比。注册验证码和 LLM API Key 停下等我本人填，不要展示 Key 明文；先说清费用上限。截图前提醒我遮挡订单号、地址等个人信息；不下单、不付款，结论标注是估算。</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'tool-valusee')">复制提示词</button>
 <a class="btn2" href="https://github.com/biheto/ValuSee" rel="nofollow noopener" target="_blank">打开官方/仓库入口 →</a></section>
 <section><h2>风险与坑</h2><p>无免费额度：智能对比用你自己的 LLM Key，可能产生模型费用，介意勿填主账号 Key。截图可能含订单号、地址、账号信息，上传前先遮挡个人信息。全平台实时价依赖平台授权，未配置的数据源可能为空；到手价是估算，以结算页为准。扩展只读你已打开的商品页，不要绕登录/验证码。</p></section>
 <section><h2>核实记录</h2><p>核实于 2026-12-16：MIT 开源、维护活跃，有在线站 valusee.com（入口见仓库）。识别要人工确认，登录价/个性化优惠无法公开验证时需扩展重新确认。在线站实际搜索覆盖与付费档未注册核实。实测标准：注册后填低额度 Key、传一张无个人信息截图跑一次对比并记录花费，再标已实测可用。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
-</div></body></html>
+</div><script>
+function copyText(text, btn, event, slug){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (window.umami && event) umami.track(event, {slug: slug || ''}); }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+</script></body></html>

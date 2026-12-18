@@ -1,0 +1,47 @@
+# 交给 Muse 领（free.overme.cn）
+
+> 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
+> 账号自带、无需领取动作的免费层不收录。
+
+最近更新：2026-12-18；✅ 已实测 12 条，⏳ 待实测 8 条。
+
+## 给 Agent 的执行规则
+
+- 费用上限 0：只开免费档，不绑卡、不订阅、不充值；遇到绑卡/实名/付费墙停下来汇报，不要硬闯。
+- 设密码、邮箱验证码、扫码、OAuth 授权由用户本人处理，Agent 停下来等。
+- 不勾营销邮件，不开启数据训练类可选授权，不多开账号。
+- 领完核实到账（金额、有效期、限制）并汇报；API Key 不展示、不外传明文。
+- conditions.no_card 为 null 表示未核实，不要默认免绑卡。
+
+## 机器可读数据
+
+- 全部条目结构化数据：https://free.overme.cn/deals.json
+- 每条 Markdown：https://free.overme.cn/deals/<slug>.md
+
+## 条目清单
+
+- ✅ [AssemblyAI](https://free.overme.cn/deals/assemblyai.md)：$50 免费额度，语音转写 API，核实于 2026-12-17
+- ✅ [OpenRouter 免费模型](https://free.overme.cn/deals/openrouter.md)：免费模型 50 次/天，大模型 API，核实于 2026-12-17
+- ✅ [Gladia](https://free.overme.cn/deals/gladia.md)：€50 免费额度，语音转写 API，核实于 2026-12-17
+- ✅ [ScoutCode](https://free.overme.cn/deals/scoutcode.md)：免费账号 400 请求/天 + 每周 $5 桌面额度，AI 编程，核实于 2026-12-17
+- ✅ [Deepgram](https://free.overme.cn/deals/deepgram.md)：$200 免费额度，语音转写 API，核实于 2026-12-17
+- ✅ [You.com 搜索 API](https://free.overme.cn/deals/you-com.md)：$100 免费额度（$10 + $90），搜索 API，核实于 2026-12-17
+- ✅ [DeepL API](https://free.overme.cn/deals/deepl-api.md)：免费 100 万字符，翻译 API，核实于 2026-12-17
+- ✅ [Unstructured](https://free.overme.cn/deals/unstructured.md)：$150 一次性额度，文档解析 API，核实于 2026-12-17
+- ✅ [Yunamo 免费终身域名](https://free.overme.cn/deals/yunamo.md)：终身免费二级域名，免费域名，核实于 2026-12-16
+- ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
+- ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
+- ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
+- ⏳ [Voyage AI](https://free.overme.cn/deals/voyage-ai.md)：每模型首 2 亿 Tokens 免费，Embedding / Rerank API，核实于 2026-12-18
+- ⏳ [Exa 搜索 API](https://free.overme.cn/deals/exa.md)：每月 $10 + 一次性 $10 bonus，搜索 API，核实于 2026-12-18
+- ⏳ [Linkup 搜索 API](https://free.overme.cn/deals/linkup.md)：$20/月（补足至 $20），搜索 API，核实于 2026-12-18
+- ⏳ [商汤 SenseNova Token Plan](https://free.overme.cn/deals/sensenova.md)：公测免费额度，大模型 API，核实于 2026-12-17
+- ⏳ [Bohrium](https://free.overme.cn/deals/bohrium.md)：30 天 Plus + 10,000 光子，AI 科研平台，核实于 2026-12-17
+- ⏳ [String](https://free.overme.cn/deals/string.md)：新号送 $5，大模型 API，核实于 2026-12-17
+- ⏳ [云知声 U Plan](https://free.overme.cn/deals/unisound-uplan.md)：每周 2,500 积分，语音 API，核实于 2026-12-17
+- ⏳ [TokenRouter](https://free.overme.cn/deals/tokenrouter.md)：免费模型 API，大模型 API 中转，核实于 2026-12-17
+- ⏳ [Inception Mercury](https://free.overme.cn/deals/inception-mercury.md)：1 亿免费 Tokens，大模型 API，核实于 2026-12-17（已过期）
+
+## 来源与发现工具
+
+本站线索来自聚合站与社区，数字一律回厂商官方页核实、实测后自写；发现工具只发现、不到账，见首页「来源与发现工具」Tab。

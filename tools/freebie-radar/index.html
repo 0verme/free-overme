@@ -4,7 +4,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>Freebie Radar 白嫖雷达｜发现工具｜交给 Muse 领</title><meta name="description" content="Freebie Radar 白嫖雷达：116 个源定时采集 + AI 定级过滤假福利，可 Telegram 推送；有在线演示可先看。 只发现、不到账，⏳ 待实测。">
-<link rel="canonical" href="https://free.overme.cn/tools/freebie-radar/"><style>
+<link rel="canonical" href="https://free.overme.cn/tools/freebie-radar/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="交给 Muse 领">
+<meta property="og:title" content="Freebie Radar 白嫖雷达｜发现工具｜交给 Muse 领"><meta property="og:description" content="Freebie Radar 白嫖雷达：116 个源定时采集 + AI 定级过滤假福利，可 Telegram 推送；有在线演示可先看。 只发现、不到账，⏳ 待实测。">
+<meta property="og:url" content="https://free.overme.cn/tools/freebie-radar/"><meta property="og:image" content="https://free.overme.cn/icon-192.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Freebie Radar 白嫖雷达｜发现工具｜交给 Muse 领">
+<meta name="twitter:description" content="Freebie Radar 白嫖雷达：116 个源定时采集 + AI 定级过滤假福利，可 Telegram 推送；有在线演示可先看。 只发现、不到账，⏳ 待实测。"><meta name="twitter:image" content="https://free.overme.cn/icon-192.png">
+<style>
 :root{--bg:#faf9f7;--card:#fff;--ink:#1a1a18;--mut:#6b6b66;--line:#e7e4de;--acc:#b45309;--yel:#fef3c7;--yelink:#92400e;--gry:#f0efec}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
@@ -39,7 +45,18 @@ a{color:var(--acc)}
 .card.expired{opacity:.55}
 .b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
 .empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
-</style></head>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.stat .n{color:var(--acc);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--gry);color:var(--mut);font-weight:600}
+.t-good{background:#dcfce7;color:#166534}.t-warn{background:var(--yel);color:var(--yelink)}.t-risk{background:#fee2e2;color:#991b1b}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--acc);color:#fff}
+.mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+</style><script defer src="https://stats.overme.cn/script.js" data-website-id="faeced64-4d3e-47f3-93aa-f7b676b513d6" data-domains="free.overme.cn"></script></head>
 <body><div class="wrap">
 <p><a href="/#sources">← 来源与发现工具</a></p>
 <header><span class="badge b-pending">⏳ 待实测</span>
@@ -49,10 +66,25 @@ a{color:var(--acc)}
 <p>使用门槛：<b>Docker + 常开机器；AI 审核自备 API key；推送自建 Telegram Bot</b></p>
 <p>官方/仓库入口：<a href="https://github.com/ZiChuanLan/freebie-radar" rel="nofollow noopener" target="_blank">https://github.com/ZiChuanLan/freebie-radar</a></p></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">帮我核实 Freebie Radar（https://github.com/ZiChuanLan/freebie-radar）：先打开在线演示 radar.zichuanlan.top，筛近 7 天真正免费、免绑卡的 AI 额度条目并附原链接，不要部署。如果要自托管，先列清服务器、AI key、Telegram Bot 的成本和抓取合规风险，等我确认再动手；不下单、不付款、不填账号密码。</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'tool-freebie-radar')">复制提示词</button>
 <a class="btn2" href="https://github.com/ZiChuanLan/freebie-radar" rel="nofollow noopener" target="_blank">打开官方/仓库入口 →</a></section>
 <section><h2>风险与坑</h2><p>五条里最重：自托管要服务器，AI 审核自备 key 可能产生费用，与MUSE代领清单「费用上限 0」不同，先算成本再部署。大规模抓取 + 过盾组件 + 部分源登录态采集，ToS 与封号风险显著，遵守各站条款、控制频率。AI 审核会把采集内容发给所选 AI 服务商；公网部署必须强密码与反代防护。只用于福利发现，不引流拼车/资源搜索等灰色频道。</p></section>
 <section><h2>核实记录</h2><p>核实于 2026-12-16：MIT，116 个内置源（默认启用 67 个），在线演示 radar.zichuanlan.top 可打开。建议先用演示站筛线索验证命中率，不要一上来部署全套。实测标准：用演示站连续筛一周线索统计可代领命中率，或真部署一次，再标已实测可用。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
-</div></body></html>
+</div><script>
+function copyText(text, btn, event, slug){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (window.umami && event) umami.track(event, {slug: slug || ''}); }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+</script></body></html>

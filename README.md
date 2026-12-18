@@ -5,7 +5,10 @@
 ## 结构
 - `build.py` — 生成器，数据在文件顶部 DEALS 列表，改完跑 `python3 build.py`
 - `index.html` + `deals/<slug>/index.html` — 生成的静态页（部署的就是这些）
+- `deals.json` / `llms.txt` / `deals/<slug>.md` — 给 Agent 的机器可读版（生成器自动输出）
 - `sitemap.xml` / `robots.txt` / `data.json`
+- 条件标签在 build.py 的 `CONDITIONS` 表（免绑卡/工作邮箱/实名/训练风险/周期），只写有依据的，未核实的 `no_card=None` 不标免绑卡；新条目同步补一行
+- 统计走自托管 Umami（stats.overme.cn 的 free.overme.cn 站点），复制按钮发 `copy-prompt` / `copy-link` 事件
 
 ## 部署（Cloudflare Pages）
 1. GitHub 建仓库（建议名 `free-overme`），把本目录推上去
@@ -21,7 +24,8 @@
 4. 过期条目及时下架或标注
 
 ## 待办
-- [ ] 首页放站长 Muse 邀请码（新用户 48 小时内兑换）
-- [ ] Gladia / ScoutCode 实测
-- [ ] AssemblyAI 额度核实
-- [ ] 复制按钮点击统计（验证需求）
+- [x] Gladia / ScoutCode 实测（2026-12-17）
+- [x] AssemblyAI 额度核实（2026-12-17，$50）
+- [x] 复制按钮点击统计（2026-12-18 接入 Umami 事件）
+- [ ] 待实测队列：商汤 / Bohrium / String / 云知声 / TokenRouter / Voyage AI / Exa / Linkup
+

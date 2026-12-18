@@ -4,7 +4,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>Deepgram 免费额度｜交给 Muse 领</title><meta name="description" content="Deepgram $200 免费额度，复制提示词让 Muse 帮你领。新账号赠金，约 43,000 分钟 Nova-3 转写，免信用卡；官方定价页写无过期。">
-<link rel="canonical" href="https://free.overme.cn/deals/deepgram/"><style>
+<link rel="canonical" href="https://free.overme.cn/deals/deepgram/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="交给 Muse 领">
+<meta property="og:title" content="Deepgram 免费额度｜交给 Muse 领"><meta property="og:description" content="Deepgram $200 免费额度，复制提示词让 Muse 帮你领。新账号赠金，约 43,000 分钟 Nova-3 转写，免信用卡；官方定价页写无过期。">
+<meta property="og:url" content="https://free.overme.cn/deals/deepgram/"><meta property="og:image" content="https://free.overme.cn/icon-192.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Deepgram 免费额度｜交给 Muse 领">
+<meta name="twitter:description" content="Deepgram $200 免费额度，复制提示词让 Muse 帮你领。新账号赠金，约 43,000 分钟 Nova-3 转写，免信用卡；官方定价页写无过期。"><meta name="twitter:image" content="https://free.overme.cn/icon-192.png">
+<style>
 :root{--bg:#faf9f7;--card:#fff;--ink:#1a1a18;--mut:#6b6b66;--line:#e7e4de;--acc:#b45309;--yel:#fef3c7;--yelink:#92400e;--gry:#f0efec}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
@@ -39,7 +45,18 @@ a{color:var(--acc)}
 .card.expired{opacity:.55}
 .b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
 .empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
-</style></head>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.stat .n{color:var(--acc);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--gry);color:var(--mut);font-weight:600}
+.t-good{background:#dcfce7;color:#166534}.t-warn{background:var(--yel);color:var(--yelink)}.t-risk{background:#fee2e2;color:#991b1b}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--acc);color:#fff}
+.mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+</style><script defer src="https://stats.overme.cn/script.js" data-website-id="faeced64-4d3e-47f3-93aa-f7b676b513d6" data-domains="free.overme.cn"></script></head>
 <body><div class="wrap">
 <p><a href="/">← 全部额度</a></p>
 <header><span class="badge b-tested">✅ 已实测</span><h1>Deepgram 免费额度：复制这句话让 Muse 帮你领</h1>
@@ -47,12 +64,29 @@ a{color:var(--acc)}
 <section><h2>额度</h2><div class="quota">$200 免费额度</div>
 <p>新账号赠金，约 43,000 分钟 Nova-3 转写，免信用卡；官方定价页写无过期</p>
 <p>你需要配合的一步：<b>本人点 Google/GitHub OAuth 授权</b></p>
-<p>官方入口：<a href="https://deepgram.com/pricing" rel="nofollow noopener" target="_blank">https://deepgram.com/pricing</a></p></section>
+<p>官方入口：<a href="https://deepgram.com/pricing" rel="nofollow noopener" target="_blank">https://deepgram.com/pricing</a></p><div class="tags"><span class="tag t-good">免绑卡</span><span class="tag">一次性额度</span></div></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">帮我领 Deepgram 的 $200 免费额度，官方入口：https://deepgram.com/pricing 。
 要求：用我自己设备的浏览器操作；费用上限 0，只开 Pay as you go 免费档，不绑卡、不订阅、不选 Growth。注册时遇到设密码、邮箱验证码、OAuth 授权就停下来等我本人处理。不要多开账号，不要勾营销邮件，不要开启数据训练类可选授权。领完核实 $200 是否到账、控制台显示的有效期和限制，截图或把页面原文告诉我；不要创建或展示 API Key 明文。</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
-<a class="btn2" href="https://deepgram.com/pricing" rel="nofollow noopener" target="_blank">打开官方入口 →</a></section>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'deepgram')">复制提示词</button>
+<button class="mini-btn" style="margin-left:10px" onclick="copyText('https://free.overme.cn/deals/deepgram/', this, 'copy-link', 'deepgram')">复制本页链接</button>
+<a class="btn2" href="https://deepgram.com/pricing" rel="nofollow noopener" target="_blank">打开官方入口 →</a>
+<p class="note">给 Agent 的机器可读版：<a href="/deals/deepgram.md">Markdown</a> · <a href="/deals.json">deals.json</a> · <a href="/llms.txt">llms.txt</a></p></section>
 <section><h2>实测记录与坑</h2><p>实测到账（2026-12-17）：Google 注册后控制台显示 Credits $200.00，Credit history 有一条 $200 Promotional 记录，Pay As You Go 档，未绑卡、Auto-reload 关闭。坑：控制台没有给这笔赠金显示到期日，官网定价页写 no expiration、二手称 1 年过期，口径冲突未解，别默认永久；转写附加项（说话人分离、关键词等）另行计费，会加速消耗赠金。API key 需在控制台手动创建。</p><p>只开 Pay as you go 的免费 $200，不要选 Growth（$4,000+/年预付），不要绑卡。额度用完且无卡在档时请求会返回 402，不会自动扣费；不要为了继续用而绑卡，先停下来汇报。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
-</div></body></html>
+</div><script>
+function copyText(text, btn, event, slug){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (window.umami && event) umami.track(event, {slug: slug || ''}); }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+</script></body></html>

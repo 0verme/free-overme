@@ -4,7 +4,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>找羊毛 Skill｜发现工具｜交给 Muse 领</title><meta name="description" content="找羊毛 Skill：让你的 Agent 巡查好价/银行立减金/话费/AI 免费额度，同款只推一次，全程只读不下单。 只发现、不到账，⏳ 待实测。">
-<link rel="canonical" href="https://free.overme.cn/tools/zhao-yang-mao/"><style>
+<link rel="canonical" href="https://free.overme.cn/tools/zhao-yang-mao/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="交给 Muse 领">
+<meta property="og:title" content="找羊毛 Skill｜发现工具｜交给 Muse 领"><meta property="og:description" content="找羊毛 Skill：让你的 Agent 巡查好价/银行立减金/话费/AI 免费额度，同款只推一次，全程只读不下单。 只发现、不到账，⏳ 待实测。">
+<meta property="og:url" content="https://free.overme.cn/tools/zhao-yang-mao/"><meta property="og:image" content="https://free.overme.cn/icon-192.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="找羊毛 Skill｜发现工具｜交给 Muse 领">
+<meta name="twitter:description" content="找羊毛 Skill：让你的 Agent 巡查好价/银行立减金/话费/AI 免费额度，同款只推一次，全程只读不下单。 只发现、不到账，⏳ 待实测。"><meta name="twitter:image" content="https://free.overme.cn/icon-192.png">
+<style>
 :root{--bg:#faf9f7;--card:#fff;--ink:#1a1a18;--mut:#6b6b66;--line:#e7e4de;--acc:#b45309;--yel:#fef3c7;--yelink:#92400e;--gry:#f0efec}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
@@ -39,7 +45,18 @@ a{color:var(--acc)}
 .card.expired{opacity:.55}
 .b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
 .empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
-</style></head>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.stat .n{color:var(--acc);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--gry);color:var(--mut);font-weight:600}
+.t-good{background:#dcfce7;color:#166534}.t-warn{background:var(--yel);color:var(--yelink)}.t-risk{background:#fee2e2;color:#991b1b}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--acc);color:#fff}
+.mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
+</style><script defer src="https://stats.overme.cn/script.js" data-website-id="faeced64-4d3e-47f3-93aa-f7b676b513d6" data-domains="free.overme.cn"></script></head>
 <body><div class="wrap">
 <p><a href="/#sources">← 来源与发现工具</a></p>
 <header><span class="badge b-pending">⏳ 待实测</span>
@@ -49,10 +66,25 @@ a{color:var(--acc)}
 <p>使用门槛：<b>Python + Chromium 浏览器；X/LINUX DO 要本人登录留 cookie；定时巡检要电脑常开 + 代理</b></p>
 <p>官方/仓库入口：<a href="https://github.com/gyf2026/zhao-yang-mao" rel="nofollow noopener" target="_blank">https://github.com/gyf2026/zhao-yang-mao</a></p></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">帮我核实找羊毛 Skill（https://github.com/gyf2026/zhao-yang-mao）：先只读审查它的 SKILL.md 和 scripts，告诉我它会访问哪些站点、保存什么数据、需要什么环境；确认安全后再帮我装到技能目录并跑环境自检。只读巡查，不下单、不领券、不填表单；登录、验证码、cookie 导出停下等我本人处理，凭证不要外泄。</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'tool-zhao-yang-mao')">复制提示词</button>
 <a class="btn2" href="https://github.com/gyf2026/zhao-yang-mao" rel="nofollow noopener" target="_blank">打开官方/仓库入口 →</a></section>
 <section><h2>风险与坑</h2><p>cookie 等同登录凭证，只存自己设备、不要分享数据目录。抓取好价站等可能违反目标站 ToS，有封 IP/账号风险，频率要克制（仓库建议每 2 小时、白天时段），不要高频抓。项目较新（2026-11 创建），Windows 支持口径不一致、待实测，有弃坑风险。Agent 会把抓取内容送进所用模型。</p></section>
 <section><h2>核实记录</h2><p>核实于 2026-12-16：MIT，只读红线写明不下单、不领券、不加购、不发帖、不填表单；五道闸过滤去重。门槛被帖子低估，不是装上就 24 小时盯。实测标准：真装一次跑通一轮巡查、验证去重与只读，再标已实测可用。</p></section>
 
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
-</div></body></html>
+</div><script>
+function copyText(text, btn, event, slug){
+  function done(){ if(btn){ var old = btn.textContent; btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (window.umami && event) umami.track(event, {slug: slug || ''}); }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+</script></body></html>

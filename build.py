@@ -5,6 +5,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
 UPDATED = "2026-12-18"
+UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
 # status: active=有效 / expired=已过期（过期改 status 即自动进已过期筛选）；valid_note=有效期备注（可选）
@@ -184,6 +185,54 @@ DEALS = [
       notes="待实测（2026-12-18 官方计费文档核实，文档 2026-12-17 更新）：专业邮箱首次注册自动到账 $20，符合条件的账号每月补足回 $20（是补足到 $20，不是每月再加 $20）；官方未细说 eligible 的判定条件，也未写注册是否需绑卡，以实测后更新为准。"),
 ]
 
+# 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
+# real_name "possible"=可能需手机号/实名（待实测确认）；training_risk 数据训练/数据风险；
+# cycle: one-time 一次性 / daily 每日 / weekly 每周 / monthly 每月 / periodic 周期刷新 / lifetime 终身 / usage 按量免费
+CONDITIONS = {
+ "yunamo":        dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="lifetime"),
+ "speechmatics":  dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "perch":         dict(no_card=True,  work_email=False, real_name=False,      training_risk=True,  cycle="monthly"),
+ "pixverse":      dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="daily"),
+ "assemblyai":    dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "openrouter":    dict(no_card=True,  work_email=False, real_name=False,      training_risk=True,  cycle="daily"),
+ "gladia":        dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "scoutcode":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="weekly"),
+ "deepgram":      dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "you-com":       dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "inception-mercury": dict(no_card=None, work_email=False, real_name=False,   training_risk=False, cycle="one-time"),
+ "deepl-api":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "unstructured":  dict(no_card=True,  work_email=True,  real_name=False,      training_risk=False, cycle="one-time"),
+ "sensenova":     dict(no_card=True,  work_email=False, real_name="possible", training_risk=False, cycle="periodic"),
+ "bohrium":       dict(no_card=None,  work_email=False, real_name="possible", training_risk=False, cycle="one-time"),
+ "string":        dict(no_card=True,  work_email=False, real_name=False,      training_risk=True,  cycle="one-time"),
+ "unisound-uplan":dict(no_card=True,  work_email=False, real_name="possible", training_risk=False, cycle="weekly"),
+ "tokenrouter":   dict(no_card=True,  work_email=False, real_name=False,      training_risk=True,  cycle="usage"),
+ "voyage-ai":     dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "exa":           dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="monthly"),
+ "linkup":        dict(no_card=None,  work_email=True,  real_name=False,      training_risk=False, cycle="monthly"),
+}
+CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
+               "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
+
+def conditions(d):
+    return CONDITIONS.get(d["slug"], dict(no_card=None, work_email=False, real_name=False,
+                                          training_risk=False, cycle=None))
+
+def tags_html(d):
+    c = conditions(d)
+    tags = []
+    if c["no_card"]:
+        tags.append('<span class="tag t-good">免绑卡</span>')
+    if c["work_email"]:
+        tags.append('<span class="tag t-warn">需工作邮箱</span>')
+    if c["real_name"] == "possible":
+        tags.append('<span class="tag t-warn">可能需实名</span>')
+    if c["training_risk"]:
+        tags.append('<span class="tag t-risk">数据训练风险</span>')
+    if c["cycle"] in CYCLE_LABEL:
+        tags.append(f'<span class="tag">{CYCLE_LABEL[c["cycle"]]}</span>')
+    return f'<div class="tags">{"".join(tags)}</div>' if tags else ""
+
 # 发现工具：只发现、不到账，不是MUSE代领清单；最高标已核实/⏳待实测，绝不标 ✅
 TOOLS = [
  dict(slug="xianbao-mcp", name="线报酷 MCP", cat="发现工具 · MCP 数据接口",
@@ -310,19 +359,53 @@ a{color:var(--acc)}
 .card.expired{opacity:.55}
 .b-expired{background:#fee2e2;color:#991b1b;margin-left:6px}
 .empty{color:var(--mut);padding:28px 0 8px;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600}
+.stat .n{color:var(--acc);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--gry);color:var(--mut);font-weight:600}
+.t-good{background:#dcfce7;color:#166534}.t-warn{background:var(--yel);color:var(--yelink)}.t-risk{background:#fee2e2;color:#991b1b}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--acc)}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{background:var(--card);color:var(--acc);border:1px solid var(--acc);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.mini-btn:hover{background:var(--acc);color:#fff}
+.mini-link{align-self:center;font-size:13px;font-weight:600;text-decoration:none}
 """
 
 def page(title, desc, body, path):
+    umami = (f'<script defer src="https://stats.overme.cn/script.js" data-website-id="{UMAMI_ID}" '
+             f'data-domains="free.overme.cn"></script>') if UMAMI_ID else ""
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{SITE}{path}"><style>{CSS}</style></head>
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="交给 Muse 领">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/icon-192.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{SITE}/icon-192.png">
+<style>{CSS}</style>{umami}</head>
 <body><div class="wrap">{body}
 <footer>作者 0verme · X <a href="https://x.com/0verme8" target="_blank" rel="noopener">@0verme8</a> · <a href="https://github.com/0verme/free-overme" target="_blank" rel="noopener">GitHub 仓库</a>（欢迎投稿/纠错）</footer>
-</div></body></html>"""
+</div><script>
+function copyText(text, btn, event, slug){{
+  function done(){{ if(btn){{ var old = btn.textContent; btn.textContent = '已复制 ✓';
+    setTimeout(function(){{ btn.textContent = old; }}, 1600); }}
+    if (window.umami && event) umami.track(event, {{slug: slug || ''}}); }}
+  if (navigator.clipboard && window.isSecureContext) {{
+    navigator.clipboard.writeText(text).then(done);
+  }} else {{
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try {{ document.execCommand('copy'); done(); }} catch(e) {{}}
+    document.body.removeChild(ta);
+  }}
+}}
+</script></body></html>"""
 
 def badge(d):
     # 徽章只表示实测状态：✅ 已实测到账 / ⏳ 待实测；配合步骤写在详情页正文
@@ -341,13 +424,19 @@ def deal_card(d):
     expired = status == "expired"
     valid = f" · {html.escape(d['valid_note'])}" if d.get("valid_note") else ""
     exp_badge = '<span class="badge b-expired">已过期</span>' if expired else ""
+    nocard = "1" if conditions(d)["no_card"] else "0"
     return f"""
-<a class="card{' expired' if expired else ''}" href="/deals/{d['slug']}/" data-tested="{'tested' if d['tested'] else 'pending'}" data-status="{status}" data-category="{d.get('category', 'other')}">{badge(d)}{exp_badge}
-<h3>{html.escape(d['name'])}</h3><div class="cat">{html.escape(d['cat'])}</div>
+<div class="card{' expired' if expired else ''}" data-tested="{'tested' if d['tested'] else 'pending'}" data-status="{status}" data-category="{d.get('category', 'other')}" data-nocard="{nocard}">{badge(d)}{exp_badge}
+<h3><a href="/deals/{d['slug']}/">{html.escape(d['name'])}</a></h3><div class="cat">{html.escape(d['cat'])}</div>
 <div class="quota">{html.escape(d['quota'])}</div><div class="note">{html.escape(d['quota_note'])}</div>
-<div class="meta">核实于 {d['verified']}{valid}</div></a>"""
+{tags_html(d)}
+<div class="meta">核实于 {d['verified']}{valid}</div>
+<div class="card-actions"><button class="mini-btn" onclick="copyText(PROMPTS['{d['slug']}'], this, 'copy-prompt', '{d['slug']}')">复制代领提示词</button><button class="mini-btn" onclick="copyText('{SITE}/deals/{d['slug']}/', this, 'copy-link', '{d['slug']}')">复制链接</button><a class="mini-link" href="/deals/{d['slug']}/">详情 →</a></div></div>"""
 
 cards = "".join(deal_card(d) for d in DEALS_SORTED)
+N_TESTED = sum(1 for d in DEALS if d["tested"] and d.get("status", "active") != "expired")
+N_PENDING = sum(1 for d in DEALS if not d["tested"] and d.get("status", "active") != "expired")
+PROMPTS_JSON = json.dumps({d["slug"]: prompt(d) for d in DEALS}, ensure_ascii=False)
 
 tool_cards = "".join(f"""
 <a class="card" href="/tools/{t['slug']}/"><span class="badge b-pending">{html.escape(t['status'])}</span>
@@ -372,7 +461,9 @@ source_cards = "".join(source_card(src) for src in SOURCES)
 
 index_body = f"""
 <header><h1><img class="logo" src="/icon-192.png" alt="" width="40" height="40">交给 Muse 领</h1>
-<p class="sub">只收能直接交给 Muse 领的免费额度。复制一句话发给你的 Muse，它领到最后一步，你只需设个密码、填个验证码或点一下授权。</p></header>
+<p class="sub">只收能直接交给 Muse 领的免费额度。复制一句话发给你的 Muse，它领到最后一步，你只需设个密码、填个验证码或点一下授权。</p>
+<div class="stats"><span class="stat">✅ 已实测到账 <span class="n">{N_TESTED}</span> 条</span><span class="stat">⏳ 待实测 <span class="n">{N_PENDING}</span> 条</span><span class="stat">最近更新 {UPDATED}</span></div>
+<p class="note" style="margin-top:8px">⏳ = 已核官方页、尚未实测到账，明说不装；测一条升一条 ✅。</p></header>
 <div class="tabs" role="tablist">
 <button class="tab-btn" role="tab" id="tab-deals" aria-selected="true" aria-controls="panel-deals" onclick="showTab('deals')">MUSE代领清单</button>
 <button class="tab-btn" role="tab" id="tab-sources" aria-selected="false" aria-controls="panel-sources" onclick="showTab('sources')">来源与发现工具</button>
@@ -381,12 +472,13 @@ index_body = f"""
 <div class="filters">
 <div class="filter-group" role="group" aria-label="按实测状态筛选"><span class="filter-label">实测</span><button class="chip" data-filter="tested" data-value="all" aria-pressed="true" onclick="setFilter('tested','all',this)">全部</button><button class="chip" data-filter="tested" data-value="tested" aria-pressed="false" onclick="setFilter('tested','tested',this)">✅ 已实测</button><button class="chip" data-filter="tested" data-value="pending" aria-pressed="false" onclick="setFilter('tested','pending',this)">⏳ 待实测</button></div>
 <div class="filter-group" role="group" aria-label="按有效期筛选"><span class="filter-label">有效期</span><button class="chip" data-filter="status" data-value="all" aria-pressed="false" onclick="setFilter('status','all',this)">全部</button><button class="chip" data-filter="status" data-value="active" aria-pressed="true" onclick="setFilter('status','active',this)">有效</button><button class="chip" data-filter="status" data-value="expired" aria-pressed="false" onclick="setFilter('status','expired',this)">已过期</button></div>
+<div class="filter-group" role="group" aria-label="按条件筛选"><span class="filter-label">条件</span><button class="chip" data-filter="nocard" data-value="all" aria-pressed="true" onclick="setFilter('nocard','all',this)">全部</button><button class="chip" data-filter="nocard" data-value="1" aria-pressed="false" onclick="setFilter('nocard','1',this)">仅免绑卡</button></div>
 <div class="filter-group" role="group" aria-label="按类别筛选"><span class="filter-label">类别</span><button class="chip" data-filter="category" data-value="all" aria-pressed="true" onclick="setFilter('category','all',this)">全部</button><button class="chip" data-filter="category" data-value="token" aria-pressed="false" onclick="setFilter('category','token',this)">Token·API额度</button><button class="chip" data-filter="category" data-value="other" aria-pressed="false" onclick="setFilter('category','other',this)">非Token权益</button></div>
 </div>
 <div class="grid" id="deal-grid">{cards}</div>
 <p class="empty" id="deal-empty" hidden>没有符合的条目，换个筛选试试。</p>
 <section><h2>怎么用</h2>
-<p>1. 挑一条，打开详情页，复制提示词；或直接复制本站对应的链接网址发给 Muse，它也能读。<br>
+<p>1. 挑一条，点卡片上的「复制代领提示词」；或复制详情页链接发给 Muse，它也能读。<br>
 2. 发给你的 Muse（建议先装 <a href="https://muse.ai/chrome-extension" target="_blank" rel="noopener">Muse for Chrome 插件</a>，在你自己电脑的浏览器里跑，账号登录态留在你设备上）。<br>
 3. 它停下来等你时，你处理那一步：设密码、验证码或授权点击。<br>
 4. 领完让它核实余额截图给你。</p></section>
@@ -409,13 +501,15 @@ function showTab(name, updateHash){{
 }}
 showTab(location.hash === '#sources' ? 'sources' : 'deals', false);
 window.addEventListener('hashchange', function(){{ showTab(location.hash === '#sources' ? 'sources' : 'deals', false); }});
-var dealFilter = {{tested: 'all', status: 'active', category: 'all'}};
+var PROMPTS = {PROMPTS_JSON};
+var dealFilter = {{tested: 'all', status: 'active', category: 'all', nocard: 'all'}};
 function applyFilters(){{
   var visible = 0;
   document.querySelectorAll('#deal-grid .card').forEach(function(card){{
     var ok = (dealFilter.tested === 'all' || card.dataset.tested === dealFilter.tested)
           && (dealFilter.status === 'all' || card.dataset.status === dealFilter.status)
-          && (dealFilter.category === 'all' || card.dataset.category === dealFilter.category);
+          && (dealFilter.category === 'all' || card.dataset.category === dealFilter.category)
+          && (dealFilter.nocard === 'all' || card.dataset.nocard === dealFilter.nocard);
     card.hidden = !ok;
     if (ok) visible++;
   }});
@@ -442,10 +536,12 @@ for d in DEALS:
 <section><h2>额度</h2><div class="quota">{html.escape(d['quota'])}</div>
 <p>{html.escape(d['quota_note'])}</p>
 <p>你需要配合的一步：<b>{html.escape(d['need'])}</b></p>
-<p>官方入口：<a href="{d['url']}" rel="nofollow noopener" target="_blank">{d['url']}</a></p></section>
+<p>官方入口：<a href="{d['url']}" rel="nofollow noopener" target="_blank">{d['url']}</a></p>{tags_html(d)}</section>
 <section><h2>复制给 Muse</h2><pre id="prompt">{html.escape(p)}</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
-<a class="btn2" href="{d['url']}" rel="nofollow noopener" target="_blank">打开官方入口 →</a></section>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', '{d['slug']}')">复制提示词</button>
+<button class="mini-btn" style="margin-left:10px" onclick="copyText('{SITE}/deals/{d['slug']}/', this, 'copy-link', '{d['slug']}')">复制本页链接</button>
+<a class="btn2" href="{d['url']}" rel="nofollow noopener" target="_blank">打开官方入口 →</a>
+<p class="note">给 Agent 的机器可读版：<a href="/deals/{d['slug']}.md">Markdown</a> · <a href="/deals.json">deals.json</a> · <a href="/llms.txt">llms.txt</a></p></section>
 <section><h2>实测记录与坑</h2><p>{html.escape(d['notes'])}</p><p>{html.escape(d['rules'])}</p></section>
 """
     out = ROOT / "deals" / d["slug"]
@@ -464,7 +560,7 @@ for t in TOOLS:
 <p>使用门槛：<b>{html.escape(t['need'])}</b></p>
 <p>官方/仓库入口：<a href="{t['url']}" rel="nofollow noopener" target="_blank">{t['url']}</a></p></section>
 <section><h2>复制给 Muse</h2><pre id="prompt">{html.escape(t['prompt_text'])}</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='已复制 ✓')">复制提示词</button>
+<button onclick="copyText(document.getElementById('prompt').innerText, this, 'copy-prompt', 'tool-{t['slug']}')">复制提示词</button>
 <a class="btn2" href="{t['url']}" rel="nofollow noopener" target="_blank">打开官方/仓库入口 →</a></section>
 <section><h2>风险与坑</h2><p>{html.escape(t['risks'])}</p></section>
 <section><h2>核实记录</h2><p>{html.escape(t['notes'])}</p></section>
@@ -480,4 +576,97 @@ urls = ["/"] + [f"/deals/{d['slug']}/" for d in DEALS] + [f"/tools/{t['slug']}/"
     + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (ROOT / "data.json").write_text(json.dumps({"deals": DEALS, "tools": TOOLS, "sources": SOURCES}, ensure_ascii=False, indent=1), encoding="utf-8")
-print(f"built {len(DEALS)} deals + {len(TOOLS)} tools + {len(SOURCES)} sources + index")
+# Agent 原生层：deals.json（结构化）+ llms.txt（入口说明）+ 每条 Markdown
+def deal_public(d):
+    c = conditions(d)
+    return {
+        "slug": d["slug"], "name": d["name"], "category": d.get("category", "other"),
+        "type": d["cat"], "quota": d["quota"], "quota_note": d["quota_note"],
+        "tested": d["tested"], "status": d.get("status", "active"),
+        "verified": d["verified"], "valid_note": d.get("valid_note", ""),
+        "conditions": {"no_card": c["no_card"], "work_email": c["work_email"],
+                       "real_name": c["real_name"], "training_risk": c["training_risk"],
+                       "cycle": c["cycle"]},
+        "official_url": d["url"], "detail_url": f"{SITE}/deals/{d['slug']}/",
+        "markdown_url": f"{SITE}/deals/{d['slug']}.md",
+        "human_step": d["need"], "rules": d["rules"], "notes": d["notes"],
+        "prompt": prompt(d),
+    }
+
+(ROOT / "deals.json").write_text(json.dumps({
+    "site": SITE, "name": "交给 Muse 领", "updated": UPDATED,
+    "counts": {"tested_active": N_TESTED, "pending_active": N_PENDING,
+               "expired": sum(1 for d in DEALS if d.get("status") == "expired")},
+    "legend": "tested=true 已实测到账；tested=false 已核官方页、待实测；conditions.no_card=null 表示未核实，不要默认免绑卡",
+    "deals": [deal_public(d) for d in DEALS_SORTED],
+}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+for d in DEALS:
+    c = conditions(d)
+    cond_lines = []
+    if c["no_card"]:
+        cond_lines.append("- 免绑卡：是（已确认）")
+    elif c["no_card"] is None:
+        cond_lines.append("- 免绑卡：未核实，不要默认免绑卡，注册时如要求绑卡停下来汇报")
+    if c["work_email"]:
+        cond_lines.append("- 需要工作/域名邮箱注册")
+    if c["real_name"] == "possible":
+        cond_lines.append("- 可能需要手机号/实名（待实测确认）")
+    if c["training_risk"]:
+        cond_lines.append("- 数据训练/数据风险：敏感内容不要发")
+    if c["cycle"] in CYCLE_LABEL:
+        cond_lines.append(f"- 周期：{CYCLE_LABEL[c['cycle']]}")
+    md = f"""# {d['name']} 免费额度
+
+- 状态：{'✅ 已实测到账' if d['tested'] else '⏳ 待实测（已核官方页，未实测到账）'}{'（已过期）' if d.get('status') == 'expired' else ''}
+- 类型：{d['cat']}
+- 额度：{d['quota']}（{d['quota_note']}）
+- 核实日期：{d['verified']}
+- 官方入口：{d['url']}
+- 详情页：{SITE}/deals/{d['slug']}/
+{chr(10).join(cond_lines)}
+
+## 你需要配合的一步
+
+{d['need']}
+
+## 领取规则与停止条件
+
+{d['rules']}
+
+## 实测记录与坑
+
+{d['notes']}
+
+## 代领提示词（复制给你的 Agent）
+
+```
+{prompt(d)}
+```
+"""
+    (ROOT / "deals" / f"{d['slug']}.md").write_text(md, encoding="utf-8")
+
+llms_lines = [
+    "# 交给 Muse 领（free.overme.cn）", "",
+    "> 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。",
+    "> 账号自带、无需领取动作的免费层不收录。", "",
+    f"最近更新：{UPDATED}；✅ 已实测 {N_TESTED} 条，⏳ 待实测 {N_PENDING} 条。", "",
+    "## 给 Agent 的执行规则", "",
+    "- 费用上限 0：只开免费档，不绑卡、不订阅、不充值；遇到绑卡/实名/付费墙停下来汇报，不要硬闯。",
+    "- 设密码、邮箱验证码、扫码、OAuth 授权由用户本人处理，Agent 停下来等。",
+    "- 不勾营销邮件，不开启数据训练类可选授权，不多开账号。",
+    "- 领完核实到账（金额、有效期、限制）并汇报；API Key 不展示、不外传明文。",
+    "- conditions.no_card 为 null 表示未核实，不要默认免绑卡。", "",
+    "## 机器可读数据", "",
+    f"- 全部条目结构化数据：{SITE}/deals.json",
+    f"- 每条 Markdown：{SITE}/deals/<slug>.md", "",
+    "## 条目清单", "",
+]
+for d in DEALS_SORTED:
+    mark = "✅" if d["tested"] else "⏳"
+    exp = "（已过期）" if d.get("status") == "expired" else ""
+    llms_lines.append(f"- {mark} [{d['name']}]({SITE}/deals/{d['slug']}.md)：{d['quota']}，{d['cat']}，核实于 {d['verified']}{exp}")
+llms_lines += ["", "## 来源与发现工具", "",
+               "本站线索来自聚合站与社区，数字一律回厂商官方页核实、实测后自写；发现工具只发现、不到账，见首页「来源与发现工具」Tab。", ""]
+(ROOT / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
+print(f"built {len(DEALS)} deals + {len(TOOLS)} tools + {len(SOURCES)} sources + index + deals.json + llms.txt + {len(DEALS)} md")

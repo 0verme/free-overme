@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-18；✅ 已实测 12 条，⏳ 待实测 8 条。
+最近更新：2026-12-18；✅ 已实测 14 条，⏳ 待实测 5 条。
 
 ## 给 Agent 的执行规则
 
@@ -20,6 +20,8 @@
 
 ## 条目清单
 
+- ✅ [Voyage AI](https://free.overme.cn/deals/voyage-ai.md)：每模型首 2 亿 Tokens 免费，Embedding / Rerank API，核实于 2026-12-18
+- ✅ [Exa 搜索 API](https://free.overme.cn/deals/exa.md)：每月 $10 + 一次性 $10 bonus，搜索 API，核实于 2026-12-18
 - ✅ [AssemblyAI](https://free.overme.cn/deals/assemblyai.md)：$50 免费额度，语音转写 API，核实于 2026-12-17
 - ✅ [OpenRouter 免费模型](https://free.overme.cn/deals/openrouter.md)：免费模型 50 次/天，大模型 API，核实于 2026-12-17
 - ✅ [Gladia](https://free.overme.cn/deals/gladia.md)：€50 免费额度，语音转写 API，核实于 2026-12-17
@@ -32,14 +34,12 @@
 - ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
 - ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
-- ⏳ [Voyage AI](https://free.overme.cn/deals/voyage-ai.md)：每模型首 2 亿 Tokens 免费，Embedding / Rerank API，核实于 2026-12-18
-- ⏳ [Exa 搜索 API](https://free.overme.cn/deals/exa.md)：每月 $10 + 一次性 $10 bonus，搜索 API，核实于 2026-12-18
+- ⏳ [商汤 SenseNova Token Plan](https://free.overme.cn/deals/sensenova.md)：公测免费额度，大模型 API，核实于 2026-12-18
+- ⏳ [Bohrium](https://free.overme.cn/deals/bohrium.md)：Basic 免费档（月度次数额度），AI 科研平台，核实于 2026-12-18
+- ⏳ [云知声 U Plan](https://free.overme.cn/deals/unisound-uplan.md)：每周 2,500 积分，语音 API，核实于 2026-12-18
+- ⏳ [TokenRouter](https://free.overme.cn/deals/tokenrouter.md)：免费模型 API（赠额 $0），大模型 API 中转，核实于 2026-12-18
 - ⏳ [Linkup 搜索 API](https://free.overme.cn/deals/linkup.md)：$20/月（补足至 $20），搜索 API，核实于 2026-12-18
-- ⏳ [商汤 SenseNova Token Plan](https://free.overme.cn/deals/sensenova.md)：公测免费额度，大模型 API，核实于 2026-12-17
-- ⏳ [Bohrium](https://free.overme.cn/deals/bohrium.md)：30 天 Plus + 10,000 光子，AI 科研平台，核实于 2026-12-17
-- ⏳ [String](https://free.overme.cn/deals/string.md)：新号送 $5，大模型 API，核实于 2026-12-17
-- ⏳ [云知声 U Plan](https://free.overme.cn/deals/unisound-uplan.md)：每周 2,500 积分，语音 API，核实于 2026-12-17
-- ⏳ [TokenRouter](https://free.overme.cn/deals/tokenrouter.md)：免费模型 API，大模型 API 中转，核实于 2026-12-17
+- ⏳ [String](https://free.overme.cn/deals/string.md)：新号送 $5（线索，未证实），大模型 API，核实于 2026-12-18（已过期）
 - ⏳ [Inception Mercury](https://free.overme.cn/deals/inception-mercury.md)：1 亿免费 Tokens，大模型 API，核实于 2026-12-17（已过期）
 
 ## 来源与发现工具

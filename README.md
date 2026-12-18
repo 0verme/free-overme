@@ -27,5 +27,5 @@
 - [x] Gladia / ScoutCode 实测（2026-12-17）
 - [x] AssemblyAI 额度核实（2026-12-17，$50）
 - [x] 复制按钮点击统计（2026-12-18 接入 Umami 事件）
-- [ ] 待实测队列：商汤 / Bohrium / String / 云知声 / TokenRouter / Voyage AI / Exa / Linkup
+- [ ] 待实测队列：Linkup（清 app.linkup.so Cookie 后用 hi@overme.cn 重测）/ 商汤 / 云知声（均需手机号）/ TokenRouter 免费调用验证；Bohrium 线索不实待定去留；String 已失效下架
 

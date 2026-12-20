@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-19"
+UPDATED = "2026-12-20"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -207,6 +207,30 @@ DEALS = [
       need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
       rules="只领 5,000 万免费 tokens，不要绑卡、不要订阅 Enterprise。四个任务专用模型 Compress / Summarize / Extract / Classify 共用额度，不是通用聊天大模型；官方未写额度到期日，领完在控制台核对余额与到期显示。",
       notes="待实测（2026-12-19 官方定价页核实）：定价页写明 50M free tokens to start, no credit card needed，四模型全含、1M 上下文，超出后 $0.05/百万 tokens，自助注册建 Key、无需销售介入。标价极低，免费额度折算约 $2.50，胜在免绑卡与任务专用；到账未核实。"),
+ dict(slug="contextual-ai", name="Contextual AI", cat="RAG / 文档解析 API",
+      quota="$25 免费 credits（工作邮箱 $50）", quota_note="新注册赠金，On-demand 按量档；Parse 基础版 $3/千页约合 8,300 页",
+      level="pending", tested=False, verified="2026-12-20",
+      status="active", category="token", valid_note="一次性赠金 · 官方未写到期日",
+      url="https://contextual.ai/pricing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）；想拿 $50 需用工作/域名邮箱注册",
+      rules="只领 On-demand 的免费 credits，不要绑卡、不要联系销售开 Enterprise。官方定价页与 FAQ 未写是否需绑卡、也未写额度到期日，注册时如要求绑卡就停下来汇报。Standard 多模态 Parse $40/千页消耗很快，先用 Basic Parse 或 Rerank 验证余额。",
+      notes="待实测（2026-12-20 官方页核实）：定价页 On-demand 写明 Claim your $25 in free credits，官方 FAQ 补充工作邮箱注册为 $50；组件价 Parse Basic $3/千页、Standard $40/千页，Rerank-v2 $0.05/百万 tokens，Generate 输入 $3/百万、输出 $15/百万 tokens。官方未写绑卡要求与到期日，赠金到账未核实。"),
+ dict(slug="valyu", name="Valyu 搜索 API", cat="搜索 API",
+      quota="每月 2,000 免费 credits（工作邮箱）", quota_note="免绑卡每月重置、不累积；10 条结果的网页搜索用 1 credit，约 2,000 次/月",
+      level="pending", tested=False, verified="2026-12-20",
+      status="active", category="token", valid_note="每月重置 · 未用不累积",
+      url="https://docs.valyu.ai/pricing",
+      need="本人用工作/域名邮箱收验证码注册（个人邮箱每月 1,000 credits 且次月起需绑卡续领）",
+      rules="必须用工作邮箱注册才能免绑卡每月领 2,000 credits；个人邮箱首月 1,000 credits，之后官方要求加卡才继续发放——不要为续领绑卡。不要充值、不要订阅月费档、不要开启 auto top-up。首月后免费 credits 只覆盖网页搜索、arXiv、PubMed，其余数据源需付费档，不要误以为全源免费。余额不足 API 返回 402 不扣费。",
+      notes="待实测（2026-12-20 官方计费文档核实，文档 2026-12-19 更新）：无套餐账号每月免费 credits，工作邮箱 2,000 且注册即到账、免绑卡，个人/大学邮箱 1,000 且次月起需加卡；每月重置、未用不累积。首月工作邮箱前 1,000 credits 可用标准套餐全部数据源，之后免费额度只覆盖网页搜索、arXiv、PubMed。按量充值 $10 得 1,600 credits 折算，2,000 credits 约值 $12.50/月。到账未核实。"),
+ dict(slug="vlm-run", name="VLM Run", cat="视觉 / 文档理解 API",
+      quota="$10 注册赠金", quota_note="Starter $0/月、免绑卡，10 请求/分钟；Orion-2 fast 输入 $0.30/百万 tokens",
+      level="pending", tested=False, verified="2026-12-20",
+      status="active", category="token", valid_note="一次性注册赠金 · 官方未写到期日",
+      url="https://vlm.run/pricing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+      rules="只开 $0 Starter 档领 $10 赠金，不要绑卡、不要订阅 $799/月的 Pro。按量计费、赠金用完后会从账户余额扣费，不要充值、不要开启自动充值；pro 模型与生图工具单价高，先用 fast/auto 小批量验证扣费。",
+      notes="待实测（2026-12-20 官方定价页核实）：Starter $0/月含 $10 free signup balance，FAQ 写明每账号起始 $10 余额且 no card required，限速 10 请求/分钟；Orion-2 fast/auto 输入 $0.30/百万、输出 $2.50/百万 tokens，pro 输入 $1/百万、输出 $10/百万。官方未写赠金到期日，到账未核实。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -237,6 +261,9 @@ CONDITIONS = {
  "reducto":       dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "nanonets":      dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "scaledown":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "contextual-ai": dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "valyu":         dict(no_card=True,  work_email=True,  real_name=False,      training_risk=False, cycle="monthly"),
+ "vlm-run":       dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
@@ -255,6 +282,7 @@ FINE_CAT = {
  "deepl-api": "翻译与文档", "unstructured": "翻译与文档",
  "pixverse": "视频生成", "voyage-ai": "向量与重排", "bohrium": "科研工具",
  "reducto": "翻译与文档", "nanonets": "翻译与文档", "scaledown": "大模型",
+ "contextual-ai": "翻译与文档", "valyu": "搜索", "vlm-run": "翻译与文档",
 }
 FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
 # 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除

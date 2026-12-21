@@ -453,6 +453,23 @@
    "need": "预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
    "rules": "只开 $0 Starter 档领 $10 赠金，不要绑卡、不要订阅 $799/月的 Pro。按量计费、赠金用完后会从账户余额扣费，不要充值、不要开启自动充值；pro 模型与生图工具单价高，先用 fast/auto 小批量验证扣费。",
    "notes": "待实测（2026-12-20 官方定价页核实）：Starter $0/月含 $10 free signup balance，FAQ 写明每账号起始 $10 余额且 no card required，限速 10 请求/分钟；Orion-2 fast/auto 输入 $0.30/百万、输出 $2.50/百万 tokens，pro 输入 $1/百万、输出 $10/百万。官方未写赠金到期日，到账未核实。"
+  },
+  {
+   "slug": "mixedbread",
+   "name": "Mixedbread",
+   "cat": "向量 / 检索 API",
+   "quota": "$5 一次性 credits",
+   "quota_note": "Starter 免费档、免绑卡，3 个 workspace users / 3 个 stores，100 queries/min",
+   "level": "pending",
+   "tested": false,
+   "verified": "2026-12-21",
+   "status": "active",
+   "category": "token",
+   "valid_note": "一次性 credits · 官方未写到期日",
+   "url": "https://www.mixedbread.com/pricing",
+   "need": "预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+   "rules": "只开免费 Starter 档领 $5 一次性 credits，不要绑卡、不要订阅 $20/月的 Scale。语义搜索 $4/千次、加 rerank $7.50/千次消耗很快，先小批量验证扣费；官方 FAQ 写明用量统计最多延迟 10 分钟、允许小额透支，余额接近耗尽就停下来汇报，不要为继续用而升级或充值。",
+   "notes": "待实测（2026-12-21 官方定价页核实）：Starter 免费、$5 one-time credits、no card required，含 3 个 workspace users、3 个 stores、100 queries/min 与 6,000 uploads/min；Toast 1 需 Scale/Enterprise，Starter 不含。索引 Fast $0.25/百万 content tokens、High Quality $0.50/百万，存储 $0.10/百万/月。官方未写 credits 到期日，到账未核实。"
   }
  ],
  "tools": [

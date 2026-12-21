@@ -1,10 +1,10 @@
 {
  "site": "https://free.overme.cn",
  "name": "交给 Muse 领",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "counts": {
   "tested_active": 14,
-  "pending_active": 10,
+  "pending_active": 11,
   "expired": 3
  },
  "legend": "tested=true 已实测到账；tested=false 已核官方页、待实测；conditions.no_card=null 表示未核实，不要默认免绑卡",
@@ -400,6 +400,34 @@
    "rules": "密码 8-20 个字符，必须含字母、数字和符号，符号只能用 !@#$%^&*+=_-，不能有句点、问号、空格。建议设 12-16 位。",
    "notes": "实测纠正：很多聚合站写“每日 60 积分”是错的，那是付费档；免费基础版是初始 60 + 每日 30。免费生成带水印、最高 720P、并发 2。",
    "prompt": "帮我领 PixVerse 的免费额度（初始 60 积分 + 每日 30 积分），官方入口：https://pixverse.ai/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。密码 8-20 个字符，必须含字母、数字和符号，符号只能用 !@#$%^&*+=_-，不能有句点、问号、空格。建议设 12-16 位。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
+  },
+  {
+   "slug": "mixedbread",
+   "name": "Mixedbread",
+   "category": "token",
+   "fine_category": "向量与重排",
+   "batch_eligible": false,
+   "type": "向量 / 检索 API",
+   "quota": "$5 一次性 credits",
+   "quota_note": "Starter 免费档、免绑卡，3 个 workspace users / 3 个 stores，100 queries/min",
+   "tested": false,
+   "status": "active",
+   "verified": "2026-12-21",
+   "valid_note": "一次性 credits · 官方未写到期日",
+   "conditions": {
+    "no_card": true,
+    "work_email": false,
+    "real_name": false,
+    "training_risk": false,
+    "cycle": "one-time"
+   },
+   "official_url": "https://www.mixedbread.com/pricing",
+   "detail_url": "https://free.overme.cn/deals/mixedbread/",
+   "markdown_url": "https://free.overme.cn/deals/mixedbread.md",
+   "human_step": "预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+   "rules": "只开免费 Starter 档领 $5 一次性 credits，不要绑卡、不要订阅 $20/月的 Scale。语义搜索 $4/千次、加 rerank $7.50/千次消耗很快，先小批量验证扣费；官方 FAQ 写明用量统计最多延迟 10 分钟、允许小额透支，余额接近耗尽就停下来汇报，不要为继续用而升级或充值。",
+   "notes": "待实测（2026-12-21 官方定价页核实）：Starter 免费、$5 one-time credits、no card required，含 3 个 workspace users、3 个 stores、100 queries/min 与 6,000 uploads/min；Toast 1 需 Scale/Enterprise，Starter 不含。索引 Fast $0.25/百万 content tokens、High Quality $0.50/百万，存储 $0.10/百万/月。官方未写 credits 到期日，到账未核实。",
+   "prompt": "帮我领 Mixedbread 的免费额度（$5 一次性 credits），官方入口：https://www.mixedbread.com/pricing 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。只开免费 Starter 档领 $5 一次性 credits，不要绑卡、不要订阅 $20/月的 Scale。语义搜索 $4/千次、加 rerank $7.50/千次消耗很快，先小批量验证扣费；官方 FAQ 写明用量统计最多延迟 10 分钟、允许小额透支，余额接近耗尽就停下来汇报，不要为继续用而升级或充值。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
    "slug": "contextual-ai",

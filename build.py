@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-20"
+UPDATED = "2026-12-21"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -231,6 +231,14 @@ DEALS = [
       need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
       rules="只开 $0 Starter 档领 $10 赠金，不要绑卡、不要订阅 $799/月的 Pro。按量计费、赠金用完后会从账户余额扣费，不要充值、不要开启自动充值；pro 模型与生图工具单价高，先用 fast/auto 小批量验证扣费。",
       notes="待实测（2026-12-20 官方定价页核实）：Starter $0/月含 $10 free signup balance，FAQ 写明每账号起始 $10 余额且 no card required，限速 10 请求/分钟；Orion-2 fast/auto 输入 $0.30/百万、输出 $2.50/百万 tokens，pro 输入 $1/百万、输出 $10/百万。官方未写赠金到期日，到账未核实。"),
+ dict(slug="mixedbread", name="Mixedbread", cat="向量 / 检索 API",
+      quota="$5 一次性 credits", quota_note="Starter 免费档、免绑卡，3 个 workspace users / 3 个 stores，100 queries/min",
+      level="pending", tested=False, verified="2026-12-21",
+      status="active", category="token", valid_note="一次性 credits · 官方未写到期日",
+      url="https://www.mixedbread.com/pricing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+      rules="只开免费 Starter 档领 $5 一次性 credits，不要绑卡、不要订阅 $20/月的 Scale。语义搜索 $4/千次、加 rerank $7.50/千次消耗很快，先小批量验证扣费；官方 FAQ 写明用量统计最多延迟 10 分钟、允许小额透支，余额接近耗尽就停下来汇报，不要为继续用而升级或充值。",
+      notes="待实测（2026-12-21 官方定价页核实）：Starter 免费、$5 one-time credits、no card required，含 3 个 workspace users、3 个 stores、100 queries/min 与 6,000 uploads/min；Toast 1 需 Scale/Enterprise，Starter 不含。索引 Fast $0.25/百万 content tokens、High Quality $0.50/百万，存储 $0.10/百万/月。官方未写 credits 到期日，到账未核实。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -264,6 +272,7 @@ CONDITIONS = {
  "contextual-ai": dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "valyu":         dict(no_card=True,  work_email=True,  real_name=False,      training_risk=False, cycle="monthly"),
  "vlm-run":       dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "mixedbread":    dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
@@ -283,6 +292,7 @@ FINE_CAT = {
  "pixverse": "视频生成", "voyage-ai": "向量与重排", "bohrium": "科研工具",
  "reducto": "翻译与文档", "nanonets": "翻译与文档", "scaledown": "大模型",
  "contextual-ai": "翻译与文档", "valyu": "搜索", "vlm-run": "翻译与文档",
+ "mixedbread": "向量与重排",
 }
 FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
 # 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除

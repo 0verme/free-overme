@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-21；✅ 已实测 14 条，⏳ 待实测 11 条。
+最近更新：2026-12-22；✅ 已实测 14 条，⏳ 待实测 14 条。
 
 ## 给 Agent 的执行规则
 
@@ -34,6 +34,9 @@
 - ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
 - ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
+- ⏳ [Zilliz Cloud 向量数据库](https://free.overme.cn/deals/zilliz-cloud.md)：$100 试用 credits（工作邮箱），向量数据库 / Milvus 云服务，核实于 2026-12-22
+- ⏳ [LandingAI ADE 文档解析](https://free.overme.cn/deals/landingai-ade.md)：1,000 免费 credits（约 $10），文档解析 / 抽取 API，核实于 2026-12-22
+- ⏳ [Datalab 文档解析 API](https://free.overme.cn/deals/datalab.md)：$10 注册赠金（工作邮箱），文档解析 / Marker API，核实于 2026-12-22
 - ⏳ [Mixedbread](https://free.overme.cn/deals/mixedbread.md)：$5 一次性 credits，向量 / 检索 API，核实于 2026-12-21
 - ⏳ [Contextual AI](https://free.overme.cn/deals/contextual-ai.md)：$25 免费 credits（工作邮箱 $50），RAG / 文档解析 API，核实于 2026-12-20
 - ⏳ [Valyu 搜索 API](https://free.overme.cn/deals/valyu.md)：每月 2,000 免费 credits（工作邮箱），搜索 API，核实于 2026-12-20

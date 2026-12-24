@@ -1,8 +1,8 @@
 # Telnyx Pretrial AI 额度 免费额度
 
-- 状态：⏳ 待实测（已核官方页，未实测到账）
+- 状态：✅ 已实测到账
 - 类型：推理 / AI 产品 API
-- 额度：$25 AI credits（Pretrial 账号）（免绑卡、免付款设置；覆盖 Telnyx AI 产品线（含 Inference），另含 1 个美国本地号码）
+- 额度：$25 AI credits（Pretrial 账号）（免绑卡、免付款设置，实测满额到账；覆盖 Telnyx AI 产品线（含 Inference），另含 1 个美国本地号码）
 - 核实日期：2026-12-24
 - 官方入口：https://support.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts
 - 详情页：https://free.overme.cn/deals/telnyx-pretrial/
@@ -19,7 +19,7 @@
 
 ## 实测记录与坑
 
-待实测（2026-12-24 官方支持文档核实）：Pretrial 账号 no credit card、no payment setup，邮箱注册后点 magic link 登录，$25 AI credit 自动到账、无需激活兑换，覆盖整个 Telnyx AI 产品线并含 1 个美国本地号码；不能充值，升级完整账号后 $25 换成 $5。官方未写额度到期日，控制台会显示剩余天数。到账未核实。
+实测到账（2026-12-24）：控制台 Pretrial credits $25.00/$25.00 满额在账，30 天有效，未绑卡、未升级。红线：不要升级完整账号，升级后 $25 会被换成 $5 全产品额度。Pretrial 免绑卡、免付款设置，覆盖整个 Telnyx AI 产品线并含 1 个美国本地号码，不能充值。
 
 ## 代领提示词（复制给你的 Agent）
 

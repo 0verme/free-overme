@@ -16,12 +16,12 @@
    "fine_category": "搜索",
    "batch_eligible": true,
    "type": "搜索 API",
-   "quota": "每月 2,000 免费 credits 已到账（工作邮箱）",
-   "quota_note": "工作邮箱免绑卡每月重置、不累积；个人邮箱每月 1,000 且首月后需绑卡续领；10 条结果的网页搜索用 1 credit，约 2,000 次/月",
+   "quota": "首月 2,000 credits 已到账，之后每月 1,000（工作邮箱）",
+   "quota_note": "工作邮箱免绑卡：Monthly credits 1,000 + Signup bonus 1,000 首月合计 2,000，之后每月实际重置 1,000、不是每月 2,000；个人邮箱每月 1,000 且首月后需绑卡续领；10 条结果的网页搜索用 1 credit",
    "tested": true,
    "status": "active",
    "verified": "2026-12-24",
-   "valid_note": "每月重置 · 未用不累积",
+   "valid_note": "月度额度每月重置 · 注册奖励 2027-12-24 过期",
    "conditions": {
     "no_card": true,
     "work_email": true,
@@ -33,9 +33,9 @@
    "detail_url": "https://free.overme.cn/deals/valyu/",
    "markdown_url": "https://free.overme.cn/deals/valyu.md",
    "human_step": "本人用工作/域名邮箱收验证码注册（个人邮箱每月 1,000 credits 且首月后需绑卡续领）",
-   "rules": "必须用工作邮箱注册才能免绑卡每月领 2,000 credits；个人邮箱每月 1,000 credits，首月后官方要求加卡才继续发放——不要为续领绑卡。不要充值、不要订阅月费档、不要开启 auto top-up。首月后免费 credits 只覆盖网页搜索、arXiv、PubMed，其余数据源需付费档，不要误以为全源免费。余额不足 API 返回 402 不扣费。",
-   "notes": "实测到账（2026-12-24）：工作邮箱注册后每月 2,000 credits 已到账，免绑卡；个人邮箱口径为每月 1,000 credits 且首月后需绑卡续领。每月重置、未用不累积。首月工作邮箱前 1,000 credits 可用标准套餐全部数据源，之后免费额度只覆盖网页搜索、arXiv、PubMed。按量充值 $10 得 1,600 credits 折算，2,000 credits 约值 $12.50/月。",
-   "prompt": "帮我领 Valyu 搜索 API 的免费额度（每月 2,000 免费 credits 已到账（工作邮箱）），官方入口：https://docs.valyu.ai/pricing 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。必须用工作邮箱注册才能免绑卡每月领 2,000 credits；个人邮箱每月 1,000 credits，首月后官方要求加卡才继续发放——不要为续领绑卡。不要充值、不要订阅月费档、不要开启 auto top-up。首月后免费 credits 只覆盖网页搜索、arXiv、PubMed，其余数据源需付费档，不要误以为全源免费。余额不足 API 返回 402 不扣费。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
+   "rules": "工作邮箱首月合计 2,000 credits（Monthly credits 1,000 + Signup bonus 1,000），之后每月实际重置 1,000，不要按每月 2,000 预期；个人邮箱每月 1,000 credits，首月后官方要求加卡才继续发放——不要为续领绑卡。不要充值、不要订阅月费档、不要开启 auto top-up。首月后免费 credits 只覆盖网页搜索、arXiv、PubMed，其余数据源需付费档，不要误以为全源免费。余额不足 API 返回 402 不扣费。",
+   "notes": "实测到账（2026-12-24）：工作邮箱注册、免绑卡，控制台明细 Monthly credits 1,000（Expires 2027-01-25，下次重置 2027-01-24）+ Signup bonus 1,000（Expires 2027-12-24），首月合计 2,000，之后每月实际重置 1,000、不是每月 2,000。注意侧栏另写 No monthly reset，与明细的下次重置日期矛盾，以明细为准并留意次月是否真重置。个人邮箱口径为每月 1,000 credits 且首月后需绑卡续领。首月工作邮箱前 1,000 credits 可用标准套餐全部数据源，之后免费额度只覆盖网页搜索、arXiv、PubMed。按量充值 $10 得 1,600 credits 折算，每月 1,000 credits 约值 $6.25/月。",
+   "prompt": "帮我领 Valyu 搜索 API 的免费额度（首月 2,000 credits 已到账，之后每月 1,000（工作邮箱）），官方入口：https://docs.valyu.ai/pricing 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。工作邮箱首月合计 2,000 credits（Monthly credits 1,000 + Signup bonus 1,000），之后每月实际重置 1,000，不要按每月 2,000 预期；个人邮箱每月 1,000 credits，首月后官方要求加卡才继续发放——不要为续领绑卡。不要充值、不要订阅月费档、不要开启 auto top-up。首月后免费 credits 只覆盖网页搜索、arXiv、PubMed，其余数据源需付费档，不要误以为全源免费。余额不足 API 返回 402 不扣费。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
    "slug": "vlm-run",
@@ -682,6 +682,34 @@
    "prompt": "帮我领 PixVerse 的免费额度（初始 60 积分 + 每日 30 积分），官方入口：https://pixverse.ai/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。密码 8-20 个字符，必须含字母、数字和符号，符号只能用 !@#$%^&*+=_-，不能有句点、问号、空格。建议设 12-16 位。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
+   "slug": "tokenrouter",
+   "name": "TokenRouter",
+   "category": "token",
+   "fine_category": "大模型",
+   "batch_eligible": false,
+   "type": "大模型 API 中转",
+   "quota": "免费模型 API（赠额 $0）",
+   "quota_note": "免费模型标价 $0，但 $0 余额账号站内 Chat 因 balance is running low 禁用、无法调用，有充值门槛；无现金/代金券赠额",
+   "tested": false,
+   "status": "active",
+   "verified": "2026-12-24",
+   "valid_note": "",
+   "conditions": {
+    "no_card": true,
+    "work_email": false,
+    "real_name": false,
+    "training_risk": true,
+    "cycle": "usage"
+   },
+   "official_url": "https://tokenrouter.com/",
+   "detail_url": "https://free.overme.cn/deals/tokenrouter/",
+   "markdown_url": "https://free.overme.cn/deals/tokenrouter.md",
+   "human_step": "本人点 Google OAuth 授权",
+   "rules": "中转类服务：不要绑卡、不要充值（站内有充值赠额弹窗，不要点），敏感内容不要发。免费模型标价 $0，但 $0 余额账号站内 Chat 被禁用、提示 balance is running low，实际调用有充值门槛，不要为验证免费模型而充值。免费模型限额以 Models 页标注为准。",
+   "notes": "实测未完成 $0 调用（2026-12-24）：免费模型标价 $0，但 $0 余额账号站内 Chat 因 balance is running low 禁用、无法调用，需充值才能用，故保持 ⏳、不升 ✅。此前部分实测（2026-12-18）：Google 注册成功、未绑卡，控制台 Cash Balance $0.00、Voucher Balance $0.00——没有赠额到账；$0 余额下 Create Key 按钮可用。中转有跑路与数据风险。",
+   "prompt": "帮我领 TokenRouter 的免费额度（免费模型 API（赠额 $0）），官方入口：https://tokenrouter.com/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。中转类服务：不要绑卡、不要充值（站内有充值赠额弹窗，不要点），敏感内容不要发。免费模型标价 $0，但 $0 余额账号站内 Chat 被禁用、提示 balance is running low，实际调用有充值门槛，不要为验证免费模型而充值。免费模型限额以 Models 页标注为准。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
+  },
+  {
    "slug": "nanonets",
    "name": "Nanonets",
    "category": "token",
@@ -904,34 +932,6 @@
    "rules": "手动领取免费档，不要绑卡、不要订阅付费档。如要求实名，停下来汇报。",
    "notes": "待实测（2026-12-18 官方页确认）：U Plan Free 档 ¥0/月、每周 2,500 积分，含 U2-Flash/U2-Med，另赠 U2-TTS 4 万字、U2-ASR 8 小时等，与线索口径一致；但登录只有手机快捷与账号密码，无 Google 登录，积分到账未核实，是否需实名未触及。用手机号注册后可补测。",
    "prompt": "帮我领 云知声 U Plan 的免费额度（每周 2,500 积分），官方入口：https://maas.unisound.com/token-plan 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。手动领取免费档，不要绑卡、不要订阅付费档。如要求实名，停下来汇报。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
-  },
-  {
-   "slug": "tokenrouter",
-   "name": "TokenRouter",
-   "category": "token",
-   "fine_category": "大模型",
-   "batch_eligible": false,
-   "type": "大模型 API 中转",
-   "quota": "免费模型 API（赠额 $0）",
-   "quota_note": "免费档模型含 DeepSeek 等，0 刀可建 Key；无现金/代金券赠额",
-   "tested": false,
-   "status": "active",
-   "verified": "2026-12-18",
-   "valid_note": "",
-   "conditions": {
-    "no_card": true,
-    "work_email": false,
-    "real_name": false,
-    "training_risk": true,
-    "cycle": "usage"
-   },
-   "official_url": "https://tokenrouter.com/",
-   "detail_url": "https://free.overme.cn/deals/tokenrouter/",
-   "markdown_url": "https://free.overme.cn/deals/tokenrouter.md",
-   "human_step": "本人点 Google OAuth 授权",
-   "rules": "中转类服务：不要绑卡、不要充值（站内有充值赠额弹窗，不要点），敏感内容不要发。免费模型限额以 Models 页标注为准。",
-   "notes": "部分实测（2026-12-18）：Google 注册成功、未绑卡，控制台 Cash Balance $0.00、Voucher Balance $0.00——没有赠额到账，免费靠免费模型本身；$0 余额下 Create Key 按钮可用，证实 0 刀可建 Key。本次未建 Key、未做免费调用，免费模型的实际限额与可用性待验证，故保持 ⏳。中转有跑路与数据风险。",
-   "prompt": "帮我领 TokenRouter 的免费额度（免费模型 API（赠额 $0）），官方入口：https://tokenrouter.com/ 。\n要求：用我自己设备的浏览器操作；费用上限 0，只开免费档，不绑卡、不订阅、不购买；注册邮箱用我的常用邮箱。中转类服务：不要绑卡、不要充值（站内有充值赠额弹窗，不要点），敏感内容不要发。免费模型限额以 Models 页标注为准。遇到设密码、邮箱验证码、扫码、OAuth 授权、绑卡、实名就停下来等我本人处理，不要替我决定。不要勾营销邮件，不要开启数据训练类可选授权，不要多开账号。领完核实额度是否到账（金额、有效期、限制），截图或把页面原文告诉我；不要创建或展示 API Key 明文。"
   },
   {
    "slug": "linkup",

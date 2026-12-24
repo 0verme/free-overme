@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-23"
+UPDATED = "2026-12-24"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -286,7 +286,30 @@ DEALS = [
       url="https://regolo.ai/pricing/",
       need="预计：本人设密码 + 邮箱验证码",
       rules="只开 30 天免费试用，不要绑卡、不要订阅 Core/Boost/Pro/Scale。每天 100 万 tokens 是加权额度：模型倍率 ×0.5–×5（glm5.3 为 ×5），优先用低倍率模型。试用有更严限速与公平使用限流；30 天到期后不要为继续用而订阅或充值，先停下来汇报。先想好用途再注册，别让试用期空转。",
-      notes="待实测（2026-12-23 官方定价页核实）：30-day free trial、No credit card required、1M tokens per day、全部 Core 模型含 chat 与 embedding，官方称零数据保留、欧盟托管。按量价如 qwen3.5-9b €0.10/€0.20 每百万 tokens（入/出）。到账未核实。"),
+      notes="待实测（2026-12-23 官方定价页核实）：30-day free trial、No credit card required、1M tokens per day、全部 Core 模型含 chat 与 embedding，官方称零数据保留、欧盟托管。按量价如 qwen3.5-9b €0.10/€0.20 每百万 tokens（入/出）。到账未核实。"), dict(slug="telnyx-pretrial", name="Telnyx Pretrial AI 额度", cat="推理 / AI 产品 API",
+      quota="$25 AI credits（Pretrial 账号）", quota_note="免绑卡、免付款设置；覆盖 Telnyx AI 产品线（含 Inference），另含 1 个美国本地号码",
+      level="pending", tested=False, verified="2026-12-24",
+      status="active", category="token", valid_note="一次性额度 · 官方未写到期日（控制台显示剩余天数）",
+      url="https://support.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts",
+      need="本人点邮箱里的 magic link 登录（无密码）；注册邮箱由本人确认",
+      rules="只开 Pretrial 账号领 $25 AI credits，不要绑卡、不要充值、不要升级为完整账号——升级后 $25 会被换成 $5 全产品额度，且升级要 LinkedIn/GitHub 身份验证。Pretrial 只能用 AI 产品线，Voice/Messaging 等非 AI 产品会报错；额度用完即停，不要为继续用而升级或付费。附带的美国号码不要用于接码或对外业务。",
+      notes="待实测（2026-12-24 官方支持文档核实）：Pretrial 账号 no credit card、no payment setup，邮箱注册后点 magic link 登录，$25 AI credit 自动到账、无需激活兑换，覆盖整个 Telnyx AI 产品线并含 1 个美国本地号码；不能充值，升级完整账号后 $25 换成 $5。官方未写额度到期日，控制台会显示剩余天数。到账未核实。"),
+ dict(slug="nebius-builder", name="Nebius Builder Program", cat="大模型推理 / 搜索 API",
+      quota="$25 Token Factory + $25 Tavily credits", quota_note="免费入会、邮箱验证后发额度码；项目页另列 $25 AI Cloud / $50 Toloka，条款只写前两项",
+      level="pending", tested=False, verified="2026-12-24",
+      status="active", category="token", valid_note="一次性额度 · 发放后 90 天过期",
+      url="https://dev.nebius.com/builders",
+      need="本人确认注册表单信息（姓名、公司/学校、角色、国家、在做什么）并点邮箱验证链接；个人邮箱可能进额外审核",
+      rules="只免费加入 Builder Program 领额度码，不要绑卡、不要订阅、不要充值。额度发放后 90 天过期且不可转让，先想好用途再注册；条款限定学习/测试/原型，禁止生产与营收用途。一次性邮箱会被拦截，每个验证邮箱限注册一次，不要多开。项目页另列的 AI Cloud/Toloka 额度以实际收到的额度码为准，不要为凑满宣传数字而绑卡。",
+      notes="待实测（2026-12-24 官方项目页与服务条款核实）：项目免费加入，条款写明注册并验证后发 $25 Nebius Token Factory + $25 Tavily 额度码，90 天过期；项目页另列 $25 AI Cloud（写明免绑卡）与 $50 Toloka，条款文本未列这两项，口径不完全一致。注册需填姓名/邮箱/公司或学校/角色/国家/项目描述，企业或教育邮箱优先，个人邮箱可能额外审核，并过制裁名单筛查。到账未核实。"),
+ dict(slug="liquid-ai", name="Liquid AI API", cat="大模型 API",
+      quota="$2 一次性试用额度", quota_note="免绑卡（额度有效期内）；LFM 文本/视觉/音频与 d1 决策模型，按 token 计费",
+      level="pending", tested=False, verified="2026-12-24",
+      status="active", category="token", valid_note="一次性试用额度 · 364 天有效",
+      url="https://docs.liquid.ai/api/guides/billing",
+      need="预计：本人设密码 + 邮箱验证码（或 OAuth 授权）",
+      rules="只领个人工作区的一次性 $2 试用额度，不要绑卡、不要开 auto-reload 自动充值、不要买 prepaid credit。额外创建的组织没有试用额度，不要为多领而多开组织。额度用完或过期后请求会暂停，就停下来汇报，不要为继续用而绑卡。Playground 试跑也扣额度，别反复空跑。",
+      notes="待实测（2026-12-24 官方计费文档核实，文档 2026-12-02 更新）：个人工作区自带一次性 $2 trial credit，364 天可用，额度有效期内不需绑卡；额外组织不发试用额度。按模型 token 单价扣费，响应 usage.cost 显示美元成本。到账未核实。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -327,6 +350,9 @@ CONDITIONS = {
  "articul8-bivia":dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "simular-box":   dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "regolo":        dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "telnyx-pretrial":dict(no_card=True, work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "nebius-builder":dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "liquid-ai":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
@@ -349,6 +375,7 @@ FINE_CAT = {
  "mixedbread": "向量与重排", "zilliz-cloud": "向量与重排",
  "landingai-ade": "翻译与文档", "datalab": "翻译与文档",
  "articul8-bivia": "大模型", "simular-box": "AI 编程", "regolo": "大模型",
+ "telnyx-pretrial": "大模型", "nebius-builder": "大模型", "liquid-ai": "大模型",
 }
 FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
 # 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除

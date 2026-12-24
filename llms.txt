@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-24；✅ 已实测 22 条，⏳ 待实测 12 条。
+最近更新：2026-12-24；✅ 已实测 24 条，⏳ 待实测 10 条。
 
 ## 给 Agent 的执行规则
 
@@ -20,6 +20,8 @@
 
 ## 条目清单
 
+- ✅ [Valyu 搜索 API](https://free.overme.cn/deals/valyu.md)：每月 2,000 免费 credits 已到账（工作邮箱），搜索 API，核实于 2026-12-24
+- ✅ [VLM Run](https://free.overme.cn/deals/vlm-run.md)：$2 credits 已到账（宣传 $10），视觉 / 文档理解 API，核实于 2026-12-24
 - ✅ [Mixedbread](https://free.overme.cn/deals/mixedbread.md)：$5 credits 已到账，向量 / 检索 API，核实于 2026-12-24
 - ✅ [Zilliz Cloud 向量数据库](https://free.overme.cn/deals/zilliz-cloud.md)：$100 试用 credits（工作邮箱），向量数据库 / Milvus 云服务，核实于 2026-12-24
 - ✅ [LandingAI ADE 文档解析](https://free.overme.cn/deals/landingai-ade.md)：1,000 credits 已到账（约 $10），文档解析 / 抽取 API，核实于 2026-12-24
@@ -44,11 +46,9 @@
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
 - ⏳ [Nanonets](https://free.overme.cn/deals/nanonets.md)：$50 免费 credits（实测账号被拦，未到账），文档提取 API，核实于 2026-12-24
 - ⏳ [ScaleDown](https://free.overme.cn/deals/scaledown.md)：实测可用额度 0（官网口径已变），约束解码模型 API，核实于 2026-12-24
+- ⏳ [Contextual AI](https://free.overme.cn/deals/contextual-ai.md)：$25 免费 credits（工作邮箱 $50），RAG / 文档解析 API，核实于 2026-12-24
 - ⏳ [Nebius Builder Program](https://free.overme.cn/deals/nebius-builder.md)：$25 AI Cloud + $25 Token Factory + $25 Tavily credits，大模型推理 / 搜索 API，核实于 2026-12-24
 - ⏳ [Regolo 推理 API](https://free.overme.cn/deals/regolo.md)：30 天免费试用 · 每天 100 万 tokens，大模型 API，核实于 2026-12-23
-- ⏳ [Contextual AI](https://free.overme.cn/deals/contextual-ai.md)：$25 免费 credits（工作邮箱 $50），RAG / 文档解析 API，核实于 2026-12-20
-- ⏳ [Valyu 搜索 API](https://free.overme.cn/deals/valyu.md)：每月 2,000 免费 credits（工作邮箱），搜索 API，核实于 2026-12-20
-- ⏳ [VLM Run](https://free.overme.cn/deals/vlm-run.md)：$10 注册赠金，视觉 / 文档理解 API，核实于 2026-12-20
 - ⏳ [Reducto](https://free.overme.cn/deals/reducto.md)：$150 免费用量，文档解析 API，核实于 2026-12-19
 - ⏳ [商汤 SenseNova Token Plan](https://free.overme.cn/deals/sensenova.md)：公测免费额度，大模型 API，核实于 2026-12-18
 - ⏳ [云知声 U Plan](https://free.overme.cn/deals/unisound-uplan.md)：每周 2,500 积分，语音 API，核实于 2026-12-18

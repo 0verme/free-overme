@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-24；✅ 已实测 17 条，⏳ 待实测 17 条。
+最近更新：2026-12-24；✅ 已实测 21 条，⏳ 待实测 13 条。
 
 ## 给 Agent 的执行规则
 
@@ -21,8 +21,12 @@
 ## 条目清单
 
 - ✅ [Zilliz Cloud 向量数据库](https://free.overme.cn/deals/zilliz-cloud.md)：$100 试用 credits（工作邮箱），向量数据库 / Milvus 云服务，核实于 2026-12-24
+- ✅ [LandingAI ADE 文档解析](https://free.overme.cn/deals/landingai-ade.md)：1,000 credits 已到账（约 $10），文档解析 / 抽取 API，核实于 2026-12-24
+- ✅ [Datalab 文档解析 API](https://free.overme.cn/deals/datalab.md)：$10.00 credits 已到账（工作邮箱），文档解析 / Marker API，核实于 2026-12-24
+- ✅ [Articul8 Bivia 决策模型 API](https://free.overme.cn/deals/articul8-bivia.md)：10 亿免费 tokens 已到账（1.0B/1.0B），决策模型 API，核实于 2026-12-24
 - ✅ [box by Simular 云电脑](https://free.overme.cn/deals/simular-box.md)：3,000 免费 credits 已到账（另 2,000 待解锁），Agent 云桌面 / MCP，核实于 2026-12-24
 - ✅ [Telnyx Pretrial AI 额度](https://free.overme.cn/deals/telnyx-pretrial.md)：$25 AI credits（Pretrial 账号），推理 / AI 产品 API，核实于 2026-12-24
+- ✅ [Liquid AI API](https://free.overme.cn/deals/liquid-ai.md)：$2.00 Trial credit 已到账，大模型 API，核实于 2026-12-24
 - ✅ [Voyage AI](https://free.overme.cn/deals/voyage-ai.md)：每模型首 2 亿 Tokens 免费，Embedding / Rerank API，核实于 2026-12-18
 - ✅ [Exa 搜索 API](https://free.overme.cn/deals/exa.md)：每月 $10 + 一次性 $10 bonus，搜索 API，核实于 2026-12-18
 - ✅ [AssemblyAI](https://free.overme.cn/deals/assemblyai.md)：$50 免费额度，语音转写 API，核实于 2026-12-17
@@ -37,12 +41,8 @@
 - ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
 - ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
-- ⏳ [Nebius Builder Program](https://free.overme.cn/deals/nebius-builder.md)：$25 Token Factory + $25 Tavily credits，大模型推理 / 搜索 API，核实于 2026-12-24
-- ⏳ [Liquid AI API](https://free.overme.cn/deals/liquid-ai.md)：$2 一次性试用额度，大模型 API，核实于 2026-12-24
-- ⏳ [Articul8 Bivia 决策模型 API](https://free.overme.cn/deals/articul8-bivia.md)：10 亿免费 tokens（上线活动），决策模型 API，核实于 2026-12-23
+- ⏳ [Nebius Builder Program](https://free.overme.cn/deals/nebius-builder.md)：$25 AI Cloud + $25 Token Factory + $25 Tavily credits，大模型推理 / 搜索 API，核实于 2026-12-24
 - ⏳ [Regolo 推理 API](https://free.overme.cn/deals/regolo.md)：30 天免费试用 · 每天 100 万 tokens，大模型 API，核实于 2026-12-23
-- ⏳ [LandingAI ADE 文档解析](https://free.overme.cn/deals/landingai-ade.md)：1,000 免费 credits（约 $10），文档解析 / 抽取 API，核实于 2026-12-22
-- ⏳ [Datalab 文档解析 API](https://free.overme.cn/deals/datalab.md)：$10 注册赠金（工作邮箱），文档解析 / Marker API，核实于 2026-12-22
 - ⏳ [Mixedbread](https://free.overme.cn/deals/mixedbread.md)：$5 一次性 credits，向量 / 检索 API，核实于 2026-12-21
 - ⏳ [Contextual AI](https://free.overme.cn/deals/contextual-ai.md)：$25 免费 credits（工作邮箱 $50），RAG / 文档解析 API，核实于 2026-12-20
 - ⏳ [Valyu 搜索 API](https://free.overme.cn/deals/valyu.md)：每月 2,000 免费 credits（工作邮箱），搜索 API，核实于 2026-12-20

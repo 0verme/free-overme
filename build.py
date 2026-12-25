@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-24"
+UPDATED = "2026-12-25"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -310,6 +310,30 @@ DEALS = [
       need="本人点 Google OAuth 授权登录",
       rules="只领个人工作区的一次性 $2 试用额度，不要绑卡、不要开 auto-reload 自动充值、不要买 prepaid credit。额外创建的组织没有试用额度，不要为多领而多开组织。额度用完或过期后请求会暂停，就停下来汇报，不要为继续用而绑卡。Playground 试跑也扣额度，别反复空跑。",
       notes="实测到账（2026-12-24）：Google 登录后 $2.00 Trial credit 已到账，有效期至 2027-12-23，Card on file: None，未绑卡。个人工作区一次性试用额度，额外组织不发；按模型 token 单价扣费，响应 usage.cost 显示美元成本。"),
+ dict(slug="daytona", name="Daytona Agent 沙箱", cat="Agent 代码沙箱 / 算力",
+      quota="$200 免费算力额度", quota_note="新账号含 $200 free compute，官方写明免费试用免绑卡；按秒计费，vCPU $0.0504/小时、内存 $0.0162/GiB·小时",
+      level="pending", tested=False, verified="2026-12-25",
+      status="active", category="other", valid_note="一次性额度 · 官方未写到期日",
+      url="https://www.daytona.io/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只领新账号的 $200 免费算力，不要绑卡、不要充值、不要订阅付费档。沙箱按预留的 vCPU/内存/磁盘按秒扣费，闲置不关也扣钱，用完及时关停；免费额度先于付费额度消耗。额度用完就停，不要为继续用而充值。不要在沙箱里登录重要账号或存敏感文件。",
+      notes="待实测（2026-12-25 官方定价页核实）：页面写 $200 in free compute included、Sign up for a free trial - no credit card required，按秒计费（vCPU $0.0504/h、内存 $0.0162/GiB·h、存储前 5 GiB 免费）。官方页未写额度到期日、未写 GPU 沙箱是否可用免费额度，以控制台实际到账为准。"),
+ dict(slug="macroscope", name="Macroscope AI 代码审查", cat="AI 代码审查 / Agent",
+      quota="$100 免费使用额度（新工作区）", quota_note="另每月 1,000 免费 Agent credits（不结转）；无席位费，Code Review 按 diff 大小计费",
+      level="pending", tested=False, verified="2026-12-25",
+      status="active", category="other", valid_note="一次性欢迎额度 · 官方写明不过期",
+      url="https://docs.macroscope.com/pricing",
+      need="预计：本人授权安装 GitHub App 并选定要接入的仓库",
+      rules="只建新工作区领 $100 欢迎额度，不要绑卡、不要充值、不要开 Auto Refill 自动充值（官方写明默认开启，领完先检查并关掉）。Code Review 按 diff 计费（Balanced $0.05/KB、单次最低 $0.50、上限 $10），接入仓库前先想好范围，别让自动审查空转扣额度。额度用完就停，不要为继续用而付费。",
+      notes="待实测（2026-12-25 官方定价文档核实）：New workspaces receive $100 in free usage，欢迎额度不过期；每工作区另有每月 1,000 免费 Agent credits（1 credit=$0.01，不结转）。坑：Auto Refill 默认开启、余额不足时进行中的用量可能产生超额账单，领完先关自动充值并设月度上限。是否要求绑卡官方页未写，以注册实际流程为准。"),
+ dict(slug="e2b", name="E2B Agent 沙箱", cat="Agent 代码沙箱 / 算力",
+      quota="$100 一次性使用额度（Hobby 档）", quota_note="Hobby 档 $0/月，10 个并发沙箱、单次最长 1 小时、每沙箱最高 8 vCPU / 8 GiB",
+      level="pending", tested=False, verified="2026-12-25",
+      status="active", category="other", valid_note="一次性额度 · 官方未写到期日",
+      url="https://e2b.dev/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）；若被要求 $5 绑卡验证，停下来等本人决定",
+      rules="只开 Hobby 免费档领 $100 一次性额度，不要绑卡、不要订阅 Pro（$150/月）、不要充值。官方脚注：部分账号会被要求一次性 $5 绑卡验证（转成用量额度、不退款）——遇到就停下来汇报，不要自行绑卡。沙箱按秒扣费，用完及时关停；额度耗尽且无付款方式时工作区会被停用，就停下来汇报。不要在沙箱里登录重要账号或存敏感文件。",
+      notes="待实测（2026-12-25 官方定价页核实）：Hobby FREE with $100 in credits、$100 one-time usage credit，10 并发、单次 1 小时、最高 8 vCPU/8 GiB，按秒计费。官方未写额度到期日。坑：部分账号需 $5 绑卡验证防滥用。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -353,6 +377,9 @@ CONDITIONS = {
  "telnyx-pretrial":dict(no_card=True, work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "nebius-builder":dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "liquid-ai":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "daytona":       dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "macroscope":    dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "e2b":           dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}

@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-27；✅ 已实测 24 条，⏳ 待实测 19 条。
+最近更新：2026-12-27；✅ 已实测 24 条，⏳ 待实测 18 条。
 
 ## 给 Agent 的执行规则
 
@@ -50,7 +50,6 @@
 - ⏳ [Voicegain 语音转写 API](https://free.overme.cn/deals/voicegain.md)：$50 注册赠金，语音转写 / 语音 Agent API，核实于 2026-12-26
 - ⏳ [Retell AI 语音 Agent](https://free.overme.cn/deals/retell-ai.md)：$10 注册赠金，语音 Agent 平台，核实于 2026-12-26
 - ⏳ [Sarvam AI API](https://free.overme.cn/deals/sarvam-ai.md)：₹100 注册赠金（约 $1.2），大模型 / 语音 API，核实于 2026-12-26
-- ⏳ [Daytona Agent 沙箱](https://free.overme.cn/deals/daytona.md)：$200 免费算力额度，Agent 代码沙箱 / 算力，核实于 2026-12-25
 - ⏳ [Macroscope AI 代码审查](https://free.overme.cn/deals/macroscope.md)：$100 免费使用额度（新工作区），AI 代码审查 / Agent，核实于 2026-12-25
 - ⏳ [E2B Agent 沙箱](https://free.overme.cn/deals/e2b.md)：$100 一次性使用额度（Hobby 档），Agent 代码沙箱 / 算力，核实于 2026-12-25
 - ⏳ [TokenRouter](https://free.overme.cn/deals/tokenrouter.md)：免费模型 API（赠额 $0），大模型 API 中转，核实于 2026-12-24
@@ -63,6 +62,7 @@
 - ⏳ [商汤 SenseNova Token Plan](https://free.overme.cn/deals/sensenova.md)：公测免费额度，大模型 API，核实于 2026-12-18
 - ⏳ [云知声 U Plan](https://free.overme.cn/deals/unisound-uplan.md)：每周 2,500 积分，语音 API，核实于 2026-12-18
 - ⏳ [Linkup 搜索 API](https://free.overme.cn/deals/linkup.md)：$20/月（补足至 $20），搜索 API，核实于 2026-12-18
+- ⏳ [Daytona Agent 沙箱](https://free.overme.cn/deals/daytona.md)：$200 免费算力额度（实测需手机号验证，未到账），Agent 代码沙箱 / 算力，核实于 2026-12-27（已过期）
 - ⏳ [Bohrium](https://free.overme.cn/deals/bohrium.md)：Basic 免费档（月度次数额度），AI 科研平台，核实于 2026-12-18（已过期）
 - ⏳ [String](https://free.overme.cn/deals/string.md)：新号送 $5（线索，未证实），大模型 API，核实于 2026-12-18（已过期）
 - ⏳ [Inception Mercury](https://free.overme.cn/deals/inception-mercury.md)：1 亿免费 Tokens，大模型 API，核实于 2026-12-17（已过期）

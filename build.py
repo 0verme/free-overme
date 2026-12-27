@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-26"
+UPDATED = "2026-12-27"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -358,6 +358,30 @@ DEALS = [
       need="预计：本人完成账号验证（邮箱验证码或 OAuth 授权）",
       rules="只领注册的 ₹100 赠金，选 Pay as you go（月费 ₹0），不要绑卡、不要充值、不要升级 Pro 等付费档。赠金全 API 通用且不过期，金额小，先想好测什么再调用，别空跑。额度耗尽后请求会直接报错，就停下来汇报，不要为继续用而充值。",
       notes="待实测（2026-12-26 官方定价文档核实）：₹100 worth of free credits for every verified user on signup，Credits are universal and never expire。价格均为卢比且不含 GST；官方未写注册是否绑卡、验证具体形式，以注册实际流程为准。"),
+ dict(slug="murf-ai", name="Murf AI 语音 API", cat="语音合成 / 转写 API",
+      quota="$10 API 注册赠金", quota_note="新用户注册送 $10 free credits，官方写明免绑卡；TTS $0.01/千字符起、STT $0.12/小时，约合 100 万字符 Falcon TTS",
+      level="pending", tested=False, verified="2026-12-27",
+      status="active", category="token", valid_note="一次性额度 · 官方未写赠金到期日",
+      url="https://murf.ai/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只领 API Free Trial 的 $10 赠金，不要绑卡、不要充值、不要订阅 Studio/Dub 付费档。注意和 Studio 免费档（10 分钟生成、无商用权）、Dub 免费 100 credits 是三套不同额度，别混领混算。赠金可用于全部 Murf API，按字符/时长扣费，测试别反复空跑长文本。额度用完就停，不要为继续用而充值。",
+      notes="待实测（2026-12-27 官方定价页核实）：API Free Trial 写明 No credit card required、$10 FREE for API calls，FAQ 写 Every new user receives $10 in free credits upon signup；Falcon 2.1 TTS $0.01/千字符、Gen3 $0.03/千字符、STT $0.12/小时。官方只写购买的 credit 永不过期，未写赠金到期日，以控制台实际到账为准。"),
+ dict(slug="vapi", name="Vapi 语音 Agent", cat="语音 Agent 平台",
+      quota="$5 注册赠金", quota_note="新账号送 $5 free credits，另含 1 个 Vapi 电话号码、4 路并发；托管费 $0.05/分钟，模型/转写/语音按供应商价另扣",
+      level="pending", tested=False, verified="2026-12-27",
+      status="active", category="token", valid_note="一次性额度 · 官方未写到期日",
+      url="https://vapi.ai/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只领新账号的 $5 赠金、选 No Success Package，不要绑卡、不要充值、不要订阅 Core（$29/月）等付费包。每分钟除 $0.05 托管费外，转写/模型/语音都从赠金里扣，$5 只够几十分钟测试，别批量外呼空跑；赠送号码不要拿来做营销外呼。额度用完就停，不要为继续用而充值。",
+      notes="待实测（2026-12-27 官方定价页核实）：$0 to start、$5 free credits to get you started，含 1 个 Vapi 号码、4 路并发、14 天数据保留。官方未写赠金到期日、未写注册是否绑卡，以注册实际流程为准；要求绑卡就停下来汇报。"),
+ dict(slug="deepsource", name="DeepSource AI 代码审查", cat="AI 代码审查",
+      quota="14 天试用 · 最高 $50 AI Review credits", quota_note="试用期 Team 全功能 + up to $50 bundled AI Review credits；AI Review Standard $8/万行、Advanced $15/万行",
+      level="pending", tested=False, verified="2026-12-27",
+      status="active", category="other", valid_note="14 天试用 · 试用结束不加付款方式账号暂停",
+      url="https://deepsource.com/pricing",
+      need="预计：本人授权接入 GitHub/GitLab/Bitbucket 并选定要审查的仓库",
+      rules="只开 14 天免费试用领最高 $50 AI Review credits，不要绑卡、不要订阅 Team 付费档。试用从开通起算 14 天，先选好要审查的仓库再开，别开了不用白过期；AI Review 按处理代码行数扣 credits，大仓库全量审查消耗很快，先小范围试。试用结束官方写明不加付款方式账号暂停、不扣费，不要为续用绑卡。",
+      notes="待实测（2026-12-27 官方定价页核实）：During the trial, you get full access to the Team plan along with up to $50 in bundled AI Review credits；试用结束不加付款方式账号暂停、no charges。官方页未明写试用开通是否免绑卡，以注册实际流程为准，要求绑卡就停下来汇报。开源项目本身免费是另一档，不算这份额度。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -407,6 +431,9 @@ CONDITIONS = {
  "voicegain":     dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "retell-ai":     dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "sarvam-ai":     dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "murf-ai":       dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "vapi":          dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "deepsource":    dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}

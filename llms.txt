@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-27；✅ 已实测 26 条，⏳ 待实测 16 条。
+最近更新：2026-12-27；✅ 已实测 28 条，⏳ 待实测 14 条。
 
 ## 给 Agent 的执行规则
 
@@ -22,6 +22,8 @@
 
 - ✅ [Voicegain 语音转写 API](https://free.overme.cn/deals/voicegain.md)：$1 credits 已到账（宣传 $50），语音转写 / 语音 Agent API，核实于 2026-12-27
 - ✅ [Sarvam AI API](https://free.overme.cn/deals/sarvam-ai.md)：₹100 注册赠金已到账（约 $1.2），大模型 / 语音 API，核实于 2026-12-27
+- ✅ [Murf AI 语音 API](https://free.overme.cn/deals/murf-ai.md)：$10 credits 已到账，语音合成 / 转写 API，核实于 2026-12-27
+- ✅ [Vapi 语音 Agent](https://free.overme.cn/deals/vapi.md)：$5 credits 已到账，语音 Agent 平台，核实于 2026-12-27
 - ✅ [Valyu 搜索 API](https://free.overme.cn/deals/valyu.md)：首月 2,000 credits 已到账，之后每月 1,000（工作邮箱），搜索 API，核实于 2026-12-24
 - ✅ [VLM Run](https://free.overme.cn/deals/vlm-run.md)：$2 credits 已到账（宣传 $10），视觉 / 文档理解 API，核实于 2026-12-24
 - ✅ [Mixedbread](https://free.overme.cn/deals/mixedbread.md)：$5 credits 已到账，向量 / 检索 API，核实于 2026-12-24
@@ -49,8 +51,6 @@
 - ⏳ [Macroscope AI 代码审查](https://free.overme.cn/deals/macroscope.md)：$100 免费使用额度（新客户，每人一次），AI 代码审查 / Agent，核实于 2026-12-27
 - ⏳ [E2B Agent 沙箱](https://free.overme.cn/deals/e2b.md)：$100 已到账，但需 $5 卡验证才能用 API，Agent 代码沙箱 / 算力，核实于 2026-12-27
 - ⏳ [Retell AI 语音 Agent](https://free.overme.cn/deals/retell-ai.md)：$10 注册赠金，语音 Agent 平台，核实于 2026-12-27
-- ⏳ [Murf AI 语音 API](https://free.overme.cn/deals/murf-ai.md)：$10 API 注册赠金，语音合成 / 转写 API，核实于 2026-12-27
-- ⏳ [Vapi 语音 Agent](https://free.overme.cn/deals/vapi.md)：$5 注册赠金，语音 Agent 平台，核实于 2026-12-27
 - ⏳ [DeepSource AI 代码审查](https://free.overme.cn/deals/deepsource.md)：14 天试用 · 最高 $50 AI Review credits，AI 代码审查，核实于 2026-12-27
 - ⏳ [TokenRouter](https://free.overme.cn/deals/tokenrouter.md)：免费模型 API（赠额 $0），大模型 API 中转，核实于 2026-12-24
 - ⏳ [Nanonets](https://free.overme.cn/deals/nanonets.md)：$50 免费 credits（实测账号被拦，未到账），文档提取 API，核实于 2026-12-24

@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-27；✅ 已实测 28 条，⏳ 待实测 14 条。
+最近更新：2026-12-28；✅ 已实测 28 条，⏳ 待实测 17 条。
 
 ## 给 Agent 的执行规则
 
@@ -48,6 +48,9 @@
 - ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
 - ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
+- ⏳ [Devin Free with ChatGPT](https://free.overme.cn/deals/devin-chatgpt.md)：$200 Devin Cloud 额度（30 天），AI 编程 Agent，核实于 2026-12-28
+- ⏳ [Steel 云浏览器](https://free.overme.cn/deals/steel-browser.md)：$30 一次性额度，Agent 云浏览器，核实于 2026-12-28
+- ⏳ [Notte 云浏览器](https://free.overme.cn/deals/notte.md)：$10 一次性额度（不过期），Agent 云浏览器，核实于 2026-12-28
 - ⏳ [Macroscope AI 代码审查](https://free.overme.cn/deals/macroscope.md)：$100 免费使用额度（新客户，每人一次），AI 代码审查 / Agent，核实于 2026-12-27
 - ⏳ [E2B Agent 沙箱](https://free.overme.cn/deals/e2b.md)：$100 已到账，但需 $5 卡验证才能用 API，Agent 代码沙箱 / 算力，核实于 2026-12-27
 - ⏳ [Retell AI 语音 Agent](https://free.overme.cn/deals/retell-ai.md)：$10 注册赠金，语音 Agent 平台，核实于 2026-12-27

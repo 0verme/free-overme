@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-28"
+UPDATED = "2026-12-29"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -406,6 +406,30 @@ DEALS = [
       need="预计：本人完成邮箱验证（或 OAuth 授权）",
       rules="只开 Free 档领 $10，不要绑卡、不要充值、不要订阅 Developer（$20/月）/Startup（$100/月）。credits 可抵浏览器会话、函数、代理和 LLM tokens：会话 $0.01/小时、函数 $0.05/小时、住宅代理 $10/GB（开代理烧得快，默认别开）。Free 档 5 路并发、单会话最长 15 分钟。额度用完就停，不要为继续用充值。",
       notes="待实测（2026-12-28 官方定价页核实）：Free 档 Try browser automation without a card，$10 credits granted once、no expiry，Non-expiring top-up balance for new accounts；5 并发、15 分钟会话上限。月度订阅 credits 按周期过期，与这笔一次性赠金是两回事。"),
+ dict(slug="hyperbrowser", name="Hyperbrowser 云浏览器", cat="Agent 云浏览器",
+      quota="5,000 credits（约 $5 用量）", quota_note="Free 档 $0，免费账号含 5,000 credits（1,000 credits = $1）；浏览器 $0.10/小时，约合 50 小时或 5,000 页抓取",
+      level="pending", tested=False, verified="2026-12-29",
+      status="active", category="other", valid_note="一次性试用额度 · 官方未写到期日/是否按月重置",
+      url="https://hyperbrowser.ai/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Free 档领 5,000 credits，不要绑卡、不要充值、不要订阅 Startup（$30/月）/Scale（$100/月），不要开 auto-reload。官方定价页只写 $0 to start，未明说免绑卡，注册时若要求绑卡就停下汇报。credits 四类产品共用（浏览器、沙箱、网页数据、Agent）：浏览器 100 credits/小时、Fetch 1 credit/页、Search 5 credits/次；代理 $10/GB、AI Extract $30/百万输出 token，烧得快，默认别开代理。Free 档仅 1 路并发、数据保留 7 天，自动 CAPTCHA/隐身/住宅代理是付费档功能，别为解锁升级。额度用完官方口径是升级才能继续，用完就停。",
+      notes="待实测（2026-12-29 官方定价页核实）：Included with a free account · 5,000 credits，Enough for 50 browser hours or 5,000 fetched pages at base rates；Free $0 to start、1 concurrent session、7 days of data retention，1,000 credits = $1。FAQ 写 The Free plan gives you 5,000 credits to test the service；套餐 credits 续期重置、不结转，免费档是否按月重置官方未明说，按一次性试用理解。"),
+ dict(slug="mulerun", name="MuleRun 通用 Agent", cat="通用 Agent 平台",
+      quota="注册送 500 credits + 每日 200 credits", quota_note="Free 档 $0：注册送 500 bonus credits，另每日刷新 200 bonus credits；官方折算 $1 = 100 credits，注册赠约值 $5",
+      level="pending", tested=False, verified="2026-12-29",
+      status="active", category="other", valid_note="注册赠一次性 · 每日 200 刷新（官方未写过期口径）",
+      url="https://mulerun.com/pricing/credit",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Free 档领注册 500 credits，不要绑卡、不要充值、不要订阅 Plus/Super/Pro。官方定价页未明说免绑卡，注册时若要求绑卡或手机号强验证就停下汇报。Free 档无月度 credits、无个人 VM，可部署 5 个页面、10GB 云盘、同时跑 10 个任务、连接 1 个本地浏览器——连接本地浏览器前先问本人，不要默认授权。每日 200 credits 的过期/月上限官方定价页未写，以控制台实际到账为准，别默认可累积。",
+      notes="待实测（2026-12-29 官方定价页核实）：Free $0，500 bonus credits on sign-up、200 bonus credits refreshed every day、No monthly credits，Credits conversion $1 = 100 credits。付费档同样有注册 500 + 每日 200，区别在月度 credits 和 VM，别为多领而订阅。"),
+ dict(slug="runway", name="Runway AI 视频", cat="AI 视频生成",
+      quota="一次性 125 credits（不过期）", quota_note="Free 档一次性发 125 credits，官方写明不过期、不刷新；可用工具集受限，生成视频带水印",
+      level="pending", tested=False, verified="2026-12-29",
+      status="active", category="other", valid_note="一次性额度 · 官方写明不过期、不刷新",
+      url="https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Free 档领 125 credits，不要绑卡、不要订阅 Standard 以上付费档。官方帮助页未明说免绑卡，注册时若要求绑卡就停下汇报。Free 档不能单独买 credits，用完只能升级，所以生成前先看每次消耗、别乱试；可用模型/工具受限，带升级提示的不要点升级；免费档生成视频带 Runway 水印，5GB 素材存储。坑：官方写明账号或网络被关联欺诈活动时免费 credits 可能不发放，没到账先汇报、不要多开账号重试。",
+      notes="待实测（2026-12-29 官方帮助页核实）：Free plan includes 125 credits (one time)，Your one-time deposit of 125 credits does not expire, and does not renew or refresh once spent；limited set of generative AI tools、5GB asset storage，All videos generated on a Free plan feature a Runway watermark，Credits cannot be purchased on a Free plan。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -461,6 +485,9 @@ CONDITIONS = {
  "devin-chatgpt": dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "steel-browser": dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "notte":         dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "hyperbrowser":  dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "mulerun":       dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="daily"),
+ "runway":        dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
@@ -484,6 +511,7 @@ FINE_CAT = {
  "landingai-ade": "翻译与文档", "datalab": "翻译与文档",
  "articul8-bivia": "大模型", "simular-box": "AI 编程", "regolo": "大模型",
  "telnyx-pretrial": "大模型", "nebius-builder": "大模型", "liquid-ai": "大模型",
+ "runway": "视频生成",
 }
 FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
 # 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除

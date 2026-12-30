@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-29"
+UPDATED = "2026-12-30"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -430,6 +430,22 @@ DEALS = [
       need="预计：本人完成邮箱验证（或 OAuth 授权）",
       rules="只开 Free 档领 125 credits，不要绑卡、不要订阅 Standard 以上付费档。官方帮助页未明说免绑卡，注册时若要求绑卡就停下汇报。Free 档不能单独买 credits，用完只能升级，所以生成前先看每次消耗、别乱试；可用模型/工具受限，带升级提示的不要点升级；免费档生成视频带 Runway 水印，5GB 素材存储。坑：官方写明账号或网络被关联欺诈活动时免费 credits 可能不发放，没到账先汇报、不要多开账号重试。",
       notes="待实测（2026-12-29 官方帮助页核实）：Free plan includes 125 credits (one time)，Your one-time deposit of 125 credits does not expire, and does not renew or refresh once spent；limited set of generative AI tools、5GB asset storage，All videos generated on a Free plan feature a Runway watermark，Credits cannot be purchased on a Free plan。"),
+ dict(slug="chunkify", name="Chunkify 视频转码", cat="视频流媒体 API",
+      quota="$10 欢迎额度（不过期）", quota_note="新账号 $10 free credit，官方写明免绑卡、不过期；Pay as you go 无月费，1080p 流媒体准备 $0.03/输入分钟，约合 333 分钟",
+      level="pending", tested=False, verified="2026-12-30",
+      status="active", category="other", valid_note="一次性欢迎额度 · 官方写明不过期",
+      url="https://chunkify.dev/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Pay as you go 领 $10 欢迎额度，不要绑卡、不要充值、不要订阅 Team（$50/月）。额度可付流媒体准备、转码、字幕转写/翻译、缩略图和外部存储出口流量；存储和 CDN 由自己的云厂商另行计费，别把素材传到会产生费用的自有桶里乱试。处理前会预留费用，余额不足请求不会跑；临时输出 24 小时过期。额度用完就停，不要往钱包充钱续跑。",
+      notes="待实测（2026-12-30 官方定价页核实）：New accounts get $10 in free credit, with no card required. The credit does not expire；Pay as you go 无月费、HD 输入 $0.03/分钟，字幕转写 $0.006/输入分钟。Team 月度额度月底过期不结转，与欢迎额度无关，别为月度额度订阅。"),
+ dict(slug="firmable", name="Firmable 企业数据 API", cat="B2B 数据 API",
+      quota="$100 注册额度 + 每月 $10", quota_note="创建开发者账号即到账 $100 credits（1 credit = $0.25，约 400 个公司/联系人档案）；每月 1 日另发 40 credits（$10），当月不用作废",
+      level="pending", tested=False, verified="2026-12-30",
+      status="active", category="token", valid_note="注册额度官方未写到期 · 每月 $10 当月有效",
+      url="https://developer.firmable.ai/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只注册开发者 API 账号领 $100，不要绑卡预付、不要买 credits、不要订 Firmable 应用席位（开发者额度与应用席位额度是两个池子、不互通）。官方定价页只写注册免费到账、付费 credits 用卡预付，未明说注册免绑卡，注册时若要求绑卡就停下汇报。公司/联系人档案 1 credit/个且重复查询免费，搜索免费；每月 40 credits 悉尼时间 1 日发放、月底作废，先花月度额度。额度用完就停。",
+      notes="待实测（2026-12-30 官方开发者定价页核实）：Free on sign-up $100 in credits, the moment you create an account；Every month +$10，40 credits on the 1st of every month, Sydney time, unused monthly credits lapse at month end；One credit $0.25 USD。2026-11-30 上线首周曾是 $250，现已回落 $100，以定价页为准。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -488,6 +504,8 @@ CONDITIONS = {
  "hyperbrowser":  dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "mulerun":       dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="daily"),
  "runway":        dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "chunkify":      dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "firmable":      dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="monthly"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}

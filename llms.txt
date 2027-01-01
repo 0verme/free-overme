@@ -3,7 +3,7 @@
 > 只收能直接交给 Agent 领的 AI 免费额度。✅ = 已实测到账，⏳ = 已核官方页、待实测，明说不装。
 > 账号自带、无需领取动作的免费层不收录。
 
-最近更新：2026-12-30；✅ 已实测 28 条，⏳ 待实测 22 条。
+最近更新：2027-01-01；✅ 已实测 28 条，⏳ 待实测 28 条。
 
 ## 给 Agent 的执行规则
 
@@ -48,6 +48,12 @@
 - ✅ [Speechmatics](https://free.overme.cn/deals/speechmatics.md)：$100 免费额度，语音转写 API，核实于 2026-12-06
 - ✅ [Perch AI Starter](https://free.overme.cn/deals/perch.md)：每月 $20 模型用量，大模型用量，核实于 2026-12-06
 - ✅ [PixVerse](https://free.overme.cn/deals/pixverse.md)：初始 60 积分 + 每日 30 积分，AI 视频生成，核实于 2026-12-06
+- ⏳ [Blockworks 数据 API/MCP](https://free.overme.cn/deals/blockworks.md)：$100 额度（10,000 credits），加密数据 API，核实于 2027-01-01
+- ⏳ [Hyperset December Build Pass](https://free.overme.cn/deals/hyperset.md)：100 hosted credits + 限时免费使用，AI 编程工具，核实于 2027-01-01
+- ⏳ [Sakana Code 上线额度](https://free.overme.cn/deals/sakana-code.md)：$10 API credits，大模型 API，核实于 2027-01-01
+- ⏳ [Sybil 开源模型 API 限时免费](https://free.overme.cn/deals/sybil.md)：限时全模型免费（至 2027-01-01），大模型 API，核实于 2026-12-31
+- ⏳ [Bria 图像生成 API](https://free.overme.cn/deals/bria.md)：100 次免费生成，图像生成 API，核实于 2026-12-31
+- ⏳ [LTX Studio AI 视频](https://free.overme.cn/deals/ltx-studio.md)：一次性 800 credits，AI 视频生成，核实于 2026-12-31
 - ⏳ [Chunkify 视频转码](https://free.overme.cn/deals/chunkify.md)：$10 欢迎额度（不过期），视频流媒体 API，核实于 2026-12-30
 - ⏳ [Firmable 企业数据 API](https://free.overme.cn/deals/firmable.md)：$100 注册额度 + 每月 $10，B2B 数据 API，核实于 2026-12-30
 - ⏳ [Hyperbrowser 云浏览器](https://free.overme.cn/deals/hyperbrowser.md)：5,000 credits（约 $5 用量），Agent 云浏览器，核实于 2026-12-29

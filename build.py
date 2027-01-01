@@ -4,7 +4,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://free.overme.cn"
-UPDATED = "2026-12-30"
+UPDATED = "2027-01-01"
 UMAMI_ID = "faeced64-4d3e-47f3-93aa-f7b676b513d6"  # stats.overme.cn 里 free.overme.cn 站点的 website-id（公开跟踪 ID）
 
 # level: yellow=需本人配合一步 / pending=待实测
@@ -446,6 +446,54 @@ DEALS = [
       need="预计：本人完成邮箱验证（或 OAuth 授权）",
       rules="只注册开发者 API 账号领 $100，不要绑卡预付、不要买 credits、不要订 Firmable 应用席位（开发者额度与应用席位额度是两个池子、不互通）。官方定价页只写注册免费到账、付费 credits 用卡预付，未明说注册免绑卡，注册时若要求绑卡就停下汇报。公司/联系人档案 1 credit/个且重复查询免费，搜索免费；每月 40 credits 悉尼时间 1 日发放、月底作废，先花月度额度。额度用完就停。",
       notes="待实测（2026-12-30 官方开发者定价页核实）：Free on sign-up $100 in credits, the moment you create an account；Every month +$10，40 credits on the 1st of every month, Sydney time, unused monthly credits lapse at month end；One credit $0.25 USD。2026-11-30 上线首周曾是 $250，现已回落 $100，以定价页为准。"),
+ dict(slug="sybil", name="Sybil 开源模型 API 限时免费", cat="大模型 API",
+      quota="限时全模型免费（至 2027-01-01）", quota_note="2027-01-01 太平洋时间 09:00（北京时间 1 月 2 日 01:00）前聊天与 API 调用不收费，之后无免费档、需套餐或 credits",
+      level="pending", tested=False, verified="2026-12-31",
+      status="active", category="token", valid_note="限时免费 · 2027-01-01 09:00 PT 截止（北京时间 1 月 2 日 01:00）",
+      url="https://sybil.com/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只注册账号建 API Key 用限时免费期，不要绑卡、不要买 credits、不要订 Starter/Pro/Max 套餐。官方未明说注册免绑卡，注册时若要求绑卡就停下汇报。免费推广期间请求内容可能被存储，不要发敏感数据；免费账号有频率/并发/新账号每日输入 Token 等未公布限制，新账号 API 访问可能暂缓开放。1 月 1 日 09:00 PT 后自动转付费口径，截止前停用并删 Key，不要留着被扣费。",
+      notes="待实测（2026-12-31 官方定价页与账单文档核实）：Usage is free until January 1, 2027 at 9:00 AM Pacific Time. From then, a plan or credits pay for usage; there is no free plan；账单文档写 Every model is free, in chat and from the API，OpenAI 兼容接口 api.hub.sybil.com/v1。付费套餐 Starter $60/月起与本条无关，别为续用订阅。"),
+ dict(slug="bria", name="Bria 图像生成 API", cat="图像生成 API",
+      quota="100 次免费生成", quota_note="Free 档免信用卡，含 100 次免费生成/API 调用，全部模型可经 API/MCP/Skills/SDK 调用，10 次/分钟",
+      level="pending", tested=False, verified="2026-12-31",
+      status="active", category="other", valid_note="一次性试用额度 · 官方未写到期日/是否按月重置",
+      url="https://bria.ai/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Free 档用 100 次免费生成，不要绑卡、不要转 Pay-as-you-go（$0.018/次起）。官方未写 100 次是一次性还是按月重置，以登录后用量面板为准；不同模型每次消耗是否一致未明说，先小批量试。免费档商用权利与赔付条款官方定价页未明说（赔付只写在付费档），商用前先读官方 Legal 页。额度用完就停。",
+      notes="待实测（2026-12-31 官方定价页核实）：Free: Explore Bria. No credit card needed. 100 free generations. Access all models by API / MCP / Skills / SDK；FAQ 写 The Trial provides you with 100 Free API calls/Generations。图像生成 Fibo $0.032/张、去背景 $0.018/张为付费价，100 次约合 $1.8–3.2。"),
+ dict(slug="ltx-studio", name="LTX Studio AI 视频", cat="AI 视频生成",
+      quota="一次性 800 credits", quota_note="Free 档 $0 永久、无账单，800 credits 一次性发放不刷新，可用 LTX-2.5/2.3 视频与 Z-image 图像模型",
+      level="pending", tested=False, verified="2026-12-31",
+      status="active", category="other", valid_note="一次性额度 · 官方未写到期日",
+      url="https://ltx.io/studio/pricing",
+      need="预计：本人完成邮箱验证（或 OAuth 授权）",
+      rules="只开 Free 档领一次性 800 credits，不要绑卡、不要订阅 Lite（$15/月）/Standard/Pro。仅限个人使用许可：不能用于商业、营销或付费工作，生成前先看每次消耗的 credits 数再点生成，800 用完不刷新。免费档是否带水印官方未明写（去水印是付费档特性），按带水印预期。额度用完就停。",
+      notes="待实测（2026-12-31 官方定价页核实）：Free $0 Forever No billing，800 credits (one time)；含 LTX-2.5/LTX-2.3 视频、Z-image 图像、Audio-to-Video、Flows；Personal use license: For personal projects only. Cannot be used for business, marketing, or paid work。官方未公布每秒视频耗多少 credits，以生成前界面显示为准。"),
+ dict(slug="blockworks", name="Blockworks 数据 API/MCP", cat="加密数据 API",
+      quota="$100 额度（10,000 credits）", quota_note="注册或 Google 登录后在领取页点领，10,000 credits 值 $100，可用于 REST API 与 MCP 查链上协议收入、稳定币、募资与解锁数据，领取后 30 天过期",
+      level="pending", tested=False, verified="2027-01-01",
+      status="active", category="token", valid_note="领取后 30 天有效 · 官方未写领取截止日",
+      url="https://blockworks.com/insights/we-re-opening-up-blockworks-mcp-to-everyone",
+      need="预计：本人完成 Google OAuth 授权（或邮箱验证）",
+      rules="只在 app.blockworks.com 注册并点领 $100，不要绑卡、不要订阅付费档、不要约销售。额度领取后 30 天过期，想好要查的数据再领；用完后 Agent 只会引导联系销售，不会自动扣费。官方公告未明说免绑卡（领取页口径为免绑卡），注册时若要求绑卡就停下汇报。连接 MCP 或复制 API Key 前先确认额度到账，Key 不展示明文。",
+      notes="待实测（2027-01-01 官方公告核实）：Claim your account and you get $100 of credits；You get 10,000 credits, worth $100. Credits expire 30 days after you claim them；新注册落在领取页、已有免费用户见站内提示，Google 登录可用。公告 2026-11-03 发布、12-08 更新，未写活动截止日。"),
+ dict(slug="hyperset", name="Hyperset December Build Pass", cat="AI 编程工具",
+      quota="100 hosted credits + 限时免费使用", quota_note="2027-01-03 23:59 UTC（北京时间 1 月 4 日 07:59）前免费使用，首次使用自有 workspace 时自动发 100 hosted inference credits，每账号一次，免绑卡、不自动转付费",
+      level="pending", tested=False, verified="2027-01-01",
+      status="active", category="other", valid_note="限时活动 · 2027-01-03 23:59 UTC 截止（北京时间 1 月 4 日 07:59），未用 credits 同时作废",
+      url="https://hypersetai.com/december",
+      need="预计：本人完成邮箱验证/OAuth，并确认安装 macOS 应用",
+      rules="只注册账号领 100 credits，不要绑卡、不要订阅、不要买 hosted credit。自带模型 Key（BYOK）会由模型厂商直接向你收费，领额度时不要填自己的付费 Key。当前只有 macOS 应用（Windows/Linux 1 月 12 日才出、已过截止），没有 Mac 就不用领。100 credits 能跑多少官方未公布，按模型与 Token 扣，截止后未用部分不结转。",
+      notes="待实测（2027-01-01 官方活动页核实）：Hyperset is free through January 3, 2027, with 100 hosted credits to start. No card；credits granted automatically, once per account, the first time you use a workspace you own；The pass needs no card, starts no subscription and never converts to a paid plan on its own。"),
+ dict(slug="sakana-code", name="Sakana Code 上线额度", cat="大模型 API",
+      quota="$10 API credits", quota_note="2027-01-31 前（日本时间）从 Sakana Code 登录 Sakana API Platform 可领 $10 credits，前 5,000 个合资格账号，每账号一次，发放后 1 个月有效",
+      level="pending", tested=False, verified="2027-01-01",
+      status="active", category="token", valid_note="2027-01-31 前领取（日本时间）· 前 5,000 账号 · 发放后 1 个月有效",
+      url="https://sakana.ai/sakana-code-release/",
+      need="预计：本人完成邮箱验证/OAuth，并确认安装 Sakana Code（macOS 应用或 macOS/Linux CLI）",
+      rules="只注册 Sakana API Platform 并从 Sakana Code 登录领 $10，不要绑卡充值、不要订 $20 起的订阅档。官方发布页未明说免绑卡，注册时若要求绑卡就停下汇报。资格由 Sakana 判定、前 5,000 账号领完即止，额度没到账不要充值硬用。Fugu Max v2 按 $1/$4.5 每百万输入/输出 Token 计费，$10 是试用预算，额度用完就停。",
+      notes="待实测（2027-01-01 官方发布页核实）：we're offering $10 in credits for a limited time until January 31, 2027 (while supplies last)；登录或注册 Sakana API Platform，Fugu Max v2 为默认模型。前 5,000 账号、发放后 1 个月有效为官方产品页口径（多源转述一致），以 Credit Supplemental Terms 为准。"),
 ]
 
 # 条件字段（Batch A）：no_card True=已确认免绑卡 / None=未核实不标；work_email 需工作邮箱；
@@ -506,6 +554,12 @@ CONDITIONS = {
  "runway":        dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "chunkify":      dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
  "firmable":      dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="monthly"),
+ "sybil":         dict(no_card=None,  work_email=False, real_name=False,      training_risk=True,  cycle="one-time"),
+ "bria":          dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "ltx-studio":    dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "blockworks":    dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "hyperset":      dict(no_card=True,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
+ "sakana-code":   dict(no_card=None,  work_email=False, real_name=False,      training_risk=False, cycle="one-time"),
 }
 CYCLE_LABEL = {"one-time": "一次性额度", "daily": "每日刷新", "weekly": "每周刷新",
                "monthly": "每月刷新", "periodic": "周期刷新", "lifetime": "终身", "usage": "免费模型"}
@@ -529,7 +583,7 @@ FINE_CAT = {
  "landingai-ade": "翻译与文档", "datalab": "翻译与文档",
  "articul8-bivia": "大模型", "simular-box": "AI 编程", "regolo": "大模型",
  "telnyx-pretrial": "大模型", "nebius-builder": "大模型", "liquid-ai": "大模型",
- "runway": "视频生成",
+ "runway": "视频生成", "hyperset": "AI 编程", "sakana-code": "AI 编程",
 }
 FINE_CATS = ["语音转写", "大模型", "AI 编程", "搜索", "翻译与文档", "域名", "视频生成", "向量与重排", "科研工具"]
 # 批量代领资格：已实测 + 有效 + 已确认免绑卡；限时发码类（Yunamo 每月 16 日）排除
